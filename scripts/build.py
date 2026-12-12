@@ -1,0 +1,116 @@
+"""Simulate the quarter, score the alerts, and build the site.
+
+    python scripts/build.py                  build _site/ and refresh reports/results.json
+    python scripts/build.py --check          fail if reports/results.json is out of date
+    python scripts/build.py --robustness 60  also re-measure on 60 quarters the alerts were not tuned on (about 1 minute)
+"""
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+from statistics import median
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from nim import alerts, pages, reliability, score  # noqa: E402
+from nim.model import BAD_LOT, BAD_SERVER, build_network, load_config  # noqa: E402
+from nim.simulate import simulate  # noqa: E402
+from nim.store import build_store  # noqa: E402
+
+RESULTS, ROBUST = ROOT / "reports" / "results.json", ROOT / "reports" / "robustness.json"
+CATALOGS = ("current", "proposed")
+
+
+def measure(cfg, sim, db):
+    end, res, runs = sim["end"], {}, {}
+    for name in CATALOGS:
+        catalog = alerts.load_catalog(name)
+        runs[name] = score.classify(db, alerts.run_catalog(db, catalog, end))
+        res[name] = score.summarize(db, catalog, runs[name], end)
+    live = runs["proposed"]
+    res["active"] = [{k: i[k] for k in ("alert", "key", "site_id", "priority", "fired")} for i in live if i["cleared"] is None]
+    counts = {}
+    for i in live:
+        if i["fired"] >= end - 28 * 1440:
+            counts[i["site_id"]] = counts.get(i["site_id"], 0) + 1
+    res["site_alerts"] = counts
+    res["reliability"] = dict(groups=reliability.part_groups(db, end), repeats=reliability.repeat_repairs(db),
+                              open=reliability.open_repairs(db, end))
+    return res
+
+
+def robustness(cfg, net, n):
+    per = {c: [] for c in CATALOGS}
+    optic = memory = false = 0
+    for seed in range(1, n + 1):
+        sim = simulate(cfg, seed=seed, net=net)
+        db = build_store(sim)
+        for c in CATALOGS:
+            catalog = alerts.load_catalog(c)
+            per[c].append(score.summarize(db, catalog, score.classify(db, alerts.run_catalog(db, catalog, sim["end"])), sim["end"]))
+        flagged = {(g["part"], g["group"]) for g in reliability.part_groups(db, sim["end"]) if g["flagged"]}
+        planted = {("optic", BAD_LOT), ("memory module", BAD_SERVER)}
+        optic, memory = optic + (("optic", BAD_LOT) in flagged), memory + (("memory module", BAD_SERVER) in flagged)
+        false += len(flagged - planted)
+        db.close()
+
+    def spread(values):
+        return dict(median=round(median(values), 1), min=min(values), max=max(values))
+    out = dict(quarters=n, faults=sum(s["faults"] for s in per["current"]),
+               reliability=dict(optic_found=optic, memory_found=memory, false_flags=false))
+    for c in CATALOGS:
+        out[c] = dict(pages_per_week=spread([s["pages_per_week"] for s in per[c]]),
+                      needless_share=spread([round(s["needless_share"] * 100, 1) for s in per[c]]),
+                      found_share=round(sum(s["faults_found"] for s in per[c]) / out["faults"], 4))
+    return out
+
+
+def schema(db):
+    lines = []
+    for name, in db.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'truth_%'").fetchall():
+        lines.append(f"{name}: " + ", ".join(r[1] for r in db.execute(f"PRAGMA table_info({name})")))
+    return "\n".join(lines)
+
+
+def dump(x):
+    return json.dumps(x, indent=1, sort_keys=True) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=ROOT / "_site")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--robustness", type=int, metavar="N")
+    args = ap.parse_args()
+
+    cfg = load_config()
+    net = build_network(cfg)
+    if args.robustness:
+        ROBUST.parent.mkdir(exist_ok=True)
+        ROBUST.write_text(dump(robustness(cfg, net, args.robustness)), encoding="utf-8", newline="\n")
+    sim = simulate(cfg, net=net)
+    if args.check:
+        fresh = dump(measure(cfg, sim, build_store(sim)))
+        if fresh != RESULTS.read_text(encoding="utf-8"):
+            sys.exit("reports/results.json is out of date. Run: python scripts/build.py")
+        print("reports/results.json is current")
+        return
+    if args.out.exists():
+        shutil.rmtree(args.out)
+    args.out.mkdir(parents=True)
+    db = build_store(sim, str(args.out / "nim.sqlite"))
+    res = measure(cfg, sim, db)
+    RESULTS.parent.mkdir(exist_ok=True)
+    RESULTS.write_text(dump(res), encoding="utf-8", newline="\n")
+    res["robustness"] = json.loads(ROBUST.read_text(encoding="utf-8"))
+    res["schema"] = schema(db)
+    res["network"] = dict(sites=net["sites"], counts={k: len(v) for k, v in net.items()})
+    db.close()
+    pages.write_site(cfg, res, args.out)
+    print(f"Built {args.out}")
+
+
+if __name__ == "__main__":
+    main()

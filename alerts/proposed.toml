@@ -1,0 +1,182 @@
+# The proposed catalog. `why` says what changed from current.toml and the reasoning a reviewer can argue with.
+
+[[alert]]
+id = "site-dark"
+name = "Whole site unreachable"
+priority = "page"
+fire_after = 3
+clear_after = 10
+quiet_in_work = false
+why = "New. One page for a dark site, in place of one for every device, link and server in it."
+sql = """
+SELECT site_id AS key, site_id, t0, t1
+FROM site_state
+WHERE probe_ok = 0
+"""
+
+[[alert]]
+id = "device-unreachable"
+name = "Device unreachable"
+priority = "page"
+fire_after = 5
+clear_after = 10
+quiet_in_work = true
+why = "Waits 5 minutes, because most gaps in the management path close sooner. Quiet during announced work. Leaves a dark site to the site alert."
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.reachable = 0
+  AND NOT EXISTS (SELECT 1 FROM site_state p
+                  WHERE p.site_id = d.site_id AND p.probe_ok = 0
+                    AND p.t0 <= s.t0 AND p.t1 > s.t0)
+"""
+
+[[alert]]
+id = "external-link-down"
+name = "Backbone, peering, transit or host link down"
+priority = "page"
+fire_after = 5
+clear_after = 15
+quiet_in_work = true
+why = "Pages only for links that carry traffic in or out of a site, and only when the router at this end is up. Fabric links go to the queue."
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.oper_up = 0 AND l.role <> 'fabric'
+  AND NOT EXISTS (SELECT 1 FROM device_state d
+                  WHERE d.device_id = l.device_id AND d.reachable = 0
+                    AND d.t0 <= s.t0 AND d.t1 > s.t0)
+"""
+
+[[alert]]
+id = "fabric-link-down"
+name = "Fabric link down"
+priority = "queue"
+fire_after = 15
+clear_after = 30
+quiet_in_work = true
+why = "Split from Link down. The fabric has other paths, so this is daytime work."
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.oper_up = 0 AND l.role = 'fabric'
+"""
+
+[[alert]]
+id = "light-falling"
+name = "Light level falling"
+priority = "queue"
+fire_after = 60
+clear_after = 720
+quiet_in_work = true
+why = "Compares each optic with its own level at install. A fixed limit of -8 dBm flags healthy long-reach optics and is slow to notice fading short-reach ones."
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.oper_up = 1 AND s.rx_dbm < l.rx_install_dbm - 2
+"""
+
+[[alert]]
+id = "link-errors"
+name = "Link errors"
+priority = "queue"
+fire_after = 15
+clear_after = 120
+quiet_in_work = true
+why = "Waits 15 minutes, because most short bursts clear on their own. Moves to the queue: the link still carries traffic."
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.crc_per_min > 5
+"""
+
+[[alert]]
+id = "bgp-down"
+name = "BGP session down, link up"
+priority = "page"
+fire_after = 10
+clear_after = 15
+quiet_in_work = true
+why = "Waits 10 minutes, because most sessions that reset on their own are back sooner. Skips sessions whose link is also down, since the link alert covers them."
+sql = """
+SELECT b.session_id AS key, b.site_id, s.t0, s.t1
+FROM bgp_state s JOIN bgp_sessions b USING (session_id)
+WHERE s.established = 0
+  AND NOT EXISTS (SELECT 1 FROM link_state l
+                  WHERE l.link_id = b.link_id AND l.oper_up = 0
+                    AND l.t0 <= s.t0 AND l.t1 > s.t0)
+"""
+
+[[alert]]
+id = "memory-climbing"
+name = "Memory nearly full"
+priority = "queue"
+fire_after = 60
+clear_after = 240
+quiet_in_work = true
+why = "Limit raised from 75 to 87 percent. Most normal peaks stay under that, and a leak still leaves time to plan a restart. The cost: leaks are noticed later."
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.mem_pct > 87
+"""
+
+[[alert]]
+id = "site-hot"
+name = "Site cooling problem"
+priority = "page"
+fire_after = 10
+clear_after = 60
+quiet_in_work = false
+why = "Limit raised from 30 to 35 degrees, which most warm afternoons stay below. Watches one device per site, so a hot room pages once."
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.inlet_c > 35
+  AND d.device_id = (SELECT MIN(x.device_id) FROM devices x WHERE x.site_id = d.site_id)
+"""
+
+[[alert]]
+id = "power-or-fan"
+name = "Power supply or fan failed"
+priority = "queue"
+fire_after = 5
+clear_after = 60
+quiet_in_work = true
+why = "Adds fans, which nothing watched. Moves to the queue, because the second unit carries the load."
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.psu_failed > 0 OR s.fan_failed > 0
+"""
+
+[[alert]]
+id = "server-unreachable"
+name = "Server unreachable"
+priority = "queue"
+fire_after = 30
+clear_after = 60
+quiet_in_work = true
+why = "Moves to the queue, because the site serves traffic without one server. Leaves a dark site to the site alert."
+sql = """
+SELECT v.server_id AS key, v.site_id, s.t0, s.t1
+FROM server_state s JOIN servers v USING (server_id)
+WHERE s.reachable = 0
+  AND NOT EXISTS (SELECT 1 FROM site_state p
+                  WHERE p.site_id = v.site_id AND p.probe_ok = 0
+                    AND p.t0 <= s.t0 AND p.t1 > s.t0)
+"""
+
+[[alert]]
+id = "server-hardware"
+name = "Server disk, memory or GPU errors"
+priority = "queue"
+fire_after = 15
+clear_after = 240
+quiet_in_work = true
+why = "Adds memory errors, which nothing watched."
+sql = """
+SELECT v.server_id AS key, v.site_id, s.t0, s.t1
+FROM server_state s JOIN servers v USING (server_id)
+WHERE s.disk_errors > 10 OR s.gpu_errors > 10 OR s.memory_errors > 10
+"""

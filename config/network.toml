@@ -1,0 +1,61 @@
+# The fictional network and the 13 weeks it is simulated over.
+# Every number here is invented for the demo.
+
+[period]
+start = "2026-09-01T00:00:00Z"
+weeks = 13
+seed = 20260901
+
+[sites]
+partner = 48      # inside a host network's building; no staff, no building access
+metro = 18        # colocation, with peering and contracted field technicians
+compute = 5       # spine-leaf compute regions
+gpu = 1           # denser GPU region
+
+[servers]          # per site: low, high
+partner = [14, 22]
+metro = [36, 44]
+compute = [155, 165]
+gpu = [128, 128]
+
+[backbone]
+hubs = 6          # metro sites that also hold backbone routers and optical shelves
+circuits = 16
+shared_paths = 6  # circuits that share fiber fail together
+
+# Faults planted over the period. The alert engine never sees this list.
+[faults]
+optic_degrade = 34
+connector_dirty = 16
+link_outage = 24
+fiber_cut = 3
+psu_fail = 18
+fan_fail = 14
+device_crash = 12
+memory_leak = 6
+bgp_fault = 18
+site_isolated = 5
+cooling_fault = 5
+server_dead = 30
+server_disk = 26
+server_memory = 22
+gpu_fault = 12
+
+# Harmless events that look like trouble.
+[decoys]
+link_blip = 170
+management_gap = 130
+bgp_reset = 90
+cpu_spike = 420
+memory_spike = 90
+warm_afternoon = 60
+crc_burst = 90
+planned_work = 46
+
+# Parts that fail more often than their population predicts.
+[bad_parts]
+optic_lot = 9.0       # times the normal rate, one lot
+server_memory = 8.0   # times the normal rate, one server model
+
+[repeat]
+chance = 0.14         # a hardware repair that does not hold

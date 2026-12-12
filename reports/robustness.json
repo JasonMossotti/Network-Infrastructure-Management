@@ -1,0 +1,35 @@
+{
+ "current": {
+  "found_share": 0.8404,
+  "needless_share": {
+   "max": 78.3,
+   "median": 76.2,
+   "min": 72.9
+  },
+  "pages_per_week": {
+   "max": 160.6,
+   "median": 149.8,
+   "min": 140.8
+  }
+ },
+ "faults": 15866,
+ "proposed": {
+  "found_share": 0.9922,
+  "needless_share": {
+   "max": 48.2,
+   "median": 39.1,
+   "min": 34.5
+  },
+  "pages_per_week": {
+   "max": 10.5,
+   "median": 9.5,
+   "min": 8.5
+  }
+ },
+ "quarters": 60,
+ "reliability": {
+  "false_flags": 4,
+  "memory_found": 56,
+  "optic_found": 54
+ }
+}

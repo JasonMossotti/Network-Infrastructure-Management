@@ -1,0 +1,1509 @@
+{
+ "active": [
+  {
+   "alert": "light-falling",
+   "fired": 119187,
+   "key": "L0528",
+   "priority": "queue",
+   "site_id": "EU-C01"
+  },
+  {
+   "alert": "light-falling",
+   "fired": 119994,
+   "key": "L0088",
+   "priority": "queue",
+   "site_id": "AP-P10"
+  },
+  {
+   "alert": "link-errors",
+   "fired": 122742,
+   "key": "L0528",
+   "priority": "queue",
+   "site_id": "EU-C01"
+  },
+  {
+   "alert": "link-errors",
+   "fired": 124629,
+   "key": "L0088",
+   "priority": "queue",
+   "site_id": "AP-P10"
+  },
+  {
+   "alert": "server-unreachable",
+   "fired": 125511,
+   "key": "AM-P08-s006",
+   "priority": "queue",
+   "site_id": "AM-P08"
+  },
+  {
+   "alert": "power-or-fan",
+   "fired": 125645,
+   "key": "EU-P08-swi01",
+   "priority": "queue",
+   "site_id": "EU-P08"
+  },
+  {
+   "alert": "light-falling",
+   "fired": 125871,
+   "key": "L0474",
+   "priority": "queue",
+   "site_id": "EU-C01"
+  },
+  {
+   "alert": "server-hardware",
+   "fired": 126633,
+   "key": "AM-M06-s011",
+   "priority": "queue",
+   "site_id": "AM-M06"
+  },
+  {
+   "alert": "link-errors",
+   "fired": 127266,
+   "key": "L0474",
+   "priority": "queue",
+   "site_id": "EU-C01"
+  },
+  {
+   "alert": "power-or-fan",
+   "fired": 128047,
+   "key": "AM-M06-swi01",
+   "priority": "queue",
+   "site_id": "AM-M06"
+  },
+  {
+   "alert": "server-unreachable",
+   "fired": 128366,
+   "key": "EU-P09-s016",
+   "priority": "queue",
+   "site_id": "EU-P09"
+  },
+  {
+   "alert": "power-or-fan",
+   "fired": 129163,
+   "key": "AP-P15-swi01",
+   "priority": "queue",
+   "site_id": "AP-P15"
+  },
+  {
+   "alert": "server-hardware",
+   "fired": 129948,
+   "key": "AP-M04-s021",
+   "priority": "queue",
+   "site_id": "AP-M04"
+  },
+  {
+   "alert": "server-hardware",
+   "fired": 130172,
+   "key": "AM-M05-s034",
+   "priority": "queue",
+   "site_id": "AM-M05"
+  },
+  {
+   "alert": "link-errors",
+   "fired": 130568,
+   "key": "L0803",
+   "priority": "queue",
+   "site_id": "AM-G01"
+  },
+  {
+   "alert": "light-falling",
+   "fired": 130613,
+   "key": "L0803",
+   "priority": "queue",
+   "site_id": "AM-G01"
+  }
+ ],
+ "current": {
+  "alerts": 2080,
+  "faults": 262,
+  "faults_found": 223,
+  "kinds": {
+   "bgp_fault": {
+    "faults": 18,
+    "found": 18,
+    "median_minutes": 1
+   },
+   "connector_dirty": {
+    "faults": 16,
+    "found": 16,
+    "median_minutes": 1
+   },
+   "cooling_fault": {
+    "faults": 5,
+    "found": 5,
+    "median_minutes": 40
+   },
+   "device_crash": {
+    "faults": 13,
+    "found": 13,
+    "median_minutes": 1
+   },
+   "fan_fail": {
+    "faults": 15,
+    "found": 1,
+    "median_minutes": 2075
+   },
+   "fiber_cut": {
+    "faults": 3,
+    "found": 3,
+    "median_minutes": 1
+   },
+   "gpu_fault": {
+    "faults": 14,
+    "found": 14,
+    "median_minutes": 15
+   },
+   "link_outage": {
+    "faults": 24,
+    "found": 24,
+    "median_minutes": 1
+   },
+   "memory_leak": {
+    "faults": 6,
+    "found": 6,
+    "median_minutes": 4575
+   },
+   "optic_degrade": {
+    "faults": 38,
+    "found": 37,
+    "median_minutes": 7201
+   },
+   "psu_fail": {
+    "faults": 20,
+    "found": 20,
+    "median_minutes": 1
+   },
+   "server_dead": {
+    "faults": 34,
+    "found": 34,
+    "median_minutes": 5
+   },
+   "server_disk": {
+    "faults": 27,
+    "found": 27,
+    "median_minutes": 15
+   },
+   "server_memory": {
+    "faults": 24,
+    "found": 0,
+    "median_minutes": null
+   },
+   "site_isolated": {
+    "faults": 5,
+    "found": 5,
+    "median_minutes": 1
+   }
+  },
+  "needless_share": 0.763,
+  "page_classes": {
+   "found": 176,
+   "noise": 1146,
+   "planned": 356,
+   "repeat": 290
+  },
+  "pages": 1968,
+  "pages_per_week": 151.4,
+  "per_alert": [
+   {
+    "faults": 19,
+    "fired": 245,
+    "found": 10,
+    "id": "device-unreachable",
+    "name": "Device unreachable",
+    "noise": 129,
+    "planned": 92,
+    "priority": "page",
+    "repeat": 14
+   },
+   {
+    "faults": 47,
+    "fired": 473,
+    "found": 28,
+    "id": "link-down",
+    "name": "Link down",
+    "noise": 172,
+    "planned": 186,
+    "priority": "page",
+    "repeat": 87
+   },
+   {
+    "faults": 32,
+    "fired": 80,
+    "found": 1,
+    "id": "light-low",
+    "name": "Low light level",
+    "noise": 46,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 33
+   },
+   {
+    "faults": 53,
+    "fired": 143,
+    "found": 51,
+    "id": "link-errors",
+    "name": "Link errors",
+    "noise": 89,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 3
+   },
+   {
+    "faults": 50,
+    "fired": 224,
+    "found": 26,
+    "id": "bgp-down",
+    "name": "BGP session down",
+    "noise": 89,
+    "planned": 77,
+    "priority": "page",
+    "repeat": 32
+   },
+   {
+    "faults": 0,
+    "fired": 420,
+    "found": 0,
+    "id": "cpu-high",
+    "name": "High CPU",
+    "noise": 419,
+    "planned": 1,
+    "priority": "page",
+    "repeat": 0
+   },
+   {
+    "faults": 6,
+    "fired": 71,
+    "found": 6,
+    "id": "memory-high",
+    "name": "High memory",
+    "noise": 64,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 1
+   },
+   {
+    "faults": 7,
+    "fired": 233,
+    "found": 6,
+    "id": "inlet-hot",
+    "name": "Inlet temperature high",
+    "noise": 202,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 25
+   },
+   {
+    "faults": 20,
+    "fired": 20,
+    "found": 20,
+    "id": "power-supply",
+    "name": "Power supply failed",
+    "noise": 0,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 0
+   },
+   {
+    "faults": 39,
+    "fired": 130,
+    "found": 34,
+    "id": "server-unreachable",
+    "name": "Server unreachable",
+    "noise": 0,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 96
+   },
+   {
+    "faults": 41,
+    "fired": 41,
+    "found": 41,
+    "id": "server-hardware",
+    "name": "Server disk or GPU errors",
+    "noise": 0,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 0
+   }
+  ],
+  "queued_per_week": 8.6
+ },
+ "proposed": {
+  "alerts": 453,
+  "faults": 262,
+  "faults_found": 261,
+  "kinds": {
+   "bgp_fault": {
+    "faults": 18,
+    "found": 18,
+    "median_minutes": 10
+   },
+   "connector_dirty": {
+    "faults": 16,
+    "found": 16,
+    "median_minutes": 15
+   },
+   "cooling_fault": {
+    "faults": 5,
+    "found": 5,
+    "median_minutes": 40
+   },
+   "device_crash": {
+    "faults": 13,
+    "found": 13,
+    "median_minutes": 5
+   },
+   "fan_fail": {
+    "faults": 15,
+    "found": 15,
+    "median_minutes": 5
+   },
+   "fiber_cut": {
+    "faults": 3,
+    "found": 3,
+    "median_minutes": 5
+   },
+   "gpu_fault": {
+    "faults": 14,
+    "found": 14,
+    "median_minutes": 15
+   },
+   "link_outage": {
+    "faults": 24,
+    "found": 24,
+    "median_minutes": 5
+   },
+   "memory_leak": {
+    "faults": 6,
+    "found": 6,
+    "median_minutes": 8115
+   },
+   "optic_degrade": {
+    "faults": 38,
+    "found": 37,
+    "median_minutes": 4020
+   },
+   "psu_fail": {
+    "faults": 20,
+    "found": 20,
+    "median_minutes": 5
+   },
+   "server_dead": {
+    "faults": 34,
+    "found": 34,
+    "median_minutes": 30
+   },
+   "server_disk": {
+    "faults": 27,
+    "found": 27,
+    "median_minutes": 15
+   },
+   "server_memory": {
+    "faults": 24,
+    "found": 24,
+    "median_minutes": 15
+   },
+   "site_isolated": {
+    "faults": 5,
+    "found": 5,
+    "median_minutes": 3
+   }
+  },
+  "needless_share": 0.387,
+  "page_classes": {
+   "found": 68,
+   "noise": 46,
+   "planned": 0,
+   "repeat": 5
+  },
+  "pages": 119,
+  "pages_per_week": 9.2,
+  "per_alert": [
+   {
+    "faults": 5,
+    "fired": 5,
+    "found": 5,
+    "id": "site-dark",
+    "name": "Whole site unreachable",
+    "noise": 0,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 0
+   },
+   {
+    "faults": 13,
+    "fired": 34,
+    "found": 13,
+    "id": "device-unreachable",
+    "name": "Device unreachable",
+    "noise": 21,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 0
+   },
+   {
+    "faults": 27,
+    "fired": 41,
+    "found": 27,
+    "id": "external-link-down",
+    "name": "Backbone, peering, transit or host link down",
+    "noise": 9,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 5
+   },
+   {
+    "faults": 17,
+    "fired": 66,
+    "found": 0,
+    "id": "fabric-link-down",
+    "name": "Fabric link down",
+    "noise": 1,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 65
+   },
+   {
+    "faults": 53,
+    "fired": 54,
+    "found": 37,
+    "id": "light-falling",
+    "name": "Light level falling",
+    "noise": 0,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 17
+   },
+   {
+    "faults": 53,
+    "fired": 62,
+    "found": 16,
+    "id": "link-errors",
+    "name": "Link errors",
+    "noise": 7,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 39
+   },
+   {
+    "faults": 18,
+    "fired": 27,
+    "found": 18,
+    "id": "bgp-down",
+    "name": "BGP session down, link up",
+    "noise": 9,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 0
+   },
+   {
+    "faults": 6,
+    "fired": 14,
+    "found": 6,
+    "id": "memory-climbing",
+    "name": "Memory nearly full",
+    "noise": 8,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 0
+   },
+   {
+    "faults": 5,
+    "fired": 12,
+    "found": 5,
+    "id": "site-hot",
+    "name": "Site cooling problem",
+    "noise": 7,
+    "planned": 0,
+    "priority": "page",
+    "repeat": 0
+   },
+   {
+    "faults": 35,
+    "fired": 37,
+    "found": 35,
+    "id": "power-or-fan",
+    "name": "Power supply or fan failed",
+    "noise": 0,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 2
+   },
+   {
+    "faults": 34,
+    "fired": 34,
+    "found": 34,
+    "id": "server-unreachable",
+    "name": "Server unreachable",
+    "noise": 0,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 0
+   },
+   {
+    "faults": 65,
+    "fired": 67,
+    "found": 65,
+    "id": "server-hardware",
+    "name": "Server disk, memory or GPU errors",
+    "noise": 0,
+    "planned": 0,
+    "priority": "queue",
+    "repeat": 2
+   }
+  ],
+  "queued_per_week": 25.7
+ },
+ "reliability": {
+  "groups": [
+   {
+    "expected": 1.6,
+    "failures": 16,
+    "flagged": true,
+    "group": "SRV-B1",
+    "installed": 527,
+    "model": "SRV-B1",
+    "mtbf_years": 8.2,
+    "p": 1.4e-11,
+    "part": "memory module",
+    "ratio": 10.2
+   },
+   {
+    "expected": 1.9,
+    "failures": 13,
+    "flagged": true,
+    "group": "SR-2431",
+    "installed": 91,
+    "model": "OPT-100-SR",
+    "mtbf_years": 1.7,
+    "p": 1.1e-07,
+    "part": "optic",
+    "ratio": 6.9
+   },
+   {
+    "expected": 6.5,
+    "failures": 16,
+    "flagged": false,
+    "group": "SRV-A2",
+    "installed": 805,
+    "model": "SRV-A2",
+    "mtbf_years": 12.5,
+    "p": 0.0011,
+    "part": "server board",
+    "ratio": 2.5
+   },
+   {
+    "expected": 2.9,
+    "failures": 6,
+    "flagged": false,
+    "group": "SW-64",
+    "installed": 103,
+    "model": "SW-64",
+    "mtbf_years": 4.3,
+    "p": 0.071,
+    "part": "fan",
+    "ratio": 2.1
+   },
+   {
+    "expected": 2.5,
+    "failures": 5,
+    "flagged": false,
+    "group": "SW-64",
+    "installed": 103,
+    "model": "SW-64",
+    "mtbf_years": 5.1,
+    "p": 0.11,
+    "part": "router or switch",
+    "ratio": 2.0
+   },
+   {
+    "expected": 6.7,
+    "failures": 9,
+    "flagged": false,
+    "group": "SW-32",
+    "installed": 167,
+    "model": "SW-32",
+    "mtbf_years": 4.6,
+    "p": 0.24,
+    "part": "power supply",
+    "ratio": 1.3
+   },
+   {
+    "expected": 4.3,
+    "failures": 6,
+    "flagged": false,
+    "group": "SW-64",
+    "installed": 103,
+    "model": "SW-64",
+    "mtbf_years": 4.3,
+    "p": 0.26,
+    "part": "power supply",
+    "ratio": 1.4
+   },
+   {
+    "expected": 0.4,
+    "failures": 1,
+    "flagged": false,
+    "group": "OTN-8",
+    "installed": 12,
+    "model": "OTN-8",
+    "mtbf_years": 3.0,
+    "p": 0.34,
+    "part": "fan",
+    "ratio": 2.4
+   },
+   {
+    "expected": 10.4,
+    "failures": 12,
+    "flagged": false,
+    "group": "SRV-A1",
+    "installed": 1085,
+    "model": "SRV-A1",
+    "mtbf_years": 22.5,
+    "p": 0.35,
+    "part": "disk",
+    "ratio": 1.2
+   },
+   {
+    "expected": 1.3,
+    "failures": 2,
+    "flagged": false,
+    "group": "SRV-G8",
+    "installed": 128,
+    "model": "SRV-G8",
+    "mtbf_years": 15.9,
+    "p": 0.36,
+    "part": "disk",
+    "ratio": 1.6
+   },
+   {
+    "expected": 0.5,
+    "failures": 1,
+    "flagged": false,
+    "group": "OTN-8",
+    "installed": 12,
+    "model": "OTN-8",
+    "mtbf_years": 3.0,
+    "p": 0.42,
+    "part": "power supply",
+    "ratio": 1.9
+   },
+   {
+    "expected": 1.5,
+    "failures": 2,
+    "flagged": false,
+    "group": "SRV-G8",
+    "installed": 128,
+    "model": "SRV-G8",
+    "mtbf_years": 15.9,
+    "p": 0.44,
+    "part": "server board",
+    "ratio": 1.3
+   },
+   {
+    "expected": 2.6,
+    "failures": 3,
+    "flagged": false,
+    "group": "SR-2451",
+    "installed": 84,
+    "model": "OPT-100-SR",
+    "mtbf_years": 7.0,
+    "p": 0.48,
+    "part": "optic",
+    "ratio": 1.2
+   },
+   {
+    "expected": 0.9,
+    "failures": 1,
+    "flagged": false,
+    "group": "LR-2436",
+    "installed": 28,
+    "model": "OPT-100-LR",
+    "mtbf_years": 7.0,
+    "p": 0.58,
+    "part": "optic",
+    "ratio": 1.1
+   },
+   {
+    "expected": 8.3,
+    "failures": 8,
+    "flagged": false,
+    "group": "SRV-A2",
+    "installed": 805,
+    "model": "SRV-A2",
+    "mtbf_years": 25.1,
+    "p": 0.59,
+    "part": "disk",
+    "ratio": 1.0
+   },
+   {
+    "expected": 3.0,
+    "failures": 3,
+    "flagged": false,
+    "group": "SR-2436",
+    "installed": 97,
+    "model": "OPT-100-SR",
+    "mtbf_years": 8.1,
+    "p": 0.59,
+    "part": "optic",
+    "ratio": 1.0
+   },
+   {
+    "expected": 5.2,
+    "failures": 5,
+    "flagged": false,
+    "group": "SW-32",
+    "installed": 167,
+    "model": "SW-32",
+    "mtbf_years": 8.3,
+    "p": 0.6,
+    "part": "router or switch",
+    "ratio": 1.0
+   },
+   {
+    "expected": 1.1,
+    "failures": 1,
+    "flagged": false,
+    "group": "RTR-400",
+    "installed": 34,
+    "model": "RTR-400",
+    "mtbf_years": 8.5,
+    "p": 0.65,
+    "part": "router or switch",
+    "ratio": 1.0
+   },
+   {
+    "expected": 2.3,
+    "failures": 2,
+    "flagged": false,
+    "group": "RTR-200",
+    "installed": 62,
+    "model": "RTR-200",
+    "mtbf_years": 7.7,
+    "p": 0.66,
+    "part": "fan",
+    "ratio": 0.9
+   },
+   {
+    "expected": 1.2,
+    "failures": 1,
+    "flagged": false,
+    "group": "LR-2451",
+    "installed": 37,
+    "model": "OPT-100-LR",
+    "mtbf_years": 9.2,
+    "p": 0.69,
+    "part": "optic",
+    "ratio": 0.9
+   },
+   {
+    "expected": 3.6,
+    "failures": 3,
+    "flagged": false,
+    "group": "SR-2440",
+    "installed": 112,
+    "model": "OPT-100-SR",
+    "mtbf_years": 9.3,
+    "p": 0.69,
+    "part": "optic",
+    "ratio": 0.8
+   },
+   {
+    "expected": 3.6,
+    "failures": 3,
+    "flagged": false,
+    "group": "SR-2418",
+    "installed": 113,
+    "model": "OPT-100-SR",
+    "mtbf_years": 9.4,
+    "p": 0.7,
+    "part": "optic",
+    "ratio": 0.8
+   },
+   {
+    "expected": 3.8,
+    "failures": 3,
+    "flagged": false,
+    "group": "SR-2445",
+    "installed": 117,
+    "model": "OPT-100-SR",
+    "mtbf_years": 9.7,
+    "p": 0.72,
+    "part": "optic",
+    "ratio": 0.8
+   },
+   {
+    "expected": 6.7,
+    "failures": 5,
+    "flagged": false,
+    "group": "SW-32",
+    "installed": 167,
+    "model": "SW-32",
+    "mtbf_years": 8.3,
+    "p": 0.8,
+    "part": "fan",
+    "ratio": 0.7
+   },
+   {
+    "expected": 1.6,
+    "failures": 1,
+    "flagged": false,
+    "group": "RTR-400",
+    "installed": 34,
+    "model": "RTR-400",
+    "mtbf_years": 8.5,
+    "p": 0.8,
+    "part": "power supply",
+    "ratio": 0.6
+   },
+   {
+    "expected": 5.7,
+    "failures": 4,
+    "flagged": false,
+    "group": "SRV-B1",
+    "installed": 527,
+    "model": "SRV-B1",
+    "mtbf_years": 32.8,
+    "p": 0.82,
+    "part": "disk",
+    "ratio": 0.7
+   },
+   {
+    "expected": 3.1,
+    "failures": 2,
+    "flagged": false,
+    "group": "SR-2422",
+    "installed": 97,
+    "model": "OPT-100-SR",
+    "mtbf_years": 12.1,
+    "p": 0.82,
+    "part": "optic",
+    "ratio": 0.6
+   },
+   {
+    "expected": 2.1,
+    "failures": 1,
+    "flagged": false,
+    "group": "RTR-200",
+    "installed": 62,
+    "model": "RTR-200",
+    "mtbf_years": 15.4,
+    "p": 0.87,
+    "part": "router or switch",
+    "ratio": 0.5
+   },
+   {
+    "expected": 3.3,
+    "failures": 1,
+    "flagged": false,
+    "group": "SR-2427",
+    "installed": 97,
+    "model": "OPT-100-SR",
+    "mtbf_years": 24.2,
+    "p": 0.96,
+    "part": "optic",
+    "ratio": 0.3
+   },
+   {
+    "expected": 3.2,
+    "failures": 1,
+    "flagged": false,
+    "group": "RTR-200",
+    "installed": 62,
+    "model": "RTR-200",
+    "mtbf_years": 15.4,
+    "p": 0.96,
+    "part": "power supply",
+    "ratio": 0.3
+   },
+   {
+    "expected": 15.6,
+    "failures": 9,
+    "flagged": false,
+    "group": "SRV-A1",
+    "installed": 1085,
+    "model": "SRV-A1",
+    "mtbf_years": 30.0,
+    "p": 0.97,
+    "part": "server board",
+    "ratio": 0.6
+   },
+   {
+    "expected": 7.1,
+    "failures": 3,
+    "flagged": false,
+    "group": "SRV-B1",
+    "installed": 527,
+    "model": "SRV-B1",
+    "mtbf_years": 43.8,
+    "p": 0.97,
+    "part": "server board",
+    "ratio": 0.4
+   },
+   {
+    "expected": 8.8,
+    "failures": 3,
+    "flagged": false,
+    "group": "SRV-A2",
+    "installed": 805,
+    "model": "SRV-A2",
+    "mtbf_years": 66.9,
+    "p": 0.99,
+    "part": "memory module",
+    "ratio": 0.3
+   },
+   {
+    "expected": 1.3,
+    "failures": 0,
+    "flagged": false,
+    "group": "RTR-400",
+    "installed": 34,
+    "model": "RTR-400",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "fan",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.4,
+    "failures": 0,
+    "flagged": false,
+    "group": "RTR-800",
+    "installed": 12,
+    "model": "RTR-800",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "fan",
+    "ratio": 0.0
+   },
+   {
+    "expected": 14.1,
+    "failures": 3,
+    "flagged": false,
+    "group": "SRV-A1",
+    "installed": 1085,
+    "model": "SRV-A1",
+    "mtbf_years": 90.1,
+    "p": 1.0,
+    "part": "memory module",
+    "ratio": 0.2
+   },
+   {
+    "expected": 1.2,
+    "failures": 0,
+    "flagged": false,
+    "group": "SRV-G8",
+    "installed": 128,
+    "model": "SRV-G8",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "memory module",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.6,
+    "failures": 0,
+    "flagged": false,
+    "group": "LR-2418",
+    "installed": 19,
+    "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 1.0,
+    "failures": 0,
+    "flagged": false,
+    "group": "LR-2422",
+    "installed": 31,
+    "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.5,
+    "failures": 0,
+    "flagged": false,
+    "group": "LR-2427",
+    "installed": 16,
+    "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 1.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "LR-2431",
+    "installed": 34,
+    "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.8,
+    "failures": 0,
+    "flagged": false,
+    "group": "LR-2440",
+    "installed": 26,
+    "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 1.2,
+    "failures": 0,
+    "flagged": false,
+    "group": "LR-2445",
+    "installed": 37,
+    "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2418",
+    "installed": 2,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.0,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2422",
+    "installed": 1,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2427",
+    "installed": 2,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2431",
+    "installed": 2,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.0,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2436",
+    "installed": 1,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2440",
+    "installed": 2,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2445",
+    "installed": 4,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "ZR-2451",
+    "installed": 2,
+    "model": "OPT-400-ZR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.6,
+    "failures": 0,
+    "flagged": false,
+    "group": "RTR-800",
+    "installed": 12,
+    "model": "RTR-800",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "power supply",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.4,
+    "failures": 0,
+    "flagged": false,
+    "group": "OTN-8",
+    "installed": 12,
+    "model": "OTN-8",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "router or switch",
+    "ratio": 0.0
+   },
+   {
+    "expected": 0.4,
+    "failures": 0,
+    "flagged": false,
+    "group": "RTR-800",
+    "installed": 12,
+    "model": "RTR-800",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "router or switch",
+    "ratio": 0.0
+   }
+  ],
+  "open": [
+   {
+    "age_hours": 92,
+    "entity": "AM-P08-s006",
+    "part": "server board",
+    "repair_id": "R0174",
+    "site_id": "AM-P08",
+    "worked_by": "Host network staff"
+   },
+   {
+    "age_hours": 90,
+    "entity": "EU-P08-swi01",
+    "part": "fan",
+    "repair_id": "R0175",
+    "site_id": "EU-P08",
+    "worked_by": "Host network staff"
+   },
+   {
+    "age_hours": 79,
+    "entity": "L0088",
+    "part": "optic",
+    "repair_id": "R0176",
+    "site_id": "AP-P10",
+    "worked_by": "Host network staff"
+   },
+   {
+    "age_hours": 73,
+    "entity": "AM-M06-s011",
+    "part": "memory module",
+    "repair_id": "R0177",
+    "site_id": "AM-M06",
+    "worked_by": "Contract field technician"
+   },
+   {
+    "age_hours": 54,
+    "entity": "L0474",
+    "part": "optic",
+    "repair_id": "R0179",
+    "site_id": "EU-C01",
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "age_hours": 49,
+    "entity": "AM-M06-swi01",
+    "part": "power supply",
+    "repair_id": "R0180",
+    "site_id": "AM-M06",
+    "worked_by": "Contract field technician"
+   },
+   {
+    "age_hours": 44,
+    "entity": "EU-P09-s016",
+    "part": "server board",
+    "repair_id": "R0181",
+    "site_id": "EU-P09",
+    "worked_by": "Host network staff"
+   },
+   {
+    "age_hours": 30,
+    "entity": "AP-P15-swi01",
+    "part": "power supply",
+    "repair_id": "R0182",
+    "site_id": "AP-P15",
+    "worked_by": "Host network staff"
+   },
+   {
+    "age_hours": 17,
+    "entity": "AP-M04-s021",
+    "part": "disk",
+    "repair_id": "R0183",
+    "site_id": "AP-M04",
+    "worked_by": "Contract field technician"
+   },
+   {
+    "age_hours": 14,
+    "entity": "AM-M05-s034",
+    "part": "memory module",
+    "repair_id": "R0184",
+    "site_id": "AM-M05",
+    "worked_by": "Contract field technician"
+   }
+  ],
+  "repeats": {
+   "by_party": [
+    {
+     "held": 0.897,
+     "repairs": 39,
+     "repeats": 4,
+     "worked_by": "Contract field technician"
+    },
+    {
+     "held": 0.918,
+     "repairs": 98,
+     "repeats": 8,
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "held": 0.865,
+     "repairs": 37,
+     "repeats": 5,
+     "worked_by": "Host network staff"
+    }
+   ],
+   "pairs": [
+    {
+     "days": 4.4,
+     "entity": "AM-M06-swi02",
+     "first": "R0011",
+     "part": "fan",
+     "second": "R0026",
+     "site_id": "AM-M06",
+     "worked_by": "Contract field technician"
+    },
+    {
+     "days": 8.6,
+     "entity": "L0673",
+     "first": "R0007",
+     "part": "optic",
+     "second": "R0032",
+     "site_id": "AM-C02",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 6.9,
+     "entity": "AM-P16-s010",
+     "first": "R0016",
+     "part": "disk",
+     "second": "R0034",
+     "site_id": "AM-P16",
+     "worked_by": "Host network staff"
+    },
+    {
+     "days": 3.9,
+     "entity": "EU-P11-rou01",
+     "first": "R0033",
+     "part": "power supply",
+     "second": "R0044",
+     "site_id": "EU-P11",
+     "worked_by": "Host network staff"
+    },
+    {
+     "days": 20.5,
+     "entity": "AM-M03-s025",
+     "first": "R0014",
+     "part": "server board",
+     "second": "R0065",
+     "site_id": "AM-M03",
+     "worked_by": "Contract field technician"
+    },
+    {
+     "days": 4.9,
+     "entity": "AP-C01-s086",
+     "first": "R0053",
+     "part": "server board",
+     "second": "R0076",
+     "site_id": "AP-C01",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 23.9,
+     "entity": "AM-G01-s061",
+     "first": "R0022",
+     "part": "GPU",
+     "second": "R0082",
+     "site_id": "AM-G01",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 19.2,
+     "entity": "AM-G01-s071",
+     "first": "R0055",
+     "part": "GPU",
+     "second": "R0101",
+     "site_id": "AM-G01",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 16.3,
+     "entity": "L0643",
+     "first": "R0079",
+     "part": "optic",
+     "second": "R0122",
+     "site_id": "AM-C02",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 24.4,
+     "entity": "AM-M03-s002",
+     "first": "R0067",
+     "part": "memory module",
+     "second": "R0123",
+     "site_id": "AM-M03",
+     "worked_by": "Contract field technician"
+    },
+    {
+     "days": 11.0,
+     "entity": "AP-C01-s058",
+     "first": "R0102",
+     "part": "server board",
+     "second": "R0124",
+     "site_id": "AP-C01",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 2.9,
+     "entity": "AP-M04-s028",
+     "first": "R0119",
+     "part": "memory module",
+     "second": "R0131",
+     "site_id": "AP-M04",
+     "worked_by": "Contract field technician"
+    },
+    {
+     "days": 7.4,
+     "entity": "AM-P16-rou01",
+     "first": "R0127",
+     "part": "router or switch",
+     "second": "R0143",
+     "site_id": "AM-P16",
+     "worked_by": "Host network staff"
+    },
+    {
+     "days": 18.1,
+     "entity": "L0807",
+     "first": "R0112",
+     "part": "optic",
+     "second": "R0157",
+     "site_id": "AM-G01",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 7.3,
+     "entity": "L0755",
+     "first": "R0135",
+     "part": "optic",
+     "second": "R0168",
+     "site_id": "EU-C02",
+     "worked_by": "Data center remote hands"
+    },
+    {
+     "days": 12.6,
+     "entity": "AP-P04-swi01",
+     "first": "R0141",
+     "part": "power supply",
+     "second": "R0171",
+     "site_id": "AP-P04",
+     "worked_by": "Host network staff"
+    },
+    {
+     "days": 21.3,
+     "entity": "AM-P08-s006",
+     "first": "R0125",
+     "part": "server board",
+     "second": "R0174",
+     "site_id": "AM-P08",
+     "worked_by": "Host network staff"
+    }
+   ]
+  }
+ },
+ "site_alerts": {
+  "AM-C01": 9,
+  "AM-C02": 9,
+  "AM-G01": 24,
+  "AM-M01": 1,
+  "AM-M03": 5,
+  "AM-M04": 1,
+  "AM-M05": 1,
+  "AM-M06": 2,
+  "AM-P03": 2,
+  "AM-P06": 1,
+  "AM-P07": 1,
+  "AM-P08": 3,
+  "AM-P09": 1,
+  "AM-P10": 3,
+  "AM-P13": 1,
+  "AM-P15": 1,
+  "AM-P16": 4,
+  "AP-C01": 5,
+  "AP-M01": 1,
+  "AP-M04": 3,
+  "AP-P03": 2,
+  "AP-P04": 6,
+  "AP-P08": 3,
+  "AP-P10": 2,
+  "AP-P13": 2,
+  "AP-P15": 2,
+  "AP-P16": 1,
+  "EU-C01": 18,
+  "EU-C02": 10,
+  "EU-M02": 1,
+  "EU-M03": 1,
+  "EU-M05": 4,
+  "EU-P04": 1,
+  "EU-P06": 3,
+  "EU-P08": 1,
+  "EU-P09": 2,
+  "EU-P14": 1,
+  "EU-P15": 3,
+  "EU-P16": 1
+ }
+}

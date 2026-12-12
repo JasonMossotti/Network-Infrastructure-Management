@@ -1,0 +1,144 @@
+# The catalog as the team inherited it: simple limits, quick to page.
+
+[[alert]]
+id = "device-unreachable"
+name = "Device unreachable"
+priority = "page"
+fire_after = 1
+clear_after = 5
+quiet_in_work = false
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.reachable = 0
+"""
+
+[[alert]]
+id = "link-down"
+name = "Link down"
+priority = "page"
+fire_after = 1
+clear_after = 5
+quiet_in_work = false
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.oper_up = 0
+"""
+
+[[alert]]
+id = "light-low"
+name = "Low light level"
+priority = "page"
+fire_after = 5
+clear_after = 60
+quiet_in_work = false
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.oper_up = 1 AND s.rx_dbm < -8
+"""
+
+[[alert]]
+id = "link-errors"
+name = "Link errors"
+priority = "page"
+fire_after = 1
+clear_after = 30
+quiet_in_work = false
+sql = """
+SELECT l.link_id AS key, l.site_id, s.t0, s.t1
+FROM link_state s JOIN links l USING (link_id)
+WHERE s.crc_per_min > 0
+"""
+
+[[alert]]
+id = "bgp-down"
+name = "BGP session down"
+priority = "page"
+fire_after = 1
+clear_after = 5
+quiet_in_work = false
+sql = """
+SELECT b.session_id AS key, b.site_id, s.t0, s.t1
+FROM bgp_state s JOIN bgp_sessions b USING (session_id)
+WHERE s.established = 0
+"""
+
+[[alert]]
+id = "cpu-high"
+name = "High CPU"
+priority = "page"
+fire_after = 5
+clear_after = 10
+quiet_in_work = false
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.cpu_pct > 80
+"""
+
+[[alert]]
+id = "memory-high"
+name = "High memory"
+priority = "queue"
+fire_after = 15
+clear_after = 60
+quiet_in_work = false
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.mem_pct > 75
+"""
+
+[[alert]]
+id = "inlet-hot"
+name = "Inlet temperature high"
+priority = "page"
+fire_after = 15
+clear_after = 30
+quiet_in_work = false
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.inlet_c > 30
+"""
+
+[[alert]]
+id = "power-supply"
+name = "Power supply failed"
+priority = "page"
+fire_after = 1
+clear_after = 30
+quiet_in_work = false
+sql = """
+SELECT d.device_id AS key, d.site_id, s.t0, s.t1
+FROM device_state s JOIN devices d USING (device_id)
+WHERE s.psu_failed > 0
+"""
+
+[[alert]]
+id = "server-unreachable"
+name = "Server unreachable"
+priority = "page"
+fire_after = 5
+clear_after = 15
+quiet_in_work = false
+sql = """
+SELECT v.server_id AS key, v.site_id, s.t0, s.t1
+FROM server_state s JOIN servers v USING (server_id)
+WHERE s.reachable = 0
+"""
+
+[[alert]]
+id = "server-hardware"
+name = "Server disk or GPU errors"
+priority = "queue"
+fire_after = 15
+clear_after = 240
+quiet_in_work = false
+sql = """
+SELECT v.server_id AS key, v.site_id, s.t0, s.t1
+FROM server_state s JOIN servers v USING (server_id)
+WHERE s.disk_errors > 10 OR s.gpu_errors > 10
+"""
