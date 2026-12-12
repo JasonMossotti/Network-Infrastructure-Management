@@ -22,7 +22,7 @@ def test_results_file_is_current(built):
 def test_local_links_resolve(built, name):
     page = built / name
     for ref in re.findall(r'(?:href|src)="([^"#:]+)"', page.read_text(encoding="utf-8")):
-        target = (page.parent / ref).resolve()
+        target = (page.parent / ref.split("?")[0]).resolve()
         assert (target / "index.html").exists() if target.is_dir() else target.exists(), ref
 
 
