@@ -64,6 +64,13 @@
    "site_id": "EU-C01"
   },
   {
+   "alert": "server-unreachable",
+   "fired": 127473,
+   "key": "AP-P03-s001",
+   "priority": "queue",
+   "site_id": "AP-P03"
+  },
+  {
    "alert": "power-or-fan",
    "fired": 128047,
    "key": "AM-M06-swi01",
@@ -114,7 +121,7 @@
   }
  ],
  "current": {
-  "alerts": 2080,
+  "alerts": 2078,
   "faults": 262,
   "faults_found": 223,
   "kinds": {
@@ -197,31 +204,31 @@
   "needless_share": 0.763,
   "page_classes": {
    "found": 176,
-   "noise": 1146,
+   "noise": 1144,
    "planned": 356,
    "repeat": 290
   },
-  "pages": 1968,
-  "pages_per_week": 151.4,
+  "pages": 1966,
+  "pages_per_week": 151.2,
   "per_alert": [
    {
     "faults": 19,
-    "fired": 245,
+    "fired": 244,
     "found": 10,
     "id": "device-unreachable",
     "name": "Device unreachable",
-    "noise": 129,
+    "noise": 128,
     "planned": 92,
     "priority": "page",
     "repeat": 14
    },
    {
     "faults": 47,
-    "fired": 473,
+    "fired": 472,
     "found": 28,
     "id": "link-down",
     "name": "Link down",
-    "noise": 172,
+    "noise": 171,
     "planned": 186,
     "priority": "page",
     "repeat": 87
@@ -328,6 +335,389 @@
   ],
   "queued_per_week": 8.6
  },
+ "events": {
+  "open": [
+   {
+    "age": 5395,
+    "alerts": 1,
+    "event_id": "E0308",
+    "key": "EU-P08-swi01",
+    "kind": "power-or-fan",
+    "late": true,
+    "owner": "Our team",
+    "paged": false,
+    "repair_id": "R0175",
+    "site_id": "EU-P08",
+    "step": "Part needed: send the part and book a visit"
+   },
+   {
+    "age": 11853,
+    "alerts": 2,
+    "event_id": "E0293",
+    "key": "L0528",
+    "kind": "optic-fading",
+    "late": false,
+    "owner": "Our team",
+    "paged": false,
+    "repair_id": "R0172",
+    "site_id": "EU-C01",
+    "step": "Reported fixed, being checked: wait for 24 healthy hours, then close"
+   },
+   {
+    "age": 11046,
+    "alerts": 2,
+    "event_id": "E0295",
+    "key": "L0088",
+    "kind": "optic-fading",
+    "late": false,
+    "owner": "Host network staff",
+    "paged": false,
+    "repair_id": "R0176",
+    "site_id": "AP-P10",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 5529,
+    "alerts": 1,
+    "event_id": "E0307",
+    "key": "AM-P08-s006",
+    "kind": "server-down",
+    "late": false,
+    "owner": "Host network staff",
+    "paged": false,
+    "repair_id": "R0174",
+    "site_id": "AM-P08",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 5169,
+    "alerts": 2,
+    "event_id": "E0309",
+    "key": "L0474",
+    "kind": "optic-fading",
+    "late": false,
+    "owner": "Data center remote hands",
+    "paged": false,
+    "repair_id": "R0179",
+    "site_id": "EU-C01",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 4407,
+    "alerts": 1,
+    "event_id": "E0312",
+    "key": "AM-M06-s011",
+    "kind": "server-part",
+    "late": false,
+    "owner": "Contract field technician",
+    "paged": false,
+    "repair_id": "R0177",
+    "site_id": "AM-M06",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 3567,
+    "alerts": 1,
+    "event_id": "E0313",
+    "key": "AP-P03-s001",
+    "kind": "server-down",
+    "late": false,
+    "owner": "Host network staff",
+    "paged": false,
+    "repair_id": "R0178",
+    "site_id": "AP-P03",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 2993,
+    "alerts": 1,
+    "event_id": "E0315",
+    "key": "AM-M06-swi01",
+    "kind": "power-or-fan",
+    "late": false,
+    "owner": "Contract field technician",
+    "paged": false,
+    "repair_id": "R0180",
+    "site_id": "AM-M06",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 2674,
+    "alerts": 1,
+    "event_id": "E0317",
+    "key": "EU-P09-s016",
+    "kind": "server-down",
+    "late": false,
+    "owner": "Host network staff",
+    "paged": false,
+    "repair_id": "R0181",
+    "site_id": "EU-P09",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 1877,
+    "alerts": 1,
+    "event_id": "E0320",
+    "key": "AP-P15-swi01",
+    "kind": "power-or-fan",
+    "late": false,
+    "owner": "Host network staff",
+    "paged": false,
+    "repair_id": "R0182",
+    "site_id": "AP-P15",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 1092,
+    "alerts": 1,
+    "event_id": "E0322",
+    "key": "AP-M04-s021",
+    "kind": "server-part",
+    "late": false,
+    "owner": "Contract field technician",
+    "paged": false,
+    "repair_id": "R0183",
+    "site_id": "AP-M04",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 868,
+    "alerts": 1,
+    "event_id": "E0323",
+    "key": "AM-M05-s034",
+    "kind": "server-part",
+    "late": false,
+    "owner": "Contract field technician",
+    "paged": false,
+    "repair_id": "R0184",
+    "site_id": "AM-M05",
+    "step": "Visit booked: attend the visit"
+   },
+   {
+    "age": 472,
+    "alerts": 2,
+    "event_id": "E0324",
+    "key": "L0803",
+    "kind": "connector",
+    "late": false,
+    "owner": "Data center remote hands",
+    "paged": false,
+    "repair_id": null,
+    "site_id": "AM-G01",
+    "step": "Ask who worked near the link in the last day."
+   }
+  ],
+  "score": {
+   "alerts": 453,
+   "by_kind": {
+    "bgp": {
+     "events": 27,
+     "nothing_wrong": 9,
+     "right": 18
+    },
+    "connector": {
+     "events": 16,
+     "nothing_wrong": 0,
+     "right": 16
+    },
+    "cooling": {
+     "events": 12,
+     "nothing_wrong": 7,
+     "right": 5
+    },
+    "device-down": {
+     "events": 34,
+     "nothing_wrong": 21,
+     "right": 13
+    },
+    "external-link": {
+     "events": 33,
+     "nothing_wrong": 9,
+     "right": 24
+    },
+    "fabric-link": {
+     "events": 1,
+     "nothing_wrong": 1,
+     "right": 0
+    },
+    "fiber-cut": {
+     "events": 3,
+     "nothing_wrong": 0,
+     "right": 3
+    },
+    "memory": {
+     "events": 14,
+     "nothing_wrong": 8,
+     "right": 6
+    },
+    "optic-fading": {
+     "events": 45,
+     "nothing_wrong": 7,
+     "right": 38
+    },
+    "power-or-fan": {
+     "events": 35,
+     "nothing_wrong": 0,
+     "right": 35
+    },
+    "server-down": {
+     "events": 34,
+     "nothing_wrong": 0,
+     "right": 34
+    },
+    "server-part": {
+     "events": 65,
+     "nothing_wrong": 0,
+     "right": 65
+    },
+    "site-down": {
+     "events": 5,
+     "nothing_wrong": 0,
+     "right": 5
+    }
+   },
+   "events": 324,
+   "faults_alerted": 261,
+   "faults_in_one_event": 260,
+   "mixed": 0,
+   "real": 262,
+   "right_cause": 262
+  },
+  "story": {
+   "event_id": "E0035",
+   "kind": "optic-fading",
+   "site_id": "AP-C01",
+   "steps": [
+    {
+     "at": 15989,
+     "detail": "Likely cause: optic losing light over days. Owner: data center remote hands.",
+     "what": "First alert. Event E0035 opens"
+    },
+    {
+     "at": 17744,
+     "detail": "Related alerts join the event and do not open new ones.",
+     "what": "2 alerts so far, still one event"
+    },
+    {
+     "at": 19133,
+     "detail": "Optic, OPT-100-SR, on L0604.",
+     "what": "Repair R0024 opens"
+    },
+    {
+     "at": 19265,
+     "detail": "By: data center remote hands.",
+     "what": "Job accepted"
+    },
+    {
+     "at": 21211,
+     "detail": "Telemetry still shows the fault, so the repair stays open and goes back with the evidence.",
+     "what": "Visit V0029: reported fixed"
+    },
+    {
+     "at": 22840,
+     "detail": "Telemetry is healthy for the next 24 hours, so the repair can close.",
+     "what": "Visit V0030: reported fixed"
+    },
+    {
+     "at": 29295,
+     "detail": "To: optics vendor.",
+     "what": "Return T0024 sent"
+    },
+    {
+     "at": 63078,
+     "detail": "The repair record is complete.",
+     "what": "Vendor credit received"
+    }
+   ]
+  }
+ },
+ "field": {
+  "demand": [
+   {
+    "expected": 41.0,
+    "high": 52,
+    "low": 30,
+    "recent": [
+     10,
+     13,
+     8,
+     9,
+     12,
+     10,
+     10,
+     10
+    ],
+    "region": "Americas"
+   },
+   {
+    "expected": 16.0,
+    "high": 23,
+    "low": 9,
+    "recent": [
+     6,
+     4,
+     5,
+     3,
+     4,
+     4,
+     3,
+     3
+    ],
+    "region": "Asia Pacific"
+   },
+   {
+    "expected": 21.5,
+    "high": 29,
+    "low": 14,
+    "recent": [
+     8,
+     4,
+     2,
+     3,
+     1,
+     5,
+     10,
+     10
+    ],
+    "region": "Europe"
+   }
+  ],
+  "quality": [
+   {
+    "disputed": 5,
+    "first_time": 0.667,
+    "late": 19,
+    "late_flag": true,
+    "on_time": 0.635,
+    "repairs": 39,
+    "reports": 44,
+    "visits": 52,
+    "worked_by": "Contract field technician"
+   },
+   {
+    "disputed": 19,
+    "first_time": 0.608,
+    "late": 12,
+    "late_flag": false,
+    "on_time": 0.912,
+    "repairs": 97,
+    "reports": 117,
+    "visits": 136,
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "disputed": 6,
+    "first_time": 0.595,
+    "late": 4,
+    "late_flag": false,
+    "on_time": 0.922,
+    "repairs": 37,
+    "reports": 42,
+    "visits": 51,
+    "worked_by": "Host network staff"
+   }
+  ]
+ },
  "proposed": {
   "alerts": 453,
   "faults": 262,
@@ -381,7 +771,7 @@
    "optic_degrade": {
     "faults": 38,
     "found": 37,
-    "median_minutes": 4020
+    "median_minutes": 4181
    },
    "psu_fail": {
     "faults": 20,
@@ -1205,88 +1595,6 @@
     "ratio": 0.0
    }
   ],
-  "open": [
-   {
-    "age_hours": 92,
-    "entity": "AM-P08-s006",
-    "part": "server board",
-    "repair_id": "R0174",
-    "site_id": "AM-P08",
-    "worked_by": "Host network staff"
-   },
-   {
-    "age_hours": 90,
-    "entity": "EU-P08-swi01",
-    "part": "fan",
-    "repair_id": "R0175",
-    "site_id": "EU-P08",
-    "worked_by": "Host network staff"
-   },
-   {
-    "age_hours": 79,
-    "entity": "L0088",
-    "part": "optic",
-    "repair_id": "R0176",
-    "site_id": "AP-P10",
-    "worked_by": "Host network staff"
-   },
-   {
-    "age_hours": 73,
-    "entity": "AM-M06-s011",
-    "part": "memory module",
-    "repair_id": "R0177",
-    "site_id": "AM-M06",
-    "worked_by": "Contract field technician"
-   },
-   {
-    "age_hours": 54,
-    "entity": "L0474",
-    "part": "optic",
-    "repair_id": "R0179",
-    "site_id": "EU-C01",
-    "worked_by": "Data center remote hands"
-   },
-   {
-    "age_hours": 49,
-    "entity": "AM-M06-swi01",
-    "part": "power supply",
-    "repair_id": "R0180",
-    "site_id": "AM-M06",
-    "worked_by": "Contract field technician"
-   },
-   {
-    "age_hours": 44,
-    "entity": "EU-P09-s016",
-    "part": "server board",
-    "repair_id": "R0181",
-    "site_id": "EU-P09",
-    "worked_by": "Host network staff"
-   },
-   {
-    "age_hours": 30,
-    "entity": "AP-P15-swi01",
-    "part": "power supply",
-    "repair_id": "R0182",
-    "site_id": "AP-P15",
-    "worked_by": "Host network staff"
-   },
-   {
-    "age_hours": 17,
-    "entity": "AP-M04-s021",
-    "part": "disk",
-    "repair_id": "R0183",
-    "site_id": "AP-M04",
-    "worked_by": "Contract field technician"
-   },
-   {
-    "age_hours": 14,
-    "entity": "AM-M05-s034",
-    "part": "memory module",
-    "repair_id": "R0184",
-    "site_id": "AM-M05",
-    "worked_by": "Contract field technician"
-   }
-  ],
   "repeats": {
    "by_party": [
     {
@@ -1302,8 +1610,8 @@
      "worked_by": "Data center remote hands"
     },
     {
-     "held": 0.865,
-     "repairs": 37,
+     "held": 0.861,
+     "repairs": 36,
      "repeats": 5,
      "worked_by": "Host network staff"
     }
@@ -1341,7 +1649,7 @@
      "entity": "EU-P11-rou01",
      "first": "R0033",
      "part": "power supply",
-     "second": "R0044",
+     "second": "R0045",
      "site_id": "EU-P11",
      "worked_by": "Host network staff"
     },
@@ -1465,12 +1773,267 @@
    ]
   }
  },
+ "repairs": {
+  "check_score": {
+   "caught": 30,
+   "reports": 203,
+   "wrong_reports": 30,
+   "wrongly_disputed": 0
+  },
+  "disputed": 30,
+  "pipeline": [
+   {
+    "age": 8618,
+    "entity": "EU-C01-s076",
+    "late": false,
+    "opened": 122422,
+    "owner": "Our team",
+    "part": "server board",
+    "repair_id": "R0169",
+    "site_id": "EU-C01",
+    "stage": "Reported fixed, being checked",
+    "step": "Wait for 24 healthy hours, then close",
+    "window_start": null,
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "age": 7286,
+    "entity": "L0528",
+    "late": false,
+    "opened": 123754,
+    "owner": "Our team",
+    "part": "optic",
+    "repair_id": "R0172",
+    "site_id": "EU-C01",
+    "stage": "Reported fixed, being checked",
+    "step": "Wait for 24 healthy hours, then close",
+    "window_start": null,
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "age": 5490,
+    "entity": "AM-P08-s006",
+    "late": false,
+    "opened": 125550,
+    "owner": "Host network staff",
+    "part": "server board",
+    "repair_id": "R0174",
+    "site_id": "AM-P08",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 133470,
+    "worked_by": "Host network staff"
+   },
+   {
+    "age": 5383,
+    "entity": "EU-P08-swi01",
+    "late": true,
+    "opened": 125657,
+    "owner": "Our team",
+    "part": "fan",
+    "repair_id": "R0175",
+    "site_id": "EU-P08",
+    "stage": "Part needed",
+    "step": "Send the part and book a visit",
+    "window_start": null,
+    "worked_by": "Host network staff"
+   },
+   {
+    "age": 4765,
+    "entity": "L0088",
+    "late": false,
+    "opened": 126275,
+    "owner": "Host network staff",
+    "part": "optic",
+    "repair_id": "R0176",
+    "site_id": "AP-P10",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 131370,
+    "worked_by": "Host network staff"
+   },
+   {
+    "age": 4388,
+    "entity": "AM-M06-s011",
+    "late": false,
+    "opened": 126652,
+    "owner": "Contract field technician",
+    "part": "memory module",
+    "repair_id": "R0177",
+    "site_id": "AM-M06",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 134850,
+    "worked_by": "Contract field technician"
+   },
+   {
+    "age": 3572,
+    "entity": "AP-P03-s001",
+    "late": false,
+    "opened": 127468,
+    "owner": "Host network staff",
+    "part": "server board",
+    "repair_id": "R0178",
+    "site_id": "AP-P03",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 131490,
+    "worked_by": "Host network staff"
+   },
+   {
+    "age": 3242,
+    "entity": "L0474",
+    "late": false,
+    "opened": 127798,
+    "owner": "Data center remote hands",
+    "part": "optic",
+    "repair_id": "R0179",
+    "site_id": "EU-C01",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 131160,
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "age": 2940,
+    "entity": "AM-M06-swi01",
+    "late": false,
+    "opened": 128100,
+    "owner": "Contract field technician",
+    "part": "power supply",
+    "repair_id": "R0180",
+    "site_id": "AM-M06",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 134790,
+    "worked_by": "Contract field technician"
+   },
+   {
+    "age": 2658,
+    "entity": "EU-P09-s016",
+    "late": false,
+    "opened": 128382,
+    "owner": "Host network staff",
+    "part": "server board",
+    "repair_id": "R0181",
+    "site_id": "EU-P09",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 131370,
+    "worked_by": "Host network staff"
+   },
+   {
+    "age": 1828,
+    "entity": "AP-P15-swi01",
+    "late": false,
+    "opened": 129212,
+    "owner": "Host network staff",
+    "part": "power supply",
+    "repair_id": "R0182",
+    "site_id": "AP-P15",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 132690,
+    "worked_by": "Host network staff"
+   },
+   {
+    "age": 1023,
+    "entity": "AP-M04-s021",
+    "late": false,
+    "opened": 130017,
+    "owner": "Contract field technician",
+    "part": "disk",
+    "repair_id": "R0183",
+    "site_id": "AP-M04",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 134190,
+    "worked_by": "Contract field technician"
+   },
+   {
+    "age": 835,
+    "entity": "AM-M05-s034",
+    "late": false,
+    "opened": 130205,
+    "owner": "Contract field technician",
+    "part": "memory module",
+    "repair_id": "R0184",
+    "site_id": "AM-M05",
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 134760,
+    "worked_by": "Contract field technician"
+   }
+  ],
+  "returns": [
+   {
+    "credited": 23,
+    "median_days": 13,
+    "not_sent": 5,
+    "overdue": [
+     "T0075"
+    ],
+    "returns": 34,
+    "vendor": "Optics vendor",
+    "with_vendor": 6
+   },
+   {
+    "credited": 33,
+    "median_days": 13,
+    "not_sent": 10,
+    "overdue": [
+     "T0009",
+     "T0090",
+     "T0113"
+    ],
+    "returns": 45,
+    "vendor": "Router and switch vendor",
+    "with_vendor": 2
+   },
+   {
+    "credited": 69,
+    "median_days": 16,
+    "not_sent": 14,
+    "overdue": [
+     "T0081",
+     "T0105",
+     "T0106"
+    ],
+    "returns": 93,
+    "vendor": "Server vendor",
+    "with_vendor": 10
+   }
+  ],
+  "stages": [
+   {
+    "accept": 80,
+    "arrive": 3169,
+    "finish": 82,
+    "repairs": 39,
+    "worked_by": "Contract field technician"
+   },
+   {
+    "accept": 59,
+    "arrive": 3506,
+    "finish": 88,
+    "repairs": 96,
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "accept": 58,
+    "arrive": 2556,
+    "finish": 72,
+    "repairs": 36,
+    "worked_by": "Host network staff"
+   }
+  ]
+ },
  "site_alerts": {
   "AM-C01": 9,
   "AM-C02": 9,
   "AM-G01": 24,
   "AM-M01": 1,
-  "AM-M03": 5,
+  "AM-M03": 6,
   "AM-M04": 1,
   "AM-M05": 1,
   "AM-M06": 2,

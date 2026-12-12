@@ -1,28 +1,40 @@
 {
  "current": {
-  "found_share": 0.8404,
+  "found_share": 0.841,
   "needless_share": {
    "max": 78.3,
    "median": 76.2,
    "min": 72.9
   },
   "pages_per_week": {
-   "max": 160.6,
-   "median": 149.8,
-   "min": 140.8
+   "max": 160.5,
+   "median": 150.1,
+   "min": 140.9
   }
  },
- "faults": 15866,
+ "events": {
+  "events": 19342,
+  "mixed": 11,
+  "one_event": 0.9958,
+  "right_cause": 0.9965
+ },
+ "faults": 15861,
+ "field": {
+  "forecasts": 180,
+  "inside": 135,
+  "late_false": 0,
+  "late_found": 57
+ },
  "proposed": {
-  "found_share": 0.9922,
+  "found_share": 0.9921,
   "needless_share": {
    "max": 48.2,
-   "median": 39.1,
+   "median": 38.9,
    "min": 34.5
   },
   "pages_per_week": {
    "max": 10.5,
-   "median": 9.5,
+   "median": 9.4,
    "min": 8.5
   }
  },
@@ -31,5 +43,11 @@
   "false_flags": 4,
   "memory_found": 56,
   "optic_found": 54
+ },
+ "repairs": {
+  "caught": 1904,
+  "reports": 12561,
+  "wrong_reports": 1904,
+  "wrongly_disputed": 0
  }
 }

@@ -14,11 +14,11 @@ This demo simulates 13 weeks of that network: 72 sites, 390 network devices, 1,0
 
 | | Current alerts | Proposed alerts |
 |---|---|---|
-| Pages a week | 151.4 | 9.2 |
+| Pages a week | 151.2 | 9.2 |
 | Pages with nothing to fix | 76% | 39% |
 | Faults found, of 262 | 223 | 261 |
 
-The price: most urgent faults page a few minutes later, and memory leaks are noticed later. On 60 other simulated quarters that were not used to set the limits, the proposed alerts paged a median of 9.5 times a week and found 99.2% of faults. The faults are simulated, so this tests the method. A real network would need limits set from its own history.
+The price: most urgent faults page a few minutes later, and memory leaks are noticed later. On 60 other simulated quarters that were not used to set the limits, the proposed alerts paged a median of 9.4 times a week and found 99.2% of faults. The faults are simulated, so this tests the method. A real network would need limits set from its own history.
 
 ## Pages
 
@@ -26,10 +26,10 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 |---|---|---|
 | Overview | What needs the manager's attention? | Built |
 | Alert workbench | Which alerts find real faults, and which only make noise? Includes a SQL lab that runs in the browser. | Built |
+| Event desk | Which alerts are one fault, who owns it, and what is the next runbook step? | Built |
+| Repair pipeline | Where is every repair and vendor return, and did the fix hold? | Built |
+| Field operations | Are visits on time, is the work right the first time, and how many visits are coming? | Built |
 | Fleet reliability | Which parts fail more than their peers, and which repairs did not hold? | Built |
-| Event desk | Which alerts are one fault, who owns it, and what is the next runbook step? | Phase 2 |
-| Repair pipeline | Where is every repair and vendor return, and did the fix hold? | Phase 2 |
-| Field operations | Which technician visits are due, by region and time zone? | Phase 2 |
 | Team development, Weekly review | Is every shift covered, and what should we train next? | Phase 3 |
 | Change gate, Site readiness | Does planned work overlap or remove the last redundant path? Is a site ready to open or close? | Phase 4 |
 | Live adapters | Read-only connections to real monitoring sources | Phase 5 |
@@ -39,6 +39,8 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 - **Alerts are SQL.** Each alert in [alerts/](alerts) is a query plus timing rules, and each proposed one states its reason. The alert engine is [src/nim/alerts.py](src/nim/alerts.py).
 - **The answer key is separate.** Planted faults are in `truth_` tables. Alerts may not read them, and the loader rejects any that try.
 - **Alerts cannot see the future.** A test cuts the data in half and requires the same alerts up to that point.
+- **One fault becomes one event.** [src/nim/events.py](src/nim/events.py) groups alerts by equipment, topology and shared fiber path, and [runbooks/](runbooks) holds the steps for each kind of event.
+- **Repairs are checked against telemetry.** A "fixed" report must be followed by 24 healthy hours. A disputed report means the records do not agree, not that someone was dishonest.
 - **The browser runs the same engine.** A test compares the JavaScript and Python engines on every alert.
 - **Part problems need evidence.** A part is marked only when its failure count would be very unlikely at the rate of its peers.
 

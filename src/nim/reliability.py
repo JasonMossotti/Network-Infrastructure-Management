@@ -73,9 +73,3 @@ def repeat_repairs(db):
         last[(entity, part)] = dict(id=rid, closed=closed, by=by)
     return dict(by_party=[dict(worked_by=p, repairs=total[p], repeats=again[p], held=round(1 - again[p] / total[p], 3))
                           for p in sorted(total)], pairs=pairs)
-
-
-def open_repairs(db, end):
-    return [dict(repair_id=r, entity=e, part=p, site_id=s, worked_by=w, age_hours=round((end - o) / 60))
-            for r, e, p, s, w, o in db.execute("SELECT repair_id, entity, part, site_id, worked_by, opened FROM repairs "
-                                               "WHERE closed IS NULL ORDER BY opened")]

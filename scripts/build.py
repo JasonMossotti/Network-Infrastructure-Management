@@ -8,13 +8,14 @@ import argparse
 import json
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nim import alerts, pages, reliability, score  # noqa: E402
+from nim import alerts, desk, events, reliability, repairs, score, website  # noqa: E402
 from nim.model import BAD_LOT, BAD_SERVER, build_network, load_config  # noqa: E402
 from nim.simulate import simulate  # noqa: E402
 from nim.store import build_store  # noqa: E402
@@ -36,20 +37,34 @@ def measure(cfg, sim, db):
         if i["fired"] >= end - 28 * 1440:
             counts[i["site_id"]] = counts.get(i["site_id"], 0) + 1
     res["site_alerts"] = counts
-    res["reliability"] = dict(groups=reliability.part_groups(db, end), repeats=reliability.repeat_repairs(db),
-                              open=reliability.open_repairs(db, end))
+    res["reliability"] = dict(groups=reliability.part_groups(db, end), repeats=reliability.repeat_repairs(db))
+    grouped, checks = events.group(db, live, alerts.load_catalog("proposed")), repairs.check_reports(db, end)
+    pipeline = repairs.pipeline(db, end, checks)
+    res["events"] = dict(score=events.score(db, grouped), open=desk.open_events(db, grouped, pipeline, end), story=desk.story(db, grouped, checks, end))
+    res["repairs"] = dict(pipeline=pipeline, check_score=repairs.score_checks(db, checks), disputed=sum(c == "disputed" for c in checks.values()),
+                          stages=repairs.stage_times(db, checks), returns=repairs.returns(db, end))
+    res["field"] = dict(quality=repairs.field_quality(db, checks), demand=repairs.demand(db, end))
     return res
 
 
 def robustness(cfg, net, n):
     per = {c: [] for c in CATALOGS}
     optic = memory = false = 0
+    total = Counter()
     for seed in range(1, n + 1):
         sim = simulate(cfg, seed=seed, net=net)
         db = build_store(sim)
         for c in CATALOGS:
             catalog = alerts.load_catalog(c)
-            per[c].append(score.summarize(db, catalog, score.classify(db, alerts.run_catalog(db, catalog, sim["end"])), sim["end"]))
+            run = score.classify(db, alerts.run_catalog(db, catalog, sim["end"]))
+            per[c].append(score.summarize(db, catalog, run, sim["end"]))
+        grouped = events.score(db, events.group(db, run, catalog))      # the proposed catalog is the last one
+        grouped.pop("by_kind")
+        checks = repairs.check_reports(db, sim["end"])
+        inside, forecasts = repairs.backtest(db, sim["end"])
+        late = {q["worked_by"] for q in repairs.field_quality(db, checks) if q["late_flag"]}
+        total.update(grouped | repairs.score_checks(db, checks) | dict(
+            inside=inside, forecasts=forecasts, late_found="Contract field technician" in late, late_false=len(late - {"Contract field technician"})))
         flagged = {(g["part"], g["group"]) for g in reliability.part_groups(db, sim["end"]) if g["flagged"]}
         planted = {("optic", BAD_LOT), ("memory module", BAD_SERVER)}
         optic, memory = optic + (("optic", BAD_LOT) in flagged), memory + (("memory module", BAD_SERVER) in flagged)
@@ -59,7 +74,11 @@ def robustness(cfg, net, n):
     def spread(values):
         return dict(median=round(median(values), 1), min=min(values), max=max(values))
     out = dict(quarters=n, faults=sum(s["faults"] for s in per["current"]),
-               reliability=dict(optic_found=optic, memory_found=memory, false_flags=false))
+               reliability=dict(optic_found=optic, memory_found=memory, false_flags=false),
+               events=dict(events=total["events"], mixed=total["mixed"], right_cause=round(total["right_cause"] / total["real"], 4),
+                           one_event=round(total["faults_in_one_event"] / total["faults_alerted"], 4)),
+               repairs={k: total[k] for k in ("reports", "wrong_reports", "caught", "wrongly_disputed")},
+               field={k: total[k] for k in ("inside", "forecasts", "late_found", "late_false")})
     for c in CATALOGS:
         out[c] = dict(pages_per_week=spread([s["pages_per_week"] for s in per[c]]),
                       needless_share=spread([round(s["needless_share"] * 100, 1) for s in per[c]]),
@@ -108,7 +127,7 @@ def main():
     res["schema"] = schema(db)
     res["network"] = dict(sites=net["sites"], counts={k: len(v) for k, v in net.items()})
     db.close()
-    pages.write_site(cfg, res, args.out)
+    website.write_site(cfg, res, args.out)
     print(f"Built {args.out}")
 
 

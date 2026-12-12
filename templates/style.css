@@ -35,6 +35,7 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; vertical-align: bottom; }
 td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; vertical-align: top; }
 .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.id { white-space: nowrap; }
 .decide { margin: 0; padding-left: 20px; }
 .decide li { margin-bottom: 10px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 10px; font-size: 13px; }
@@ -65,3 +66,9 @@ pre { font: 13px/1.5 ui-monospace, Consolas, monospace; overflow-x: auto; backgr
 #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 5px 9px; border-radius: 5px; max-width: 300px; display: none; z-index: 5; }
 footer { max-width: 1120px; margin: 0 auto; padding: 0 20px 32px; font-size: 13px; color: var(--muted); }
 @media (max-width: 600px) { main { padding: 18px 12px 32px; } section { padding: 14px; } h1 { font-size: 24px; } }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 12px; }
+.timeline li::before { content: ""; position: absolute; left: -22px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--found); }
+.timeline span, .timeline b { display: block; }
+.weeks { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
+.weeks span { width: 16px; background: var(--found); border-radius: 3px 3px 0 0; }

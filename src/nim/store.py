@@ -20,7 +20,8 @@ def build_store(sim: dict, path: str = ":memory:") -> sqlite3.Connection:
     for name, (key, timelines) in sim["state"].items():
         _table(db, name, [{key: k, "t0": t0, "t1": t1, **v} for k, tl in timelines.items() for t0, t1, v in tl.rows()])
     _table(db, "planned_work", sim["work"])
-    _table(db, "repairs", sim["repairs"])
+    for name in ("repairs", "visits", "returns", "truth_repairs", "truth_visits"):
+        _table(db, name, sim[name])
     _table(db, "truth_faults", sim["faults"])
     db.execute("CREATE TABLE truth_effects (fault_id, key)")
     db.executemany("INSERT INTO truth_effects VALUES (?, ?)", sim["effects"])

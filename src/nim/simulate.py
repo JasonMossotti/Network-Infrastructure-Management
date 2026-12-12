@@ -9,6 +9,7 @@ import random
 from bisect import bisect_right
 from collections import defaultdict
 
+from .fieldwork import DAYTIME, is_daytime, simulate_fieldwork
 from .model import BAD_LOT, BAD_SERVER, build_network
 
 HOUR, DAY = 60, 1440
@@ -59,7 +60,7 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
     seed = cfg["period"]["seed"] if seed is None else seed
     end = cfg["minutes"]
     # Each layer has its own random stream, so adding to one never changes another.
-    streams = {k: random.Random(f"{seed}:{k}") for k in ("base", "faults", "decoys", "work", "repairs")}
+    streams = {k: random.Random(f"{seed}:{k}") for k in ("base", "faults", "decoys", "work", "repairs", "hours")}
     b = streams["base"]
 
     dev, link, bgp, srv, site = {}, {}, {}, {}, {}
@@ -118,23 +119,34 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
     f, r = streams["faults"], streams["repairs"]
     busy = set()          # one unrelated fault per target keeps the answer key unambiguous
 
+    site_info = {x["site_id"]: x for x in net["sites"]}
+    hours = streams["hours"]
+
+    def hands_on(target, t1):
+        """Where hands-on staff work in the day, a repair that would end at night waits for the next day shift."""
+        s = site_info[site_of[target]]
+        if s["kind"] not in DAYTIME or is_daytime(t1, s["utc_offset"]):
+            return t1
+        local = (t1 + s["utc_offset"] * HOUR) % DAY
+        return t1 + (9 * HOUR - local) % DAY + hours.randint(0, 8 * HOUR)
+
     def record_repair(kind, target, where, t0, t1):
         if target in links_by_id:
             model, lot = links_by_id[target]["optic_model"], links_by_id[target]["optic_lot"]
         else:
             model, lot = server_model.get(target) or device_model[target], None
         # Slow faults are noticed part way through; the rest within a couple of hours.
-        opened = int(t0 + (r.uniform(0.3, 0.7) * (t1 - t0) if kind == "optic_degrade" else r.uniform(5, 90)))
+        opened = int(t0 + (r.uniform(0.3, 0.7) * (t1 - t0) if kind == "optic_degrade" else r.uniform(5, min(90, (t1 - t0) / 2))))
         if opened < end:
             repairs.append(dict(repair_id=None, entity=target, site_id=where, part=PARTS[kind],
                                 model=model, lot=lot, opened=opened, closed=t1 if t1 < end else None,
-                                worked_by=hands[where]))
+                                worked_by=hands[where], fixed_at=t1))
 
     def apply_fault(kind, target, t0, repeat_of=None):
         t0 = int(t0)
         keys = [target]
         if kind == "optic_degrade":
-            t1, drop = int(t0 + f.uniform(4, 16) * DAY), f.uniform(4.5, 9)
+            t1, drop = hands_on(target, int(t0 + f.uniform(4, 16) * DAY)), f.uniform(4.5, 9)
 
             def fade(v, t, a, z):
                 lost = drop * (t - a) / (z - a)
@@ -161,10 +173,10 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
             for k in keys:
                 link[k].add(t0, t1, down_link)
         elif kind in ("psu_fail", "fan_fail"):
-            t1 = int(t0 + f.uniform(12, 110) * HOUR)
+            t1 = hands_on(target, int(t0 + f.uniform(12, 110) * HOUR))
             dev[target].add(t0, t1, _set(**{kind.split("_")[0] + "_failed": 1}))
         elif kind == "device_crash":
-            t1 = int(t0 + f.uniform(1, 10) * HOUR)
+            t1 = hands_on(target, int(t0 + f.uniform(1, 10) * HOUR))
             keys = take_down_device(target, t0, t1)
         elif kind == "memory_leak":
             t1 = int(t0 + f.uniform(4, 11) * DAY)
@@ -192,10 +204,10 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
             for k in keys:
                 dev[k].add(t0, t1, warm, step=30)
         elif kind == "server_dead":
-            t1 = int(t0 + f.uniform(8, 140) * HOUR)
+            t1 = hands_on(target, int(t0 + f.uniform(8, 140) * HOUR))
             srv[target].add(t0, t1, unreachable)
         else:
-            t1 = int(t0 + f.uniform(10, 150) * HOUR)
+            t1 = hands_on(target, int(t0 + f.uniform(10, 150) * HOUR))
             attr = {"server_disk": "disk_errors", "server_memory": "memory_errors", "gpu_fault": "gpu_errors"}[kind]
             srv[target].add(t0, t1, _set(**{attr: f.randint(12, 90)}))
         fid = f"F{len(faults) + 1:03d}"
@@ -241,6 +253,7 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
     repairs.sort(key=lambda x: x["opened"])
     for i, x in enumerate(repairs):
         x["repair_id"] = f"R{i + 1:04d}"
+    truth_repairs = [dict(repair_id=x["repair_id"], fixed_at=x.pop("fixed_at")) for x in repairs]
 
     # Planned work: announced windows, at night local time, when equipment really does go away for a while.
     w, work, n_ = streams["work"], [], cfg["decoys"]
@@ -289,6 +302,11 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
         k, t = q.choice(all_links), when()
         link[k].add(t, t + lasts(6), _set(crc_per_min=q.randint(1, 40)))
 
-    return dict(net=net, end=end, seed=seed, faults=faults, effects=effects, repairs=repairs, work=work,
-                state=dict(device_state=("device_id", dev), link_state=("link_id", link), bgp_state=("session_id", bgp),
-                           server_state=("server_id", srv), site_state=("site_id", site)))
+    sim = dict(net=net, end=end, seed=seed, faults=faults, effects=effects, repairs=repairs, work=work,
+               truth_repairs=truth_repairs,
+               state=dict(device_state=("device_id", dev), link_state=("link_id", link), bgp_state=("session_id", bgp),
+                          server_state=("server_id", srv), site_state=("site_id", site)))
+    field = simulate_fieldwork(sim)
+    for x in repairs:
+        x["accepted"] = field["accepted"][x["repair_id"]]
+    return sim | dict(visits=field["visits"], returns=field["returns"], truth_visits=field["truth_visits"])

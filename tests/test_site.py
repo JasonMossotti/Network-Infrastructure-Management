@@ -10,7 +10,7 @@ import pytest
 from nim import alerts, score
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "alerts/index.html", "reliability/index.html")
+PAGES = tuple(f"{t}index.html" for t in ("", "alerts/", "events/", "repairs/", "field/", "reliability/"))
 
 
 def test_results_file_is_current(built):
@@ -31,7 +31,9 @@ def test_pages_state_the_measured_numbers(built):
     home, page = ((built / p).read_text(encoding="utf-8") for p in PAGES[:2])
     for name in ("current", "proposed"):
         assert str(res[name]["pages_per_week"]) in home and str(res[name]["pages_per_week"]) in page
-    assert f'{len(res["reliability"]["open"])} open repairs' in home
+    pipeline = res["repairs"]["pipeline"]
+    assert f'<b>{len(pipeline)}</b>repairs not yet confirmed' in home
+    assert all(p["repair_id"] in (built / "repairs/index.html").read_text(encoding="utf-8") for p in pipeline)
 
 
 def test_readme_states_the_measured_numbers():

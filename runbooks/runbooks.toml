@@ -1,0 +1,125 @@
+# One runbook for each kind of event. Steps are written for the engineer on shift.
+# `verify` is the evidence needed before the event closes.
+
+[site-down]
+name = "Whole site down"
+steps = [
+  "Confirm from a second location that the site is unreachable.",
+  "Check for announced work by the host network or the building.",
+  "Call the host network's operations desk. Ask about power and their own outages.",
+  "Check that traffic has moved to other sites.",
+]
+verify = "The site answers probes, and its routers, links and servers are all back."
+
+[fiber-cut]
+name = "Fiber cut"
+steps = [
+  "List the circuits that failed together and confirm that they share a path.",
+  "Open one ticket with the carrier for the path. Ask for the location and a repair time.",
+  "Check the load on the remaining paths. Stop planned work that touches them.",
+  "Ask the carrier for an update every two hours until light returns.",
+]
+verify = "Every circuit on the path is up, and light is near its level at install."
+
+[device-down]
+name = "Router or switch down"
+steps = [
+  "Try the out-of-band console.",
+  "Check that the second device is carrying the traffic.",
+  "Ask the people at the site for the state of the power and status lights.",
+  "Ask them to power-cycle it once. If it does not return, open a repair for a replacement.",
+]
+verify = "The device is reachable, and its links and BGP sessions are up for 24 hours."
+
+[external-link]
+name = "External link down"
+steps = [
+  "Check light and errors at our end to decide which side has the fault.",
+  "Check for announced work by the other party.",
+  "Open a ticket with the other party and send the light readings.",
+  "Check the load on the links that took over.",
+]
+verify = "The link is up, its BGP session is up, and errors are zero."
+
+[fabric-link]
+name = "Fabric link down"
+steps = [
+  "Confirm that both devices are up.",
+  "Reseat the optic at one end, then at the other.",
+  "Swap the optic, then the fiber. Change one thing at a time.",
+]
+verify = "The link is up for 24 hours without errors."
+
+[optic-fading]
+name = "Optic losing light over days"
+steps = [
+  "Compare the light level with its level at install and note the rate of loss.",
+  "Check the optic's lot on the Fleet reliability page.",
+  "Open a repair to replace the optic before the link starts to drop traffic.",
+  "Keep the old optic for the vendor return.",
+]
+verify = "Light is within 2 dB of its level at install, with no errors for 24 hours."
+
+[connector]
+name = "Sudden loss of light"
+steps = [
+  "Ask who worked near the link in the last day.",
+  "Ask the people at the site to inspect and clean both connectors.",
+  "If cleaning does not restore the light, swap the fiber and then the optic.",
+]
+verify = "Light is within 2 dB of its level at install, with no errors for 24 hours."
+
+[bgp]
+name = "BGP session down, link up"
+steps = [
+  "Read the last notification message on the session.",
+  "Compare recent configuration changes at our end.",
+  "Contact the other network's operations desk with the message and the time.",
+  "Check that traffic has moved to other sessions.",
+]
+verify = "The session is established and the expected number of routes has returned."
+
+[memory]
+name = "Memory filling up"
+steps = [
+  "Find the process that is growing and save its details for the vendor.",
+  "Check the software version against the known-defect list.",
+  "Move traffic away and restart in an announced window.",
+]
+verify = "Memory is back to its normal level and flat for 24 hours."
+
+[cooling]
+name = "Site cooling problem"
+steps = [
+  "Confirm the temperature on a second device in the same room.",
+  "Call the building operator. Ask for a repair time.",
+  "Reduce load if the temperature is still rising after 30 minutes.",
+]
+verify = "Inlet temperature is back to normal and steady."
+
+[power-or-fan]
+name = "Power supply or fan failed"
+steps = [
+  "Confirm that the second unit is healthy and carrying the load.",
+  "Check the site's power feed. Two failures at one site suggest the feed.",
+  "Open a repair to replace the unit, and reserve a spare.",
+]
+verify = "Both units report healthy for 24 hours."
+
+[server-down]
+name = "Server down"
+steps = [
+  "Try the management controller and read its event log.",
+  "Power-cycle it once from the controller.",
+  "If it does not return, open a repair with the log attached.",
+]
+verify = "The server is reachable for 24 hours and back in service."
+
+[server-part]
+name = "Server part failing"
+steps = [
+  "Read the error count and name the failing slot.",
+  "Take the server out of service.",
+  "Open a repair for the part and state the slot in the request.",
+]
+verify = "Error counts stay at zero for 24 hours."

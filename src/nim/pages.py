@@ -6,7 +6,7 @@ from datetime import timedelta
 from html import escape
 
 from .alerts import load_catalog
-from .model import KIND_LABEL, ROOT
+from .model import KIND_LABEL
 
 KINDS = {
     "optic_degrade": "Fading optic", "connector_dirty": "Dirty fiber connector", "link_outage": "External link outage",
@@ -16,14 +16,15 @@ KINDS = {
     "server_disk": "Failing disk", "server_memory": "Failing memory", "gpu_fault": "GPU fault"}
 CLASS_LABEL = {"found": "Found a fault", "repeat": "Same fault again", "planned": "Planned work", "noise": "Nothing wrong"}
 REPO = "https://github.com/JasonMossotti/Network-Infrastructure-Management"
-TABS = [("", "Overview"), ("alerts", "Alert workbench"), ("reliability", "Fleet reliability")]
+TABS = [("", "Overview"), ("alerts", "Alert workbench"), ("events", "Event desk"), ("repairs", "Repair pipeline"),
+        ("field", "Field operations"), ("reliability", "Fleet reliability")]
 
 # The work of several operations managers, and where each part lives. Phases are the build order in the README.
 FUNCTIONS = [
     ("Maintenance operations", "Alerts worth waking someone for; faults noticed early", "Alert workbench", "Built"),
     ("Hardware reliability", "Parts that fail too often; evidence for the vendor; repairs that did not hold", "Fleet reliability", "Built"),
-    ("Incident and repair", "One fault, one owner, next step; returns to the vendor", "Event desk, Repair pipeline", "Phase 2"),
-    ("Field operations", "Technician visits by region and time zone; done on time; done right the first time; demand forecast", "Field operations", "Phase 2"),
+    ("Incident and repair", "One fault, one owner, next step; returns to the vendor", "Event desk, Repair pipeline", "Built"),
+    ("Field operations", "Technician visits by region and time zone; done on time; done right the first time; demand forecast", "Field operations", "Built"),
     ("Team leadership", "Cover on every shift; skills evidence; training and onboarding", "Team development, Weekly review", "Phase 3"),
     ("Change safety", "Overlapping work; the last redundant path; changes that match a known defect", "Change gate", "Phase 4"),
     ("Capacity and site planning", "Power, space and spares by site; sites ready to open or close", "Site readiness", "Phase 4"),
@@ -75,8 +76,7 @@ def overview(cfg, res):
     as_of = cfg["start"] + timedelta(minutes=cfg["minutes"])
     quiet = max((a for a in cur["per_alert"] if a["priority"] == "page" and not a["faults"]), key=lambda a: a["fired"])
     flagged = [g for g in rel["groups"] if g["flagged"]]
-    oldest = rel["open"][0]
-    pages_now = [a for a in res["active"] if a["priority"] == "page"]
+    pipeline, quality = res["repairs"]["pipeline"], res["field"]["quality"]
     decide = [
         f'<b>Adopt the proposed alerts.</b> They page {new["pages_per_week"]} times a week, where the current ones page '
         f'{cur["pages_per_week"]} times, and they find {new["faults_found"]} of {new["faults"]} faults where the current ones '
@@ -87,9 +87,14 @@ def overview(cfg, res):
     ]
     decide[2] += "; ".join(f'{escape(g["part"].capitalize())} {escape(g["group"])} failed {g["failures"]} times, where its peers '
                            f'predict {g["expected"]}' for g in flagged) + '. <a href="reliability/">See the evidence</a>.'
-    decide.append(f'<b>Chase {oldest["repair_id"]}.</b> This {escape(oldest["part"])} repair at {oldest["site_id"]} has been open '
-                  f'{minutes(oldest["age_hours"] * 60)}, the longest of {len(rel["open"])} open repairs. '
-                  f'The work is with: {escape(oldest["worked_by"].lower())}.')
+    for q in quality:
+        if q["late_flag"]:
+            decide.append(f'<b>Raise late arrivals with the field contractor.</b> {q["worked_by"]}s arrived late for {q["late"]} of {q["visits"]} visits. '
+                          f'<a href="field/">See the comparison</a>.')
+    late = [p for p in pipeline if p["late"]]
+    if late:
+        decide.append(f'<b>Move {len(late)} late repair{"s" if len(late) > 1 else ""}.</b> ' + "; ".join(
+            f'{p["repair_id"]} at {p["site_id"]}: {p["step"][0].lower() + p["step"][1:]} (with {p["owner"].lower()})' for p in late) + '. <a href="repairs/">See all repairs</a>.')
     by_site = {s: n for s, n in res["site_alerts"].items()}
     active_sites = {a["site_id"] for a in res["active"]}
     grid = ""
@@ -106,9 +111,9 @@ def overview(cfg, res):
 <p class="lead">This is the manager’s view of a fictional edge network: {net["counts"]["sites"]} sites, {net["counts"]["devices"]} network devices and
 {net["counts"]["servers"]:,} servers. Most sites sit in buildings the operator does not own, so most repairs are done by someone else.</p>
 <p class="muted">Position at {as_of:%B} {as_of.day}, {as_of.year}, 00:00 UTC, after {cfg["period"]["weeks"]} simulated weeks.</p>
-{tiles([(len(res["active"]), f'open alerts, {len(pages_now)} of them pages'), (len(rel["open"]), "open hardware repairs"),
+{tiles([(len(res["events"]["open"]), "open events"), (len(pipeline), "repairs not yet confirmed"),
         (f'{cur["pages_per_week"]:.0f} → {new["pages_per_week"]:.0f}', "pages a week, current alerts and proposed"),
-        (len(rel["repeats"]["pairs"]), f'of {sum(p["repairs"] for p in rel["repeats"]["by_party"])} closed repairs failed again within 30 days')])}
+        (f'{res["repairs"]["disputed"]} of {res["repairs"]["check_score"]["reports"]}', "fixed reports that telemetry disputed")])}
 <section><h2>Decisions for the manager</h2><ol class="decide">{"".join(f"<li>{d}</li>" for d in decide)}</ol></section>
 <section><h2>Alerts by site, last 4 weeks</h2>
 <p class="muted">Each box is a site, with its alert count under the proposed alerts. A heavy red border means an alert is still open.</p>{grid}</section>
@@ -195,8 +200,6 @@ def reliability_page(cfg, res):
                       for p in rel["repeats"]["by_party"])
     pairs = "".join(f'<tr><td>{p["first"]} → {p["second"]}</td><td>{p["site_id"]}</td><td>{p["entity"]}</td><td>{p["part"].capitalize()}</td>'
                     f'<td class="n">{p["days"]}</td><td>{p["worked_by"]}</td></tr>' for p in rel["repeats"]["pairs"])
-    opened = "".join(f'<tr><td>{o["repair_id"]}</td><td>{o["site_id"]}</td><td>{o["entity"]}</td><td>{o["part"].capitalize()}</td>'
-                     f'<td class="n">{minutes(o["age_hours"] * 60)}</td><td>{o["worked_by"]}</td></tr>' for o in rel["open"])
     names = " and ".join(f'{g["part"]} {escape(g["group"])}' for g in flagged)
     body = f"""<h1>Which parts fail too often, and which repairs do not hold?</h1>
 <p class="lead">{len(flagged)} part groups fail far more than their peers: {names}. Everything else is within the range chance would produce.</p>
@@ -211,18 +214,5 @@ server memory {rob["memory_found"]} times. It marked {rob["false_flags"]} groups
 <section><h2>Repairs that failed again within 30 days</h2>
 <div class="scroll"><table><tr><th>Work done by</th><th class="n">Repairs closed</th><th class="n">Failed again</th><th class="n">Held</th></tr>{parties}</table></div>
 <p class="small muted">The simulation gives all three groups the same chance of a repeat, so the gaps between them here are luck. With this few repairs, a gap this size is a reason to look and not a verdict.</p>
-<details><summary>The {len(rel["repeats"]["pairs"])} repeat repairs</summary><div class="scroll"><table><tr><th>Repairs</th><th>Site</th><th>Equipment</th><th>Part</th><th class="n">Days later</th><th>First repair by</th></tr>{pairs}</table></div></details></section>
-<section><h2>Open repairs, oldest first</h2>
-<div class="scroll"><table><tr><th>Repair</th><th>Site</th><th>Equipment</th><th>Part</th><th class="n">Open for</th><th>Work is with</th></tr>{opened}</table></div></section>"""
+<details><summary>The {len(rel["repeats"]["pairs"])} repeat repairs</summary><div class="scroll"><table><tr><th>Repairs</th><th>Site</th><th>Equipment</th><th>Part</th><th class="n">Days later</th><th>First repair by</th></tr>{pairs}</table></div></details></section>"""
     return page("reliability", "Fleet reliability", body)
-
-
-def write_site(cfg, res, out):
-    for tab, html in (("", overview(cfg, res)), ("alerts", alerts_page(cfg, res)), ("reliability", reliability_page(cfg, res))):
-        (out / tab).mkdir(parents=True, exist_ok=True)
-        (out / tab / "index.html").write_text(html, encoding="utf-8", newline="\n")
-    for name in ("style.css", "site.js", "engine.js", "lab.js"):
-        (out / name).write_bytes((ROOT / "templates" / name).read_bytes())
-    (out / "vendor").mkdir(exist_ok=True)
-    for f in (ROOT / "vendor" / "sqljs").iterdir():
-        (out / "vendor" / f.name).write_bytes(f.read_bytes())
