@@ -10,7 +10,7 @@ import pytest
 from nim import alerts, score
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = tuple(f"{t}index.html" for t in ("", "alerts/", "events/", "repairs/", "field/", "reliability/"))
+PAGES = tuple(f"{t}index.html" for t in ("", "alerts/", "events/", "repairs/", "field/", "reliability/", "team/", "review/"))
 
 
 def test_results_file_is_current(built):

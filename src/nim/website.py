@@ -5,9 +5,10 @@ from hashlib import sha256
 from .model import ROOT
 from .pages import alerts_page, overview, reliability_page
 from .pages_ops import events_page, field_page, repairs_page
+from .pages_team import handoff_page, team_page
 
 PAGES = {"": overview, "alerts": alerts_page, "events": events_page, "repairs": repairs_page, "field": field_page,
-         "reliability": reliability_page}
+         "reliability": reliability_page, "team": team_page, "review": handoff_page}
 
 
 ASSETS = ("style.css", "site.js", "engine.js", "lab.js")

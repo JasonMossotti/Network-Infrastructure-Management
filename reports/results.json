@@ -2068,5 +2068,1620 @@
   "EU-P14": 1,
   "EU-P15": 3,
   "EU-P16": 1
+ },
+ "team": {
+  "ahead": [
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "D",
+    "date": "2026-11-30",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 183,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-01",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 184,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "D",
+    "date": "2026-12-01",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 185,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-02",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 186,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-02",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 187,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-03",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 188,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-03",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 189,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-04",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 190,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Avery"
+    },
+    "crew": "D",
+    "date": "2026-12-04",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 191,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-05",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 192,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Avery"
+    },
+    "crew": "D",
+    "date": "2026-12-05",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 193,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-06",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 194,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Avery"
+    },
+    "crew": "D",
+    "date": "2026-12-06",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 195,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-07",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 196,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "A",
+    "date": "2026-12-07",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Blake",
+     "Casey"
+    ],
+    "shift": 197,
+    "thin": [
+     "routing",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-08",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 198,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "A",
+    "date": "2026-12-08",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Blake",
+     "Casey"
+    ],
+    "shift": 199,
+    "thin": [
+     "routing",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "D",
+    "date": "2026-12-09",
+    "gaps": [
+     "optical"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 200,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-09",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 201,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "D",
+    "date": "2026-12-10",
+    "gaps": [
+     "optical"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 202,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-10",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 203,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-11",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 204,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Indigo"
+    },
+    "crew": "A",
+    "date": "2026-12-11",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Blake",
+     "Casey"
+    ],
+    "shift": 205,
+    "thin": [
+     "routing",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-12",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 206,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "A",
+    "date": "2026-12-12",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Blake",
+     "Casey"
+    ],
+    "shift": 207,
+    "thin": [
+     "routing",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-13",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 208,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "A",
+    "date": "2026-12-13",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Blake",
+     "Casey"
+    ],
+    "shift": 209,
+    "thin": [
+     "routing",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Avery",
+     "partners": "Avery"
+    },
+    "crew": "D",
+    "date": "2026-12-14",
+    "gaps": [
+     "optical",
+     "partners"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Morgan"
+    ],
+    "shift": 210,
+    "thin": [
+     "servers",
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-14",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 211,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Avery",
+     "partners": "Avery"
+    },
+    "crew": "D",
+    "date": "2026-12-15",
+    "gaps": [
+     "optical",
+     "partners"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Morgan"
+    ],
+    "shift": 212,
+    "thin": [
+     "servers",
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-15",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 213,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-16",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 214,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-16",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 215,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-17",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 216,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-17",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 217,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Devon",
+     "partners": "Devon"
+    },
+    "crew": "D",
+    "date": "2026-12-18",
+    "gaps": [
+     "optical",
+     "partners"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Morgan"
+    ],
+    "shift": 218,
+    "thin": [
+     "servers",
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-18",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 219,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Avery",
+     "partners": "Avery"
+    },
+    "crew": "D",
+    "date": "2026-12-19",
+    "gaps": [
+     "optical",
+     "partners"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Morgan"
+    ],
+    "shift": 220,
+    "thin": [
+     "servers",
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-19",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 221,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Ellis",
+     "partners": "Frankie"
+    },
+    "crew": "D",
+    "date": "2026-12-20",
+    "gaps": [
+     "optical",
+     "partners"
+    ],
+    "night": false,
+    "on": [
+     "Kai",
+     "Morgan"
+    ],
+    "shift": 222,
+    "thin": [
+     "servers",
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-20",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 223,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-21",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 224,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-21",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 225,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-22",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 226,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "B",
+    "date": "2026-12-22",
+    "gaps": [],
+    "night": true,
+    "on": [
+     "Devon",
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 227,
+    "thin": [
+     "facilities"
+    ]
+   },
+   {
+    "cover": {
+     "routing": null
+    },
+    "crew": "C",
+    "date": "2026-12-23",
+    "gaps": [
+     "routing"
+    ],
+    "night": false,
+    "on": [
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 228,
+    "thin": [
+     "optical",
+     "servers",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": "Devon"
+    },
+    "crew": "D",
+    "date": "2026-12-23",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 229,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "routing": null
+    },
+    "crew": "C",
+    "date": "2026-12-24",
+    "gaps": [
+     "routing"
+    ],
+    "night": false,
+    "on": [
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 230,
+    "thin": [
+     "optical",
+     "servers",
+     "facilities",
+     "partners"
+    ]
+   },
+   {
+    "cover": {
+     "optical": null
+    },
+    "crew": "D",
+    "date": "2026-12-24",
+    "gaps": [
+     "optical"
+    ],
+    "night": true,
+    "on": [
+     "Kai",
+     "Logan",
+     "Morgan"
+    ],
+    "shift": 231,
+    "thin": [
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-25",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 232,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {
+     "facilities": "Logan"
+    },
+    "crew": "B",
+    "date": "2026-12-25",
+    "gaps": [
+     "facilities"
+    ],
+    "night": true,
+    "on": [
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 233,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-26",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 234,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {
+     "facilities": "Kai"
+    },
+    "crew": "B",
+    "date": "2026-12-26",
+    "gaps": [
+     "facilities"
+    ],
+    "night": true,
+    "on": [
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 235,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "A",
+    "date": "2026-12-27",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Avery",
+     "Blake",
+     "Casey"
+    ],
+    "shift": 236,
+    "thin": [
+     "optical"
+    ]
+   },
+   {
+    "cover": {
+     "facilities": null
+    },
+    "crew": "B",
+    "date": "2026-12-27",
+    "gaps": [
+     "facilities"
+    ],
+    "night": true,
+    "on": [
+     "Ellis",
+     "Frankie"
+    ],
+    "shift": 237,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   },
+   {
+    "cover": {},
+    "crew": "C",
+    "date": "2026-12-28",
+    "gaps": [],
+    "night": false,
+    "on": [
+     "Harper",
+     "Indigo",
+     "Jules"
+    ],
+    "shift": 238,
+    "thin": [
+     "optical",
+     "routing",
+     "partners"
+    ]
+   }
+  ],
+  "crews": [
+   {
+    "crew": "A",
+    "events": 95,
+    "night_pages": 13,
+    "nights": 21,
+    "no_skill": 0,
+    "per_shift": 2.0,
+    "shifts": 47
+   },
+   {
+    "crew": "B",
+    "events": 73,
+    "night_pages": 17,
+    "nights": 26,
+    "no_skill": 0,
+    "per_shift": 1.6,
+    "shifts": 47
+   },
+   {
+    "crew": "C",
+    "events": 76,
+    "night_pages": 18,
+    "nights": 21,
+    "no_skill": 1,
+    "per_shift": 1.7,
+    "shifts": 44
+   },
+   {
+    "crew": "D",
+    "events": 80,
+    "night_pages": 11,
+    "nights": 23,
+    "no_skill": 15,
+    "per_shift": 1.8,
+    "shifts": 44
+   }
+  ],
+  "events": 324,
+  "matrix": {
+   "Avery": {
+    "crew": "A",
+    "facilities": "alone",
+    "optical": "teach",
+    "partners": "alone",
+    "routing": "alone",
+    "servers": "supported"
+   },
+   "Blake": {
+    "crew": "A",
+    "facilities": "learning",
+    "optical": "supported",
+    "partners": "alone",
+    "routing": "teach",
+    "servers": "alone"
+   },
+   "Casey": {
+    "crew": "A",
+    "facilities": "alone",
+    "optical": "learning",
+    "partners": "supported",
+    "routing": "supported",
+    "servers": "alone"
+   },
+   "Devon": {
+    "crew": "B",
+    "facilities": "alone",
+    "optical": "alone",
+    "partners": "teach",
+    "routing": "alone",
+    "servers": "learning"
+   },
+   "Ellis": {
+    "crew": "B",
+    "facilities": "supported",
+    "optical": "alone",
+    "partners": "supported",
+    "routing": "supported",
+    "servers": "teach"
+   },
+   "Frankie": {
+    "crew": "B",
+    "facilities": "learning",
+    "optical": "supported",
+    "partners": "alone",
+    "routing": "alone",
+    "servers": "alone"
+   },
+   "Harper": {
+    "crew": "C",
+    "facilities": "teach",
+    "optical": "supported",
+    "partners": "supported",
+    "routing": "alone",
+    "servers": "alone"
+   },
+   "Indigo": {
+    "crew": "C",
+    "facilities": "supported",
+    "optical": "alone",
+    "partners": "alone",
+    "routing": "supported",
+    "servers": "alone"
+   },
+   "Jules": {
+    "crew": "C",
+    "facilities": "alone",
+    "optical": "learning",
+    "partners": "supported",
+    "routing": "learning",
+    "servers": "supported"
+   },
+   "Kai": {
+    "crew": "D",
+    "facilities": "alone",
+    "optical": "supported",
+    "partners": "supported",
+    "routing": "alone",
+    "servers": "alone"
+   },
+   "Logan": {
+    "crew": "D",
+    "facilities": "alone",
+    "optical": "supported",
+    "partners": "alone",
+    "routing": "supported",
+    "servers": "alone"
+   },
+   "Morgan": {
+    "crew": "D",
+    "facilities": "learning",
+    "optical": "learning",
+    "partners": "supported",
+    "routing": "alone",
+    "servers": "supported"
+   }
+  },
+  "now": {
+   "crew": "C",
+   "on": [
+    "Harper",
+    "Indigo",
+    "Jules"
+   ],
+   "shift": 182
+  },
+  "onboarding": [
+   {
+    "crew": "B",
+    "day": 49,
+    "name": "Noor",
+    "steps": [
+     {
+      "done": "2026-10-16",
+      "due": "2026-10-17",
+      "late": false,
+      "step": "Accounts, safety and site-access rules"
+     },
+     {
+      "done": "2026-10-23",
+      "due": "2026-10-26",
+      "late": false,
+      "step": "Reads an alert, finds its event and its runbook"
+     },
+     {
+      "done": "2026-11-12",
+      "due": "2026-11-11",
+      "late": false,
+      "step": "Handles server events with a partner on shift"
+     },
+     {
+      "done": null,
+      "due": "2026-11-26",
+      "late": true,
+      "step": "Runs a shift handoff"
+     },
+     {
+      "done": null,
+      "due": "2026-12-11",
+      "late": false,
+      "step": "Works with a carrier or host network on a live event"
+     },
+     {
+      "done": null,
+      "due": "2026-12-26",
+      "late": false,
+      "step": "Passes one drill in each skill"
+     },
+     {
+      "done": null,
+      "due": "2027-01-10",
+      "late": false,
+      "step": "Works alone in one skill, and agrees the next training goal"
+     }
+    ]
+   },
+   {
+    "crew": "D",
+    "day": 14,
+    "name": "Quinn",
+    "steps": [
+     {
+      "done": "2026-11-20",
+      "due": "2026-11-21",
+      "late": false,
+      "step": "Accounts, safety and site-access rules"
+     },
+     {
+      "done": "2026-11-27",
+      "due": "2026-11-30",
+      "late": false,
+      "step": "Reads an alert, finds its event and its runbook"
+     },
+     {
+      "done": null,
+      "due": "2026-12-16",
+      "late": false,
+      "step": "Handles server events with a partner on shift"
+     },
+     {
+      "done": null,
+      "due": "2026-12-31",
+      "late": false,
+      "step": "Runs a shift handoff"
+     },
+     {
+      "done": null,
+      "due": "2027-01-15",
+      "late": false,
+      "step": "Works with a carrier or host network on a live event"
+     },
+     {
+      "done": null,
+      "due": "2027-01-30",
+      "late": false,
+      "step": "Passes one drill in each skill"
+     },
+     {
+      "done": null,
+      "due": "2027-02-14",
+      "late": false,
+      "step": "Works alone in one skill, and agrees the next training goal"
+     }
+    ]
+   }
+  ],
+  "practice": {
+   "Avery": [],
+   "Blake": [],
+   "Casey": [],
+   "Devon": [],
+   "Ellis": [],
+   "Frankie": [
+    "partners"
+   ],
+   "Harper": [],
+   "Indigo": [],
+   "Jules": [],
+   "Kai": [],
+   "Logan": [],
+   "Morgan": []
+  },
+  "runbooks": [
+   {
+    "fell_short": 11,
+    "flagged": true,
+    "kind": "external-link",
+    "used": 33
+   },
+   {
+    "fell_short": 1,
+    "flagged": false,
+    "kind": "fabric-link",
+    "used": 1
+   },
+   {
+    "fell_short": 5,
+    "flagged": false,
+    "kind": "device-down",
+    "used": 34
+   },
+   {
+    "fell_short": 4,
+    "flagged": false,
+    "kind": "optic-fading",
+    "used": 45
+   },
+   {
+    "fell_short": 1,
+    "flagged": false,
+    "kind": "cooling",
+    "used": 12
+   },
+   {
+    "fell_short": 4,
+    "flagged": false,
+    "kind": "server-part",
+    "used": 65
+   },
+   {
+    "fell_short": 2,
+    "flagged": false,
+    "kind": "server-down",
+    "used": 34
+   },
+   {
+    "fell_short": 1,
+    "flagged": false,
+    "kind": "power-or-fan",
+    "used": 35
+   },
+   {
+    "fell_short": 0,
+    "flagged": false,
+    "kind": "bgp",
+    "used": 27
+   },
+   {
+    "fell_short": 0,
+    "flagged": false,
+    "kind": "connector",
+    "used": 16
+   },
+   {
+    "fell_short": 0,
+    "flagged": false,
+    "kind": "fiber-cut",
+    "used": 3
+   },
+   {
+    "fell_short": 0,
+    "flagged": false,
+    "kind": "memory",
+    "used": 14
+   },
+   {
+    "fell_short": 0,
+    "flagged": false,
+    "kind": "site-down",
+    "used": 5
+   }
+  ],
+  "skills": {
+   "facilities": "Power and cooling",
+   "optical": "Optical",
+   "partners": "Carriers and partners",
+   "routing": "Routing",
+   "servers": "Servers"
+  },
+  "team_time": -6,
+  "training": {
+   "gaps": 29,
+   "steps": [
+    {
+     "closes": 14,
+     "left": 15,
+     "level": "supported",
+     "name": "Kai",
+     "skill": "optical",
+     "teachers": [
+      "Avery"
+     ]
+    },
+    {
+     "closes": 5,
+     "left": 10,
+     "level": "supported",
+     "name": "Blake",
+     "skill": "optical",
+     "teachers": [
+      "Avery"
+     ]
+    },
+    {
+     "closes": 5,
+     "left": 5,
+     "level": "supported",
+     "name": "Kai",
+     "skill": "partners",
+     "teachers": [
+      "Devon"
+     ]
+    },
+    {
+     "closes": 3,
+     "left": 2,
+     "level": "supported",
+     "name": "Ellis",
+     "skill": "facilities",
+     "teachers": [
+      "Harper"
+     ]
+    },
+    {
+     "closes": 2,
+     "left": 0,
+     "level": "supported",
+     "name": "Indigo",
+     "skill": "routing",
+     "teachers": [
+      "Blake"
+     ]
+    }
+   ]
+  },
+  "uncovered": {
+   "optical": 16
+  }
+ },
+ "weekly": {
+  "disputed": [
+   {
+    "repair_id": "R0157",
+    "site_id": "AM-G01",
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "repair_id": "R0165",
+    "site_id": "AM-P10",
+    "worked_by": "Host network staff"
+   },
+   {
+    "repair_id": "R0168",
+    "site_id": "EU-C02",
+    "worked_by": "Data center remote hands"
+   },
+   {
+    "repair_id": "R0170",
+    "site_id": "AP-C01",
+    "worked_by": "Data center remote hands"
+   }
+  ],
+  "late": {
+   "Data center remote hands": 2
+  },
+  "outside": {
+   "Host network operations": 3,
+   "Transit provider": 1
+  },
+  "rows": [
+   {
+    "high": 16,
+    "low": 6,
+    "name": "Pages",
+    "now": 7,
+    "unusual": null,
+    "weeks": [
+     15,
+     6,
+     9,
+     7,
+     9,
+     6,
+     16,
+     7,
+     9,
+     11,
+     8,
+     9,
+     7
+    ]
+   },
+   {
+    "high": 33,
+    "low": 19,
+    "name": "Events opened",
+    "now": 25,
+    "unusual": null,
+    "weeks": [
+     24,
+     20,
+     24,
+     19,
+     29,
+     24,
+     32,
+     23,
+     19,
+     32,
+     20,
+     33,
+     25
+    ]
+   },
+   {
+    "high": 18,
+    "low": 10,
+    "name": "Repairs opened",
+    "now": 20,
+    "unusual": "higher",
+    "weeks": [
+     10,
+     15,
+     15,
+     12,
+     17,
+     18,
+     12,
+     12,
+     11,
+     15,
+     12,
+     15,
+     20
+    ]
+   },
+   {
+    "high": 7,
+    "low": 0,
+    "name": "Visits that arrived late",
+    "now": 2,
+    "unusual": null,
+    "weeks": [
+     2,
+     3,
+     3,
+     3,
+     2,
+     2,
+     6,
+     7,
+     3,
+     1,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "high": 4,
+    "low": 0,
+    "name": "Fixed reports disputed",
+    "now": 4,
+    "unusual": null,
+    "weeks": [
+     0,
+     1,
+     4,
+     2,
+     1,
+     3,
+     3,
+     2,
+     2,
+     1,
+     3,
+     4,
+     4
+    ]
+   },
+   {
+    "high": 4,
+    "low": 0,
+    "name": "Events with no skilled engineer on shift",
+    "now": 1,
+    "unusual": null,
+    "weeks": [
+     1,
+     1,
+     0,
+     0,
+     2,
+     4,
+     0,
+     1,
+     1,
+     1,
+     0,
+     4,
+     1
+    ]
+   }
+  ]
  }
 }

@@ -15,7 +15,7 @@ from statistics import median
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nim import alerts, desk, events, reliability, repairs, score, website  # noqa: E402
+from nim import alerts, desk, events, reliability, repairs, score, team, website  # noqa: E402
 from nim.model import BAD_LOT, BAD_SERVER, build_network, load_config  # noqa: E402
 from nim.simulate import simulate  # noqa: E402
 from nim.store import build_store  # noqa: E402
@@ -44,13 +44,16 @@ def measure(cfg, sim, db):
     res["repairs"] = dict(pipeline=pipeline, check_score=repairs.score_checks(db, checks), disputed=sum(c == "disputed" for c in checks.values()),
                           stages=repairs.stage_times(db, checks), returns=repairs.returns(db, end))
     res["field"] = dict(quality=repairs.field_quality(db, checks), demand=repairs.demand(db, end))
+    res["team"] = team.review(cfg, grouped, sim["seed"])
+    res["weekly"] = team.weekly(db, cfg, grouped, checks, res["team"].pop("uncovered_by_week"))
     return res
 
 
 def robustness(cfg, net, n):
     per = {c: [] for c in CATALOGS}
     optic = memory = false = 0
-    total = Counter()
+    total, people = Counter(), team.load_team(cfg)
+    roster = team.Roster(people)
     for seed in range(1, n + 1):
         sim = simulate(cfg, seed=seed, net=net)
         db = build_store(sim)
@@ -58,13 +61,16 @@ def robustness(cfg, net, n):
             catalog = alerts.load_catalog(c)
             run = score.classify(db, alerts.run_catalog(db, catalog, sim["end"]))
             per[c].append(score.summarize(db, catalog, run, sim["end"]))
-        grouped = events.score(db, events.group(db, run, catalog))      # the proposed catalog is the last one
+        desk_events = events.group(db, run, catalog)      # the proposed catalog is the last one
+        weak = {r["kind"] for r in team.runbook_review(team.simulate_log(people, roster, desk_events, seed)) if r["flagged"]}
+        grouped = events.score(db, desk_events)
         grouped.pop("by_kind")
         checks = repairs.check_reports(db, sim["end"])
         inside, forecasts = repairs.backtest(db, sim["end"])
         late = {q["worked_by"] for q in repairs.field_quality(db, checks) if q["late_flag"]}
         total.update(grouped | repairs.score_checks(db, checks) | dict(
-            inside=inside, forecasts=forecasts, late_found="Contract field technician" in late, late_false=len(late - {"Contract field technician"})))
+            inside=inside, forecasts=forecasts, late_found="Contract field technician" in late, late_false=len(late - {"Contract field technician"}),
+            runbook_found=team.WEAK_RUNBOOK in weak, runbook_false=len(weak - {team.WEAK_RUNBOOK})))
         flagged = {(g["part"], g["group"]) for g in reliability.part_groups(db, sim["end"]) if g["flagged"]}
         planted = {("optic", BAD_LOT), ("memory module", BAD_SERVER)}
         optic, memory = optic + (("optic", BAD_LOT) in flagged), memory + (("memory module", BAD_SERVER) in flagged)
@@ -78,7 +84,8 @@ def robustness(cfg, net, n):
                events=dict(events=total["events"], mixed=total["mixed"], right_cause=round(total["right_cause"] / total["real"], 4),
                            one_event=round(total["faults_in_one_event"] / total["faults_alerted"], 4)),
                repairs={k: total[k] for k in ("reports", "wrong_reports", "caught", "wrongly_disputed")},
-               field={k: total[k] for k in ("inside", "forecasts", "late_found", "late_false")})
+               field={k: total[k] for k in ("inside", "forecasts", "late_found", "late_false")},
+               team={k: total[k] for k in ("runbook_found", "runbook_false")})
     for c in CATALOGS:
         out[c] = dict(pages_per_week=spread([s["pages_per_week"] for s in per[c]]),
                       needless_share=spread([round(s["needless_share"] * 100, 1) for s in per[c]]),

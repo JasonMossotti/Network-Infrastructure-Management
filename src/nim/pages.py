@@ -16,8 +16,8 @@ KINDS = {
     "server_disk": "Failing disk", "server_memory": "Failing memory", "gpu_fault": "GPU fault"}
 CLASS_LABEL = {"found": "Found a fault", "repeat": "Same fault again", "planned": "Planned work", "noise": "Nothing wrong"}
 REPO = "https://github.com/JasonMossotti/Network-Infrastructure-Management"
-TABS = [("", "Overview"), ("alerts", "Alert workbench"), ("events", "Event desk"), ("repairs", "Repair pipeline"),
-        ("field", "Field operations"), ("reliability", "Fleet reliability")]
+TABS = [("", "Overview"), ("alerts", "Alerts"), ("events", "Events"), ("repairs", "Repairs"), ("field", "Field"),
+        ("reliability", "Reliability"), ("team", "Team"), ("review", "Review")]
 
 # The work of several operations managers, and where each part lives. Phases are the build order in the README.
 FUNCTIONS = [
@@ -25,7 +25,7 @@ FUNCTIONS = [
     ("Hardware reliability", "Parts that fail too often; evidence for the vendor; repairs that did not hold", "Fleet reliability", "Built"),
     ("Incident and repair", "One fault, one owner, next step; returns to the vendor", "Event desk, Repair pipeline", "Built"),
     ("Field operations", "Technician visits by region and time zone; done on time; done right the first time; demand forecast", "Field operations", "Built"),
-    ("Team leadership", "Cover on every shift; skills evidence; training and onboarding", "Team development, Weekly review", "Phase 3"),
+    ("Team leadership", "Cover on every shift; skills evidence; training and onboarding", "Team development, Handoff and review", "Built"),
     ("Change safety", "Overlapping work; the last redundant path; changes that match a known defect", "Change gate", "Phase 4"),
     ("Capacity and site planning", "Power, space and spares by site; sites ready to open or close", "Site readiness", "Phase 4"),
 ]
@@ -91,6 +91,9 @@ def overview(cfg, res):
         if q["late_flag"]:
             decide.append(f'<b>Raise late arrivals with the field contractor.</b> {q["worked_by"]}s arrived late for {q["late"]} of {q["visits"]} visits. '
                           f'<a href="field/">See the comparison</a>.')
+    team, goal = res["team"], res["team"]["training"]["steps"][0]
+    decide.append(f'<b>Train {goal["name"]} in {team["skills"][goal["skill"]].lower()}.</b> {sum(bool(c["gaps"]) for c in team["ahead"])} of the next '
+                  f'{len(team["ahead"])} shifts lack a skill, and this closes {goal["closes"]} of {team["training"]["gaps"]} gaps. <a href="team/">See the plan</a>.')
     late = [p for p in pipeline if p["late"]]
     if late:
         decide.append(f'<b>Move {len(late)} late repair{"s" if len(late) > 1 else ""}.</b> ' + "; ".join(

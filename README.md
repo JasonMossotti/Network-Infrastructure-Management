@@ -30,7 +30,8 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 | Repair pipeline | Where is every repair and vendor return, and did the fix hold? | Built |
 | Field operations | Are visits on time, is the work right the first time, and how many visits are coming? | Built |
 | Fleet reliability | Which parts fail more than their peers, and which repairs did not hold? | Built |
-| Team development, Weekly review | Is every shift covered, and what should we train next? | Phase 3 |
+| Team development | Does every shift have the skills it needs, what should we train first, and which runbooks need work? | Built |
+| Handoff and review | What does the next shift need, and what do we raise with partners, vendors and leadership? | Built |
 | Change gate, Site readiness | Does planned work overlap or remove the last redundant path? Is a site ready to open or close? | Phase 4 |
 | Live adapters | Read-only connections to real monitoring sources | Phase 5 |
 
@@ -41,6 +42,7 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 - **Alerts cannot see the future.** A test cuts the data in half and requires the same alerts up to that point.
 - **One fault becomes one event.** [src/nim/events.py](src/nim/events.py) groups alerts by equipment, topology and shared fiber path, and [runbooks/](runbooks) holds the steps for each kind of event.
 - **Repairs are checked against telemetry.** A "fixed" report must be followed by 24 healthy hours. A disputed report means the records do not agree, not that someone was dishonest.
+- **Skills plan cover and never rank people.** The team in [config/team.toml](config/team.toml) is fictional. Results show skill levels and gaps, with no counts of any individual's work, and a test enforces that.
 - **The browser runs the same engine.** A test compares the JavaScript and Python engines on every alert.
 - **Part problems need evidence.** A part is marked only when its failure count would be very unlikely at the rate of its peers.
 

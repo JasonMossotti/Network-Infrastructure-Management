@@ -1,0 +1,125 @@
+# A fictional team. Names, skills, leave and dates are invented.
+# Skill levels: learning, supported (needs help), alone, teach.
+# Levels are agreed between each engineer and the manager. They plan cover and training, and never rank people.
+
+team_time = -6            # hours from UTC; day shift 07:00 to 19:00, night shift 19:00 to 07:00
+rotation_start = 2026-08-31
+pattern = [1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0]   # days on and off over two weeks; crews swap days and nights every two weeks
+
+[skills]
+optical = "Optical"
+routing = "Routing"
+servers = "Servers"
+facilities = "Power and cooling"
+partners = "Carriers and partners"
+
+[needs]                   # the skill each kind of event needs
+site-down = "partners"
+fiber-cut = "partners"
+external-link = "partners"
+device-down = "routing"
+bgp = "routing"
+memory = "routing"
+fabric-link = "optical"
+optic-fading = "optical"
+connector = "optical"
+cooling = "facilities"
+power-or-fan = "facilities"
+server-down = "servers"
+server-part = "servers"
+
+[[engineer]]
+name = "Avery"
+crew = "A"
+skills = { optical = "teach", routing = "alone", servers = "supported", facilities = "alone", partners = "alone" }
+[[engineer]]
+name = "Blake"
+crew = "A"
+skills = { optical = "supported", routing = "teach", servers = "alone", facilities = "learning", partners = "alone" }
+[[engineer]]
+name = "Casey"
+crew = "A"
+skills = { optical = "learning", routing = "supported", servers = "alone", facilities = "alone", partners = "supported" }
+[[engineer]]
+name = "Devon"
+crew = "B"
+skills = { optical = "alone", routing = "alone", servers = "learning", facilities = "alone", partners = "teach" }
+[[engineer]]
+name = "Ellis"
+crew = "B"
+skills = { optical = "alone", routing = "supported", servers = "teach", facilities = "supported", partners = "supported" }
+[[engineer]]
+name = "Frankie"
+crew = "B"
+skills = { optical = "supported", routing = "alone", servers = "alone", facilities = "learning", partners = "alone" }
+[[engineer]]
+name = "Harper"
+crew = "C"
+skills = { optical = "supported", routing = "alone", servers = "alone", facilities = "teach", partners = "supported" }
+[[engineer]]
+name = "Indigo"
+crew = "C"
+skills = { optical = "alone", routing = "supported", servers = "alone", facilities = "supported", partners = "alone" }
+[[engineer]]
+name = "Jules"
+crew = "C"
+skills = { optical = "learning", routing = "learning", servers = "supported", facilities = "alone", partners = "supported" }
+[[engineer]]
+name = "Kai"
+crew = "D"
+skills = { optical = "supported", routing = "alone", servers = "alone", facilities = "alone", partners = "supported" }
+[[engineer]]
+name = "Logan"
+crew = "D"
+skills = { optical = "supported", routing = "supported", servers = "alone", facilities = "alone", partners = "alone" }
+[[engineer]]
+name = "Morgan"
+crew = "D"
+skills = { optical = "learning", routing = "alone", servers = "supported", facilities = "learning", partners = "supported" }
+
+[[leave]]
+name = "Indigo"
+first = 2026-10-05
+last = 2026-10-11
+[[leave]]
+name = "Frankie"
+first = 2026-11-09
+last = 2026-11-13
+[[leave]]
+name = "Avery"
+first = 2026-12-07
+last = 2026-12-13
+[[leave]]
+name = "Logan"
+first = 2026-12-14
+last = 2026-12-20
+[[leave]]
+name = "Harper"
+first = 2026-12-21
+last = 2026-12-27
+[[leave]]
+name = "Devon"
+first = 2026-12-24
+last = 2026-12-28
+
+# New engineers work beside their crew and do not count as cover until their plan is complete.
+[onboarding]
+plan = [
+  { day = 5, step = "Accounts, safety and site-access rules" },
+  { day = 14, step = "Reads an alert, finds its event and its runbook" },
+  { day = 30, step = "Handles server events with a partner on shift" },
+  { day = 45, step = "Runs a shift handoff" },
+  { day = 60, step = "Works with a carrier or host network on a live event" },
+  { day = 75, step = "Passes one drill in each skill" },
+  { day = 90, step = "Works alone in one skill, and agrees the next training goal" },
+]
+[[new_hire]]
+name = "Noor"
+crew = "B"
+started = 2026-10-12
+done = [2026-10-16, 2026-10-23, 2026-11-12]
+[[new_hire]]
+name = "Quinn"
+crew = "D"
+started = 2026-11-16
+done = [2026-11-20, 2026-11-27]
