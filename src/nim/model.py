@@ -114,4 +114,11 @@ def build_network(cfg: dict) -> dict:
         a, b = hubs[c % len(hubs)], hubs[(c + 1 + c // len(hubs)) % len(hubs)]
         far = routers[b["site_id"]][c % 2]
         add_link(a, "backbone", routers[a["site_id"]][c % 2], far, f"PATH-{c % cfg['backbone']['shared_paths'] + 1}")
+    # Every border router connects to every spine, so a region stays up when any one of them is out.
+    role = {d["device_id"]: d["role"] for d in devices}
+    for site in (s for s in sites if s["kind"] in ("compute", "gpu")):
+        mine = [d["device_id"] for d in devices if d["site_id"] == site["site_id"]]
+        for b in (d for d in mine if role[d] == "border"):
+            for s in (d for d in mine if role[d] == "spine"):
+                add_link(site, "fabric", b, s)
     return dict(sites=sites, devices=devices, links=links, sessions=sessions, servers=servers)

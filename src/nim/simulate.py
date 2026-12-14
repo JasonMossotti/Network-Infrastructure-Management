@@ -9,6 +9,7 @@ import random
 from bisect import bisect_right
 from collections import defaultdict
 
+from .capacity import simulate_capacity
 from .fieldwork import DAYTIME, is_daytime, simulate_fieldwork
 from .model import BAD_LOT, BAD_SERVER, build_network
 
@@ -309,4 +310,5 @@ def simulate(cfg: dict, seed: int | None = None, net: dict | None = None) -> dic
     field = simulate_fieldwork(sim)
     for x in repairs:
         x["accepted"] = field["accepted"][x["repair_id"]]
+    sim["capacity"], sim["truth_capacity"] = simulate_capacity(sim)
     return sim | dict(visits=field["visits"], returns=field["returns"], truth_visits=field["truth_visits"])

@@ -10,7 +10,7 @@ import pytest
 from nim import alerts, score
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = tuple(f"{t}index.html" for t in ("", "alerts/", "events/", "repairs/", "field/", "reliability/", "team/", "review/"))
+PAGES = tuple(f"{t}index.html" for t in ("", "alerts/", "events/", "repairs/", "field/", "reliability/", "team/", "review/", "changes/", "sites/"))
 
 
 def test_results_file_is_current(built):
@@ -36,10 +36,11 @@ def test_pages_state_the_measured_numbers(built):
     assert all(p["repair_id"] in (built / "repairs/index.html").read_text(encoding="utf-8") for p in pipeline)
 
 
-def test_readme_states_the_measured_numbers():
+def test_readme_states_the_measured_numbers(net):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     res, rob = (json.loads((ROOT / "reports" / f"{n}.json").read_text(encoding="utf-8")) for n in ("results", "robustness"))
     cur, new = res["current"], res["proposed"]
+    assert all(f"{len(net[k]):,} {name}" in readme for k, name in (("sites", "sites"), ("devices", "network devices"), ("links", "links"), ("servers", "servers")))
     assert f'| Pages a week | {cur["pages_per_week"]} | {new["pages_per_week"]} |' in readme
     assert f'| Pages with nothing to fix | {cur["needless_share"]:.0%} | {new["needless_share"]:.0%} |' in readme
     assert f'| Faults found, of {new["faults"]} | {cur["faults_found"]} | {new["faults_found"]} |' in readme

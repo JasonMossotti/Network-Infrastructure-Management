@@ -9,13 +9,14 @@ import json
 import shutil
 import sys
 from collections import Counter
+from datetime import timedelta
 from pathlib import Path
 from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nim import alerts, desk, events, reliability, repairs, score, team, website  # noqa: E402
+from nim import alerts, capacity, changes, desk, events, reliability, repairs, score, team, website  # noqa: E402
 from nim.model import BAD_LOT, BAD_SERVER, build_network, load_config  # noqa: E402
 from nim.simulate import simulate  # noqa: E402
 from nim.store import build_store  # noqa: E402
@@ -46,6 +47,11 @@ def measure(cfg, sim, db):
     res["field"] = dict(quality=repairs.field_quality(db, checks), demand=repairs.demand(db, end))
     res["team"] = team.review(cfg, grouped, sim["seed"])
     res["weekly"] = team.weekly(db, cfg, grouped, checks, res["team"].pop("uncovered_by_week"))
+    weak = {g["group"] for g in res["reliability"]["groups"] if g["flagged"]}
+    people = team.load_team(cfg)
+    res["changes"] = changes.review(db, sim["net"], cfg, people, res["events"]["open"], weak, sim["seed"])
+    today = (cfg["start"] + timedelta(minutes=end, hours=people["team_time"])).date()
+    res["capacity"] = capacity.review(db, cfg, sim["seed"], today) | dict(today=today.isoformat())
     return res
 
 
@@ -72,6 +78,10 @@ def robustness(cfg, net, n):
             inside=inside, forecasts=forecasts, late_found="Contract field technician" in late, late_false=len(late - {"Contract field technician"}),
             runbook_found=team.WEAK_RUNBOOK in weak, runbook_false=len(weak - {team.WEAK_RUNBOOK})))
         flagged = {(g["part"], g["group"]) for g in reliability.part_groups(db, sim["end"]) if g["flagged"]}
+        open_now = desk.open_events(db, desk_events, repairs.pipeline(db, sim["end"], checks), sim["end"])
+        gate = changes.review(db, net, cfg, people, open_now, {g for _, g in flagged}, seed)["score"]
+        limits = capacity.score_forecast(db, capacity.forecast(db))
+        total.update({f"gate_{k}": v for k, v in gate.items()} | {f"limit_{k}": v for k, v in limits.items()})
         planted = {("optic", BAD_LOT), ("memory module", BAD_SERVER)}
         optic, memory = optic + (("optic", BAD_LOT) in flagged), memory + (("memory module", BAD_SERVER) in flagged)
         false += len(flagged - planted)
@@ -85,7 +95,9 @@ def robustness(cfg, net, n):
                            one_event=round(total["faults_in_one_event"] / total["faults_alerted"], 4)),
                repairs={k: total[k] for k in ("reports", "wrong_reports", "caught", "wrongly_disputed")},
                field={k: total[k] for k in ("inside", "forecasts", "late_found", "late_false")},
-               team={k: total[k] for k in ("runbook_found", "runbook_false")})
+               team={k: total[k] for k in ("runbook_found", "runbook_false")},
+               changes={k: total[f"gate_{k}"] for k in ("planted", "found")},
+               capacity={k: total[f"limit_{k}"] for k in ("real", "found", "false")})
     for c in CATALOGS:
         out[c] = dict(pages_per_week=spread([s["pages_per_week"] for s in per[c]]),
                       needless_share=spread([round(s["needless_share"] * 100, 1) for s in per[c]]),

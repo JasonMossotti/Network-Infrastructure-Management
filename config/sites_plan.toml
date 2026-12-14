@@ -1,0 +1,43 @@
+# Sites that are opening or closing. Dates, owners and states are invented.
+# `signal` names a measurement the gate compares with the record. A step is only accepted when both agree.
+
+[[site]]
+site_id = "EU-P17"
+change = "Opening"
+kind = "partner"
+target = 2026-12-15
+steps = [
+  { step = "Agreement with the host network signed", owner = "Partner manager", due = 2026-10-30, done = 2026-10-28 },
+  { step = "Two power feeds tested", owner = "Host network operations", due = 2026-11-20, done = 2026-11-19 },
+  { step = "Equipment installed and reachable out of band", owner = "Host network staff", due = 2026-11-25, done = 2026-11-27 },
+  { step = "Both uplinks up, light within 1 dB of plan", owner = "Our team", due = 2026-11-30 },
+  { step = "One uplink and one power feed failed on purpose, with no loss of service", owner = "Our team", due = 2026-12-07 },
+  { step = "Alerts, runbooks and site contacts in place", owner = "Our team", due = 2026-12-09 },
+]
+
+[[site]]
+site_id = "AP-M07"
+change = "Opening"
+kind = "metro"
+target = 2027-01-20
+steps = [
+  { step = "Space and power contract signed", owner = "Capacity planner", due = 2026-10-15, done = 2026-10-14 },
+  { step = "Two power feeds tested", owner = "Building operator", due = 2026-11-27 },
+  { step = "Equipment installed and reachable out of band", owner = "Contract field technician", due = 2026-12-11 },
+  { step = "Peering and transit links up", owner = "Our team", due = 2027-01-08 },
+  { step = "One router and one power feed failed on purpose, with no loss of service", owner = "Our team", due = 2027-01-13 },
+  { step = "Alerts, runbooks and site contacts in place", owner = "Our team", due = 2027-01-15 },
+]
+
+[[site]]
+site_id = "AM-P12"
+change = "Closing"
+kind = "partner"
+target = 2026-12-18
+steps = [
+  { step = "Host network told in writing", owner = "Partner manager", due = 2026-11-13, done = 2026-11-12 },
+  { step = "Traffic moved to other sites", owner = "Our team", due = 2026-11-27, done = 2026-11-26, signal = "traffic" },
+  { step = "Data wiped and the certificate filed", owner = "Our team", due = 2026-12-04 },
+  { step = "Equipment collected and checked against the asset list", owner = "Host network staff", due = 2026-12-15 },
+  { step = "Alerts, addresses and contacts removed", owner = "Our team", due = 2026-12-18 },
+]

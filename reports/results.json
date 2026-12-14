@@ -2,31 +2,17 @@
  "active": [
   {
    "alert": "light-falling",
-   "fired": 119187,
-   "key": "L0528",
+   "fired": 120354,
+   "key": "L0095",
    "priority": "queue",
-   "site_id": "EU-C01"
-  },
-  {
-   "alert": "light-falling",
-   "fired": 119994,
-   "key": "L0088",
-   "priority": "queue",
-   "site_id": "AP-P10"
-  },
-  {
-   "alert": "link-errors",
-   "fired": 122742,
-   "key": "L0528",
-   "priority": "queue",
-   "site_id": "EU-C01"
+   "site_id": "EU-P11"
   },
   {
    "alert": "link-errors",
    "fired": 124629,
-   "key": "L0088",
+   "key": "L0095",
    "priority": "queue",
-   "site_id": "AP-P10"
+   "site_id": "EU-P11"
   },
   {
    "alert": "server-unreachable",
@@ -45,7 +31,7 @@
   {
    "alert": "light-falling",
    "fired": 125871,
-   "key": "L0474",
+   "key": "L0500",
    "priority": "queue",
    "site_id": "EU-C01"
   },
@@ -59,7 +45,7 @@
   {
    "alert": "link-errors",
    "fired": 127266,
-   "key": "L0474",
+   "key": "L0500",
    "priority": "queue",
    "site_id": "EU-C01"
   },
@@ -120,8 +106,2018 @@
    "site_id": "AM-G01"
   }
  ],
+ "capacity": {
+  "forecast": [
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "AM-P13",
+    "use": 0.664,
+    "weekly": 0.0131,
+    "weeks_left": 10.4
+   },
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "AP-M01",
+    "use": 0.64,
+    "weekly": 0.0154,
+    "weeks_left": 10.4
+   },
+   {
+    "flagged": true,
+    "resource": "power",
+    "site_id": "AP-P12",
+    "use": 0.792,
+    "weekly": 0.0086,
+    "weeks_left": 12.6
+   },
+   {
+    "flagged": true,
+    "resource": "power",
+    "site_id": "AM-M02",
+    "use": 0.797,
+    "weekly": 0.0078,
+    "weeks_left": 13.2
+   },
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "EU-C01",
+    "use": 0.612,
+    "weekly": 0.0141,
+    "weeks_left": 13.3
+   },
+   {
+    "flagged": true,
+    "resource": "power",
+    "site_id": "AP-M01",
+    "use": 0.77,
+    "weekly": 0.0085,
+    "weeks_left": 15.3
+   },
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "AM-M02",
+    "use": 0.587,
+    "weekly": 0.0131,
+    "weeks_left": 16.3
+   },
+   {
+    "flagged": true,
+    "resource": "power",
+    "site_id": "EU-P08",
+    "use": 0.759,
+    "weekly": 0.0074,
+    "weeks_left": 19.1
+   },
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "AP-P12",
+    "use": 0.487,
+    "weekly": 0.0157,
+    "weeks_left": 19.9
+   },
+   {
+    "flagged": true,
+    "resource": "power",
+    "site_id": "EU-C01",
+    "use": 0.759,
+    "weekly": 0.0068,
+    "weeks_left": 20.7
+   },
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "EU-P14",
+    "use": 0.592,
+    "weekly": 0.0098,
+    "weeks_left": 21.4
+   },
+   {
+    "flagged": true,
+    "resource": "traffic",
+    "site_id": "EU-P08",
+    "use": 0.453,
+    "weekly": 0.0161,
+    "weeks_left": 21.5
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P13",
+    "use": 0.648,
+    "weekly": 0.0065,
+    "weeks_left": 38.9
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P14",
+    "use": 0.652,
+    "weekly": 0.0049,
+    "weeks_left": 50.6
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P12",
+    "use": 0.574,
+    "weekly": 0.0036,
+    "weeks_left": 62.4
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P12",
+    "use": 0.556,
+    "weekly": 0.0034,
+    "weeks_left": 71.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-M06",
+    "use": 0.502,
+    "weekly": 0.004,
+    "weeks_left": 75.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P02",
+    "use": 0.618,
+    "weekly": 0.0023,
+    "weeks_left": 78.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P02",
+    "use": 0.754,
+    "weekly": 0.0019,
+    "weeks_left": 78.5
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P07",
+    "use": 0.59,
+    "weekly": 0.0023,
+    "weeks_left": 89.6
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P14",
+    "use": 0.607,
+    "weekly": 0.0021,
+    "weeks_left": 91.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P06",
+    "use": 0.52,
+    "weekly": 0.0031,
+    "weeks_left": 91.4
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-M03",
+    "use": 0.616,
+    "weekly": 0.002,
+    "weeks_left": 91.5
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P05",
+    "use": 0.592,
+    "weekly": 0.0022,
+    "weeks_left": 92.8
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P13",
+    "use": 0.522,
+    "weekly": 0.003,
+    "weeks_left": 93.9
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P02",
+    "use": 0.381,
+    "weekly": 0.0044,
+    "weeks_left": 95.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P11",
+    "use": 0.607,
+    "weekly": 0.002,
+    "weeks_left": 97.9
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-M03",
+    "use": 0.59,
+    "weekly": 0.0021,
+    "weeks_left": 99.7
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P01",
+    "use": 0.708,
+    "weekly": 0.0019,
+    "weeks_left": 103.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-M01",
+    "use": 0.511,
+    "weekly": 0.0028,
+    "weeks_left": 104.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P04",
+    "use": 0.39,
+    "weekly": 0.0038,
+    "weeks_left": 109.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-G01",
+    "use": 0.462,
+    "weekly": 0.003,
+    "weeks_left": 111.7
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P08",
+    "use": 0.536,
+    "weekly": 0.0023,
+    "weeks_left": 112.6
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-C01",
+    "use": 0.437,
+    "weekly": 0.0031,
+    "weeks_left": 118.1
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P02",
+    "use": 0.306,
+    "weekly": 0.0041,
+    "weeks_left": 120.1
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P10",
+    "use": 0.457,
+    "weekly": 0.0028,
+    "weeks_left": 122.8
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P07",
+    "use": 0.508,
+    "weekly": 0.0023,
+    "weeks_left": 124.6
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P13",
+    "use": 0.548,
+    "weekly": 0.0018,
+    "weeks_left": 142.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-M05",
+    "use": 0.494,
+    "weekly": 0.0021,
+    "weeks_left": 143.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P11",
+    "use": 0.732,
+    "weekly": 0.0011,
+    "weeks_left": 148.8
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P02",
+    "use": 0.623,
+    "weekly": 0.0018,
+    "weeks_left": 151.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P02",
+    "use": 0.622,
+    "weekly": 0.0018,
+    "weeks_left": 151.6
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-C02",
+    "use": 0.635,
+    "weekly": 0.0017,
+    "weeks_left": 155.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P01",
+    "use": 0.285,
+    "weekly": 0.0031,
+    "weeks_left": 165.8
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P04",
+    "use": 0.646,
+    "weekly": 0.0015,
+    "weeks_left": 168.4
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P08",
+    "use": 0.42,
+    "weekly": 0.0023,
+    "weeks_left": 169.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P10",
+    "use": 0.708,
+    "weekly": 0.0011,
+    "weeks_left": 170.6
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P14",
+    "use": 0.501,
+    "weekly": 0.0017,
+    "weeks_left": 172.9
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-C01",
+    "use": 0.672,
+    "weekly": 0.0013,
+    "weeks_left": 173.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P11",
+    "use": 0.362,
+    "weekly": 0.0025,
+    "weeks_left": 174.1
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P16",
+    "use": 0.306,
+    "weekly": 0.0028,
+    "weeks_left": 175.7
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-M03",
+    "use": 0.387,
+    "weekly": 0.0023,
+    "weeks_left": 177.5
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P04",
+    "use": 0.663,
+    "weekly": 0.0013,
+    "weeks_left": 180.9
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P06",
+    "use": 0.741,
+    "weekly": 0.0009,
+    "weeks_left": 186.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P13",
+    "use": 0.569,
+    "weekly": 0.0017,
+    "weeks_left": 194.1
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P16",
+    "use": 0.736,
+    "weekly": 0.0008,
+    "weeks_left": 194.8
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P05",
+    "use": 0.732,
+    "weekly": 0.0008,
+    "weeks_left": 203.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P08",
+    "use": 0.695,
+    "weekly": 0.001,
+    "weeks_left": 204.5
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P09",
+    "use": 0.332,
+    "weekly": 0.0022,
+    "weeks_left": 214.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-M06",
+    "use": 0.637,
+    "weekly": 0.0012,
+    "weeks_left": 215.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P09",
+    "use": 0.715,
+    "weekly": 0.0009,
+    "weeks_left": 215.8
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P01",
+    "use": 0.39,
+    "weekly": 0.0018,
+    "weeks_left": 223.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-C02",
+    "use": 0.336,
+    "weekly": 0.0021,
+    "weeks_left": 224.6
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P16",
+    "use": 0.676,
+    "weekly": 0.001,
+    "weeks_left": 228.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-C01",
+    "use": 0.406,
+    "weekly": 0.0017,
+    "weeks_left": 229.4
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P09",
+    "use": 0.28,
+    "weekly": 0.0022,
+    "weeks_left": 240.9
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-G01",
+    "use": 0.584,
+    "weekly": 0.0012,
+    "weeks_left": 254.5
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-M03",
+    "use": 0.639,
+    "weekly": 0.001,
+    "weeks_left": 265.1
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-M01",
+    "use": 0.542,
+    "weekly": 0.0013,
+    "weeks_left": 272.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P03",
+    "use": 0.571,
+    "weekly": 0.0012,
+    "weeks_left": 276.2
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P07",
+    "use": 0.612,
+    "weekly": 0.001,
+    "weeks_left": 278.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P15",
+    "use": 0.746,
+    "weekly": 0.0005,
+    "weeks_left": 279.6
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-C01",
+    "use": 0.569,
+    "weekly": 0.0012,
+    "weeks_left": 281.8
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P05",
+    "use": 0.522,
+    "weekly": 0.001,
+    "weeks_left": 282.1
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P06",
+    "use": 0.556,
+    "weekly": 0.0012,
+    "weeks_left": 288.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-M03",
+    "use": 0.642,
+    "weekly": 0.0009,
+    "weeks_left": 288.5
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P12",
+    "use": 0.54,
+    "weekly": 0.0012,
+    "weeks_left": 295.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P16",
+    "use": 0.47,
+    "weekly": 0.0011,
+    "weeks_left": 299.9
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P01",
+    "use": 0.733,
+    "weekly": 0.0005,
+    "weeks_left": 304.2
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P12",
+    "use": 0.523,
+    "weekly": 0.0012,
+    "weeks_left": 315.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P05",
+    "use": 0.484,
+    "weekly": 0.001,
+    "weeks_left": 331.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P07",
+    "use": 0.651,
+    "weekly": 0.0007,
+    "weeks_left": 340.5
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P03",
+    "use": 0.33,
+    "weekly": 0.0014,
+    "weeks_left": 343.1
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-M05",
+    "use": 0.432,
+    "weekly": 0.001,
+    "weeks_left": 351.3
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P08",
+    "use": 0.552,
+    "weekly": 0.001,
+    "weeks_left": 352.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P01",
+    "use": 0.464,
+    "weekly": 0.001,
+    "weeks_left": 354.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P06",
+    "use": 0.44,
+    "weekly": 0.001,
+    "weeks_left": 359.6
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-M02",
+    "use": 0.742,
+    "weekly": 0.0004,
+    "weeks_left": 364.5
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-M05",
+    "use": 0.585,
+    "weekly": 0.0008,
+    "weeks_left": 386.7
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-M03",
+    "use": 0.598,
+    "weekly": 0.0007,
+    "weeks_left": 442.7
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P11",
+    "use": 0.633,
+    "weekly": 0.0006,
+    "weeks_left": 458.3
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P10",
+    "use": 0.713,
+    "weekly": 0.0003,
+    "weeks_left": 579.2
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P09",
+    "use": 0.678,
+    "weekly": 0.0004,
+    "weeks_left": 591.7
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P09",
+    "use": 0.309,
+    "weekly": 0.0008,
+    "weeks_left": 592.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P16",
+    "use": 0.578,
+    "weekly": 0.0005,
+    "weeks_left": 622.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P06",
+    "use": 0.306,
+    "weekly": 0.0008,
+    "weeks_left": 637.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P14",
+    "use": 0.72,
+    "weekly": 0.0003,
+    "weeks_left": 656.7
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-M02",
+    "use": 0.66,
+    "weekly": 0.0003,
+    "weeks_left": 796.1
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P05",
+    "use": 0.628,
+    "weekly": 0.0003,
+    "weeks_left": 826.2
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P04",
+    "use": 0.334,
+    "weekly": 0.0005,
+    "weeks_left": 853.1
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-M06",
+    "use": 0.665,
+    "weekly": 0.0002,
+    "weeks_left": 948.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P04",
+    "use": 0.632,
+    "weekly": 0.0003,
+    "weeks_left": 1044.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-M04",
+    "use": 0.34,
+    "weekly": 0.0004,
+    "weeks_left": 1147.5
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P04",
+    "use": 0.3,
+    "weekly": 0.0004,
+    "weeks_left": 1151.2
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P09",
+    "use": 0.556,
+    "weekly": 0.0003,
+    "weeks_left": 1189.6
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P03",
+    "use": 0.623,
+    "weekly": 0.0002,
+    "weeks_left": 1224.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P01",
+    "use": 0.534,
+    "weekly": 0.0003,
+    "weeks_left": 1406.4
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-M04",
+    "use": 0.585,
+    "weekly": 0.0002,
+    "weeks_left": 1454.3
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P03",
+    "use": 0.4,
+    "weekly": 0.0002,
+    "weeks_left": 2021.7
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P10",
+    "use": 0.444,
+    "weekly": 0.0002,
+    "weeks_left": 2059.1
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-M01",
+    "use": 0.526,
+    "weekly": 0.0001,
+    "weeks_left": 2091.0
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-M06",
+    "use": 0.405,
+    "weekly": 0.0001,
+    "weeks_left": 2765.0
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-M04",
+    "use": 0.655,
+    "weekly": -0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-M05",
+    "use": 0.651,
+    "weekly": 0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-M05",
+    "use": 0.583,
+    "weekly": -0.0007,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P05",
+    "use": 0.597,
+    "weekly": 0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P06",
+    "use": 0.542,
+    "weekly": -0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P11",
+    "use": 0.513,
+    "weekly": 0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P11",
+    "use": 0.431,
+    "weekly": -0.0007,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AM-P15",
+    "use": 0.567,
+    "weekly": -0.0006,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P15",
+    "use": 0.567,
+    "weekly": -0.0012,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AM-P16",
+    "use": 0.35,
+    "weekly": -0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-M02",
+    "use": 0.527,
+    "weekly": -0.0006,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-M04",
+    "use": 0.522,
+    "weekly": -0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P10",
+    "use": 0.597,
+    "weekly": 0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "AP-P14",
+    "use": 0.735,
+    "weekly": 0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "AP-P15",
+    "use": 0.291,
+    "weekly": -0.0004,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-C02",
+    "use": 0.632,
+    "weekly": -0.0003,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-C02",
+    "use": 0.353,
+    "weekly": -0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-M01",
+    "use": 0.719,
+    "weekly": -0.0005,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-M02",
+    "use": 0.377,
+    "weekly": -0.0006,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-M04",
+    "use": 0.711,
+    "weekly": -0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-M04",
+    "use": 0.479,
+    "weekly": -0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-M05",
+    "use": 0.681,
+    "weekly": -0.0002,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-M06",
+    "use": 0.622,
+    "weekly": -0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-M06",
+    "use": 0.247,
+    "weekly": -0.002,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P03",
+    "use": 0.584,
+    "weekly": -0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P03",
+    "use": 0.394,
+    "weekly": -0.0003,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P07",
+    "use": 0.627,
+    "weekly": -0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P07",
+    "use": 0.32,
+    "weekly": -0.0002,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P10",
+    "use": 0.552,
+    "weekly": 0.0,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P13",
+    "use": 0.723,
+    "weekly": -0.0002,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "power",
+    "site_id": "EU-P15",
+    "use": 0.652,
+    "weekly": -0.0001,
+    "weeks_left": null
+   },
+   {
+    "flagged": false,
+    "resource": "traffic",
+    "site_id": "EU-P15",
+    "use": 0.44,
+    "weekly": -0.0007,
+    "weeks_left": null
+   }
+  ],
+  "plans": [
+   {
+    "change": "Opening",
+    "days": 15,
+    "done": 3,
+    "kind": "partner",
+    "site_id": "EU-P17",
+    "steps": [
+     {
+      "due": "2026-10-30",
+      "note": "",
+      "owner": "Partner manager",
+      "state": "done",
+      "step": "Agreement with the host network signed"
+     },
+     {
+      "due": "2026-11-20",
+      "note": "",
+      "owner": "Host network operations",
+      "state": "done",
+      "step": "Two power feeds tested"
+     },
+     {
+      "due": "2026-11-25",
+      "note": "",
+      "owner": "Host network staff",
+      "state": "done",
+      "step": "Equipment installed and reachable out of band"
+     },
+     {
+      "due": "2026-11-30",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "Both uplinks up, light within 1 dB of plan"
+     },
+     {
+      "due": "2026-12-07",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "One uplink and one power feed failed on purpose, with no loss of service"
+     },
+     {
+      "due": "2026-12-09",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "Alerts, runbooks and site contacts in place"
+     }
+    ],
+    "target": "2026-12-15",
+    "verdict": "On plan"
+   },
+   {
+    "change": "Opening",
+    "days": 51,
+    "done": 1,
+    "kind": "metro",
+    "site_id": "AP-M07",
+    "steps": [
+     {
+      "due": "2026-10-15",
+      "note": "",
+      "owner": "Capacity planner",
+      "state": "done",
+      "step": "Space and power contract signed"
+     },
+     {
+      "due": "2026-11-27",
+      "note": "",
+      "owner": "Building operator",
+      "state": "late",
+      "step": "Two power feeds tested"
+     },
+     {
+      "due": "2026-12-11",
+      "note": "",
+      "owner": "Contract field technician",
+      "state": "to do",
+      "step": "Equipment installed and reachable out of band"
+     },
+     {
+      "due": "2027-01-08",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "Peering and transit links up"
+     },
+     {
+      "due": "2027-01-13",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "One router and one power feed failed on purpose, with no loss of service"
+     },
+     {
+      "due": "2027-01-15",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "Alerts, runbooks and site contacts in place"
+     }
+    ],
+    "target": "2027-01-20",
+    "verdict": "At risk"
+   },
+   {
+    "change": "Closing",
+    "days": 18,
+    "done": 1,
+    "kind": "partner",
+    "site_id": "AM-P12",
+    "steps": [
+     {
+      "due": "2026-11-13",
+      "note": "",
+      "owner": "Partner manager",
+      "state": "done",
+      "step": "Host network told in writing"
+     },
+     {
+      "due": "2026-11-27",
+      "note": "The record says done, but the site still carried 113 Gbps last week.",
+      "owner": "Our team",
+      "state": "disputed",
+      "step": "Traffic moved to other sites"
+     },
+     {
+      "due": "2026-12-04",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "Data wiped and the certificate filed"
+     },
+     {
+      "due": "2026-12-15",
+      "note": "",
+      "owner": "Host network staff",
+      "state": "to do",
+      "step": "Equipment collected and checked against the asset list"
+     },
+     {
+      "due": "2026-12-18",
+      "note": "",
+      "owner": "Our team",
+      "state": "to do",
+      "step": "Alerts, addresses and contacts removed"
+     }
+    ],
+    "target": "2026-12-18",
+    "verdict": "At risk"
+   }
+  ],
+  "regions": [
+   {
+    "busiest": "AM-M02",
+    "free": 1996,
+    "must_move": 356,
+    "ok": true,
+    "peak": 3320,
+    "region": "Americas"
+   },
+   {
+    "busiest": "AP-M01",
+    "free": 2225,
+    "must_move": 383,
+    "ok": true,
+    "peak": 3118,
+    "region": "Asia Pacific"
+   },
+   {
+    "busiest": "EU-M03",
+    "free": 2214,
+    "must_move": 368,
+    "ok": true,
+    "peak": 3113,
+    "region": "Europe"
+   }
+  ],
+  "score": {
+   "false": 0,
+   "found": 12,
+   "real": 12
+  },
+  "spares": [
+   {
+    "expected": 4.6,
+    "need": 8,
+    "order": 0,
+    "part": "GPU",
+    "region": "Americas",
+    "stock": 11
+   },
+   {
+    "expected": 5.3,
+    "need": 9,
+    "order": 2,
+    "part": "disk",
+    "region": "Americas",
+    "stock": 7
+   },
+   {
+    "expected": 2.0,
+    "need": 5,
+    "order": 1,
+    "part": "fan",
+    "region": "Americas",
+    "stock": 4
+   },
+   {
+    "expected": 4.3,
+    "need": 8,
+    "order": 1,
+    "part": "memory module",
+    "region": "Americas",
+    "stock": 7
+   },
+   {
+    "expected": 6.9,
+    "need": 11,
+    "order": 0,
+    "part": "optic",
+    "region": "Americas",
+    "stock": 11
+   },
+   {
+    "expected": 1.3,
+    "need": 3,
+    "order": 2,
+    "part": "power supply",
+    "region": "Americas",
+    "stock": 1
+   },
+   {
+    "expected": 2.0,
+    "need": 5,
+    "order": 0,
+    "part": "router or switch",
+    "region": "Americas",
+    "stock": 6
+   },
+   {
+    "expected": 4.3,
+    "need": 8,
+    "order": 0,
+    "part": "server board",
+    "region": "Americas",
+    "stock": 9
+   },
+   {
+    "expected": 0.0,
+    "need": 0,
+    "order": 0,
+    "part": "GPU",
+    "region": "Asia Pacific",
+    "stock": 1
+   },
+   {
+    "expected": 2.3,
+    "need": 5,
+    "order": 0,
+    "part": "disk",
+    "region": "Asia Pacific",
+    "stock": 6
+   },
+   {
+    "expected": 1.6,
+    "need": 4,
+    "order": 0,
+    "part": "fan",
+    "region": "Asia Pacific",
+    "stock": 7
+   },
+   {
+    "expected": 1.6,
+    "need": 4,
+    "order": 0,
+    "part": "memory module",
+    "region": "Asia Pacific",
+    "stock": 7
+   },
+   {
+    "expected": 1.3,
+    "need": 3,
+    "order": 2,
+    "part": "optic",
+    "region": "Asia Pacific",
+    "stock": 1
+   },
+   {
+    "expected": 2.6,
+    "need": 6,
+    "order": 2,
+    "part": "power supply",
+    "region": "Asia Pacific",
+    "stock": 4
+   },
+   {
+    "expected": 0.3,
+    "need": 1,
+    "order": 1,
+    "part": "router or switch",
+    "region": "Asia Pacific",
+    "stock": 0
+   },
+   {
+    "expected": 3.0,
+    "need": 6,
+    "order": 0,
+    "part": "server board",
+    "region": "Asia Pacific",
+    "stock": 7
+   },
+   {
+    "expected": 0.0,
+    "need": 0,
+    "order": 0,
+    "part": "GPU",
+    "region": "Europe",
+    "stock": 2
+   },
+   {
+    "expected": 1.3,
+    "need": 3,
+    "order": 0,
+    "part": "disk",
+    "region": "Europe",
+    "stock": 4
+   },
+   {
+    "expected": 1.3,
+    "need": 3,
+    "order": 2,
+    "part": "fan",
+    "region": "Europe",
+    "stock": 1
+   },
+   {
+    "expected": 2.0,
+    "need": 5,
+    "order": 0,
+    "part": "memory module",
+    "region": "Europe",
+    "stock": 5
+   },
+   {
+    "expected": 4.0,
+    "need": 7,
+    "order": 2,
+    "part": "optic",
+    "region": "Europe",
+    "stock": 5
+   },
+   {
+    "expected": 2.6,
+    "need": 6,
+    "order": 0,
+    "part": "power supply",
+    "region": "Europe",
+    "stock": 7
+   },
+   {
+    "expected": 2.0,
+    "need": 5,
+    "order": 0,
+    "part": "router or switch",
+    "region": "Europe",
+    "stock": 6
+   },
+   {
+    "expected": 4.0,
+    "need": 7,
+    "order": 0,
+    "part": "server board",
+    "region": "Europe",
+    "stock": 7
+   }
+  ],
+  "today": "2026-11-30"
+ },
+ "changes": {
+  "changes": [
+   {
+    "change_id": "C002",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "last-path",
+      "reason": "EU-M06 would have no working path. Move the traffic away first, or split the work."
+     }
+    ],
+    "kind": "Power feed work",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "EU-M06",
+    "t0": 143940,
+    "t1": 144120,
+    "targets": [
+     "EU-M06-rou01",
+     "EU-M06-rou02"
+    ],
+    "verdict": "Stop"
+   },
+   {
+    "change_id": "C001",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "last-path",
+      "reason": "AM-P09 would have no working path. Move the traffic away first, or split the work."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-P09",
+    "t0": 145800,
+    "t1": 145920,
+    "targets": [
+     "AM-P09-rou01"
+    ],
+    "verdict": "Stop"
+   },
+   {
+    "change_id": "C011",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "combined",
+      "reason": "EU-P11 would have no working path while L0095, which has an open fault (E0295), is also out of service."
+     }
+    ],
+    "kind": "Optic replacement",
+    "needs_window": true,
+    "safe": null,
+    "site_id": "EU-P11",
+    "t0": 148320,
+    "t1": 148380,
+    "targets": [
+     "L0094"
+    ],
+    "verdict": "Stop"
+   },
+   {
+    "change_id": "C003",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "combined",
+      "reason": "EU-M01 would have no working path while C004 is also out of service."
+     },
+     {
+      "kind": "busy",
+      "reason": "C004 runs at the same site within 12 hours."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": true,
+    "safe": 133920,
+    "site_id": "EU-M01",
+    "t0": 151080,
+    "t1": 151200,
+    "targets": [
+     "EU-M01-rou02"
+    ],
+    "verdict": "Stop"
+   },
+   {
+    "change_id": "C004",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "combined",
+      "reason": "EU-M01 would have no working path while C003 is also out of service."
+     },
+     {
+      "kind": "busy",
+      "reason": "C003 runs at the same site within 12 hours."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": true,
+    "safe": 151140,
+    "site_id": "EU-M01",
+    "t0": 151140,
+    "t1": 151260,
+    "targets": [
+     "EU-M01-rou01"
+    ],
+    "verdict": "Stop"
+   },
+   {
+    "change_id": "C005",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "known-defect",
+      "reason": "D-101: Memory leak after a routing session resets. Fixed in 7.4.3."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-M03",
+    "t0": 153000,
+    "t1": 153120,
+    "targets": [
+     "AM-M03-rou02"
+    ],
+    "verdict": "Stop"
+   },
+   {
+    "change_id": "C008",
+    "drained": true,
+    "issues": [
+     {
+      "kind": "notice",
+      "reason": "The host network needs 7 days of notice."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": true,
+    "safe": 141960,
+    "site_id": "AP-P11",
+    "t0": 137700,
+    "t1": 137820,
+    "targets": [
+     "AP-P11-rou01"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C006",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "weak-part",
+      "reason": "Lot SR-2431 fails far more than its peers. Use another lot."
+     }
+    ],
+    "kind": "Optic replacement",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-M04",
+    "t0": 144360,
+    "t1": 144420,
+    "targets": [
+     "L0274"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C007",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "hours",
+      "reason": "It runs 14:00 to 15:30 site time. Quiet hours are 22:00 to 06:00."
+     }
+    ],
+    "kind": "Switch replacement",
+    "needs_window": true,
+    "safe": 134760,
+    "site_id": "AP-M03",
+    "t0": 145800,
+    "t1": 145890,
+    "targets": [
+     "AP-M03-swi01"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C013",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "busy",
+      "reason": "C023 runs at the same site within 12 hours."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": true,
+    "safe": 133920,
+    "site_id": "EU-C01",
+    "t0": 151080,
+    "t1": 151200,
+    "targets": [
+     "EU-C01-bor01"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C023",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "busy",
+      "reason": "C013 runs at the same site within 12 hours."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": true,
+    "safe": 151200,
+    "site_id": "EU-C01",
+    "t0": 151200,
+    "t1": 151290,
+    "targets": [
+     "EU-C01-bor02"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C010",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "rollback",
+      "reason": "The request has no tested way back."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AP-M02",
+    "t0": 153660,
+    "t1": 153750,
+    "targets": [
+     "AP-M02-rou02"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C009",
+    "drained": false,
+    "issues": [
+     {
+      "kind": "freeze",
+      "reason": "The freeze starts on 18 Dec."
+     }
+    ],
+    "kind": "Router software upgrade",
+    "needs_window": true,
+    "safe": 134160,
+    "site_id": "AM-M01",
+    "t0": 158820,
+    "t1": 158940,
+    "targets": [
+     "AM-M01-rou02"
+    ],
+    "verdict": "Fix first"
+   },
+   {
+    "change_id": "C024",
+    "drained": true,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "EU-P09",
+    "t0": 144060,
+    "t1": 144180,
+    "targets": [
+     "EU-P09-rou01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C025",
+    "drained": false,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-C02",
+    "t0": 144360,
+    "t1": 144480,
+    "targets": [
+     "AM-C02-bor01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C021",
+    "drained": true,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "EU-P03",
+    "t0": 145320,
+    "t1": 145410,
+    "targets": [
+     "EU-P03-rou01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C012",
+    "drained": false,
+    "issues": [],
+    "kind": "Carrier fiber work",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "EU-M02",
+    "t0": 145380,
+    "t1": 145620,
+    "targets": [
+     "L1041",
+     "L1047"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C020",
+    "drained": true,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-P13",
+    "t0": 145800,
+    "t1": 145890,
+    "targets": [
+     "AM-P13-rou01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C018",
+    "drained": false,
+    "issues": [],
+    "kind": "Switch replacement",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-C02",
+    "t0": 145920,
+    "t1": 146010,
+    "targets": [
+     "AM-C02-spi03"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C015",
+    "drained": false,
+    "issues": [],
+    "kind": "Switch replacement",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "EU-C02",
+    "t0": 146940,
+    "t1": 147030,
+    "targets": [
+     "EU-C02-spi01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C026",
+    "drained": false,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "EU-M02",
+    "t0": 148320,
+    "t1": 148440,
+    "targets": [
+     "EU-M02-rou02"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C019",
+    "drained": false,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-M05",
+    "t0": 148680,
+    "t1": 148800,
+    "targets": [
+     "AM-M05-rou02"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C017",
+    "drained": false,
+    "issues": [],
+    "kind": "Switch replacement",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AP-M01",
+    "t0": 150840,
+    "t1": 150960,
+    "targets": [
+     "AP-M01-swi01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C016",
+    "drained": false,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AM-C02",
+    "t0": 151680,
+    "t1": 151770,
+    "targets": [
+     "AM-C02-bor02"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C014",
+    "drained": false,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AP-M01",
+    "t0": 152220,
+    "t1": 152340,
+    "targets": [
+     "AP-M01-rou01"
+    ],
+    "verdict": "Approve"
+   },
+   {
+    "change_id": "C022",
+    "drained": true,
+    "issues": [],
+    "kind": "Router software upgrade",
+    "needs_window": false,
+    "safe": null,
+    "site_id": "AP-P08",
+    "t0": 153720,
+    "t1": 153840,
+    "targets": [
+     "AP-P08-rou01"
+    ],
+    "verdict": "Approve"
+   }
+  ],
+  "faults": 3,
+  "score": {
+   "found": 10,
+   "planted": 10
+  }
+ },
  "current": {
-  "alerts": 2078,
+  "alerts": 2111,
   "faults": 262,
   "faults_found": 223,
   "kinds": {
@@ -173,7 +2169,7 @@
    "optic_degrade": {
     "faults": 38,
     "found": 37,
-    "median_minutes": 7201
+    "median_minutes": 6841
    },
    "psu_fail": {
     "faults": 20,
@@ -201,15 +2197,15 @@
     "median_minutes": 1
    }
   },
-  "needless_share": 0.763,
+  "needless_share": 0.762,
   "page_classes": {
    "found": 176,
-   "noise": 1144,
+   "noise": 1168,
    "planned": 356,
-   "repeat": 290
+   "repeat": 299
   },
-  "pages": 1966,
-  "pages_per_week": 151.2,
+  "pages": 1999,
+  "pages_per_week": 153.8,
   "per_alert": [
    {
     "faults": 19,
@@ -223,20 +2219,20 @@
     "repeat": 14
    },
    {
-    "faults": 47,
-    "fired": 472,
-    "found": 28,
+    "faults": 49,
+    "fired": 478,
+    "found": 29,
     "id": "link-down",
     "name": "Link down",
-    "noise": 171,
+    "noise": 172,
     "planned": 186,
     "priority": "page",
-    "repeat": 87
+    "repeat": 91
    },
    {
-    "faults": 32,
-    "fired": 80,
-    "found": 1,
+    "faults": 35,
+    "fired": 84,
+    "found": 5,
     "id": "light-low",
     "name": "Low light level",
     "noise": 46,
@@ -247,13 +2243,13 @@
    {
     "faults": 53,
     "fired": 143,
-    "found": 51,
+    "found": 46,
     "id": "link-errors",
     "name": "Link errors",
-    "noise": 89,
+    "noise": 90,
     "planned": 0,
     "priority": "page",
-    "repeat": 3
+    "repeat": 7
    },
    {
     "faults": 50,
@@ -289,15 +2285,15 @@
     "repeat": 1
    },
    {
-    "faults": 7,
-    "fired": 233,
+    "faults": 8,
+    "fired": 256,
     "found": 6,
     "id": "inlet-hot",
     "name": "Inlet temperature high",
-    "noise": 202,
+    "noise": 224,
     "planned": 0,
     "priority": "page",
-    "repeat": 25
+    "repeat": 26
    },
    {
     "faults": 20,
@@ -338,48 +2334,35 @@
  "events": {
   "open": [
    {
-    "age": 5395,
+    "age": 2993,
     "alerts": 1,
-    "event_id": "E0308",
-    "key": "EU-P08-swi01",
+    "event_id": "E0312",
+    "key": "AM-M06-swi01",
     "kind": "power-or-fan",
     "late": true,
     "owner": "Our team",
     "paged": false,
-    "repair_id": "R0175",
-    "site_id": "EU-P08",
+    "repair_id": "R0180",
+    "site_id": "AM-M06",
     "step": "Part needed: send the part and book a visit"
    },
    {
-    "age": 11853,
-    "alerts": 2,
-    "event_id": "E0293",
-    "key": "L0528",
-    "kind": "optic-fading",
-    "late": false,
-    "owner": "Our team",
-    "paged": false,
-    "repair_id": "R0172",
-    "site_id": "EU-C01",
-    "step": "Reported fixed, being checked: wait for 24 healthy hours, then close"
-   },
-   {
-    "age": 11046,
+    "age": 10686,
     "alerts": 2,
     "event_id": "E0295",
-    "key": "L0088",
+    "key": "L0095",
     "kind": "optic-fading",
     "late": false,
     "owner": "Host network staff",
     "paged": false,
     "repair_id": "R0176",
-    "site_id": "AP-P10",
+    "site_id": "EU-P11",
     "step": "Visit booked: attend the visit"
    },
    {
     "age": 5529,
     "alerts": 1,
-    "event_id": "E0307",
+    "event_id": "E0306",
     "key": "AM-P08-s006",
     "kind": "server-down",
     "late": false,
@@ -390,10 +2373,23 @@
     "step": "Visit booked: attend the visit"
    },
    {
+    "age": 5395,
+    "alerts": 1,
+    "event_id": "E0307",
+    "key": "EU-P08-swi01",
+    "kind": "power-or-fan",
+    "late": false,
+    "owner": "Host network staff",
+    "paged": false,
+    "repair_id": "R0175",
+    "site_id": "EU-P08",
+    "step": "Visit booked: attend the visit"
+   },
+   {
     "age": 5169,
     "alerts": 2,
-    "event_id": "E0309",
-    "key": "L0474",
+    "event_id": "E0308",
+    "key": "L0500",
     "kind": "optic-fading",
     "late": false,
     "owner": "Data center remote hands",
@@ -405,20 +2401,20 @@
    {
     "age": 4407,
     "alerts": 1,
-    "event_id": "E0312",
+    "event_id": "E0310",
     "key": "AM-M06-s011",
     "kind": "server-part",
     "late": false,
-    "owner": "Contract field technician",
+    "owner": "Our team",
     "paged": false,
     "repair_id": "R0177",
     "site_id": "AM-M06",
-    "step": "Visit booked: attend the visit"
+    "step": "Part needed: send the part and book a visit"
    },
    {
     "age": 3567,
     "alerts": 1,
-    "event_id": "E0313",
+    "event_id": "E0311",
     "key": "AP-P03-s001",
     "kind": "server-down",
     "late": false,
@@ -429,22 +2425,9 @@
     "step": "Visit booked: attend the visit"
    },
    {
-    "age": 2993,
-    "alerts": 1,
-    "event_id": "E0315",
-    "key": "AM-M06-swi01",
-    "kind": "power-or-fan",
-    "late": false,
-    "owner": "Contract field technician",
-    "paged": false,
-    "repair_id": "R0180",
-    "site_id": "AM-M06",
-    "step": "Visit booked: attend the visit"
-   },
-   {
     "age": 2674,
     "alerts": 1,
-    "event_id": "E0317",
+    "event_id": "E0314",
     "key": "EU-P09-s016",
     "kind": "server-down",
     "late": false,
@@ -457,7 +2440,7 @@
    {
     "age": 1877,
     "alerts": 1,
-    "event_id": "E0320",
+    "event_id": "E0317",
     "key": "AP-P15-swi01",
     "kind": "power-or-fan",
     "late": false,
@@ -470,7 +2453,7 @@
    {
     "age": 1092,
     "alerts": 1,
-    "event_id": "E0322",
+    "event_id": "E0319",
     "key": "AP-M04-s021",
     "kind": "server-part",
     "late": false,
@@ -483,7 +2466,7 @@
    {
     "age": 868,
     "alerts": 1,
-    "event_id": "E0323",
+    "event_id": "E0320",
     "key": "AM-M05-s034",
     "kind": "server-part",
     "late": false,
@@ -496,7 +2479,7 @@
    {
     "age": 472,
     "alerts": 2,
-    "event_id": "E0324",
+    "event_id": "E0321",
     "key": "L0803",
     "kind": "connector",
     "late": false,
@@ -508,7 +2491,7 @@
    }
   ],
   "score": {
-   "alerts": 453,
+   "alerts": 458,
    "by_kind": {
     "bgp": {
      "events": 27,
@@ -521,18 +2504,18 @@
      "right": 16
     },
     "cooling": {
-     "events": 12,
-     "nothing_wrong": 7,
+     "events": 13,
+     "nothing_wrong": 8,
      "right": 5
     },
     "device-down": {
      "events": 34,
      "nothing_wrong": 21,
-     "right": 13
+     "right": 11
     },
     "external-link": {
-     "events": 33,
-     "nothing_wrong": 9,
+     "events": 31,
+     "nothing_wrong": 7,
      "right": 24
     },
     "fabric-link": {
@@ -546,14 +2529,14 @@
      "right": 3
     },
     "memory": {
-     "events": 14,
-     "nothing_wrong": 8,
+     "events": 13,
+     "nothing_wrong": 7,
      "right": 6
     },
     "optic-fading": {
-     "events": 45,
+     "events": 44,
      "nothing_wrong": 7,
-     "right": 38
+     "right": 37
     },
     "power-or-fan": {
      "events": 35,
@@ -576,55 +2559,55 @@
      "right": 5
     }
    },
-   "events": 324,
+   "events": 321,
    "faults_alerted": 261,
-   "faults_in_one_event": 260,
-   "mixed": 0,
-   "real": 262,
-   "right_cause": 262
+   "faults_in_one_event": 258,
+   "mixed": 2,
+   "real": 261,
+   "right_cause": 259
   },
   "story": {
-   "event_id": "E0035",
+   "event_id": "E0094",
    "kind": "optic-fading",
-   "site_id": "AP-C01",
+   "site_id": "EU-C02",
    "steps": [
     {
-     "at": 15989,
+     "at": 43219,
      "detail": "Likely cause: optic losing light over days. Owner: data center remote hands.",
-     "what": "First alert. Event E0035 opens"
+     "what": "First alert. Event E0094 opens"
     },
     {
-     "at": 17744,
-     "detail": "Related alerts join the event and do not open new ones.",
-     "what": "2 alerts so far, still one event"
+     "at": 46511,
+     "detail": "Optic, OPT-100-SR, on L0750.",
+     "what": "Repair R0064 opens"
     },
     {
-     "at": 19133,
-     "detail": "Optic, OPT-100-SR, on L0604.",
-     "what": "Repair R0024 opens"
-    },
-    {
-     "at": 19265,
+     "at": 46552,
      "detail": "By: data center remote hands.",
      "what": "Job accepted"
     },
     {
-     "at": 21211,
+     "at": 48574,
+     "detail": "Related alerts join the event and do not open new ones.",
+     "what": "3 alerts so far, still one event"
+    },
+    {
+     "at": 49079,
      "detail": "Telemetry still shows the fault, so the repair stays open and goes back with the evidence.",
-     "what": "Visit V0029: reported fixed"
+     "what": "Visit V0083: reported fixed"
     },
     {
-     "at": 22840,
+     "at": 54362,
      "detail": "Telemetry is healthy for the next 24 hours, so the repair can close.",
-     "what": "Visit V0030: reported fixed"
+     "what": "Visit V0084: reported fixed"
     },
     {
-     "at": 29295,
+     "at": 75823,
      "detail": "To: optics vendor.",
-     "what": "Return T0024 sent"
+     "what": "Return T0064 sent"
     },
     {
-     "at": 63078,
+     "at": 106370,
      "detail": "The repair record is complete.",
      "what": "Vendor credit received"
     }
@@ -634,92 +2617,92 @@
  "field": {
   "demand": [
    {
-    "expected": 41.0,
-    "high": 52,
-    "low": 30,
+    "expected": 43.5,
+    "high": 54,
+    "low": 33,
     "recent": [
-     10,
-     13,
+     11,
+     14,
      8,
      9,
      12,
+     12,
      10,
-     10,
-     10
+     11
     ],
     "region": "Americas"
    },
    {
-    "expected": 16.0,
-    "high": 23,
-    "low": 9,
+    "expected": 17.0,
+    "high": 24,
+    "low": 10,
     "recent": [
-     6,
+     8,
      4,
+     7,
+     2,
+     3,
      5,
-     3,
-     4,
-     4,
-     3,
+     2,
      3
     ],
     "region": "Asia Pacific"
    },
    {
-    "expected": 21.5,
-    "high": 29,
-    "low": 14,
+    "expected": 17.5,
+    "high": 25,
+    "low": 10,
     "recent": [
-     8,
-     4,
-     2,
-     3,
-     1,
+     7,
      5,
-     10,
-     10
+     1,
+     2,
+     2,
+     6,
+     6,
+     6
     ],
     "region": "Europe"
    }
   ],
   "quality": [
    {
-    "disputed": 5,
-    "first_time": 0.667,
-    "late": 19,
+    "disputed": 8,
+    "first_time": 0.634,
+    "late": 18,
     "late_flag": true,
-    "on_time": 0.635,
-    "repairs": 39,
-    "reports": 44,
-    "visits": 52,
+    "on_time": 0.667,
+    "repairs": 41,
+    "reports": 47,
+    "visits": 54,
     "worked_by": "Contract field technician"
    },
    {
-    "disputed": 19,
-    "first_time": 0.608,
-    "late": 12,
+    "disputed": 24,
+    "first_time": 0.612,
+    "late": 16,
     "late_flag": false,
-    "on_time": 0.912,
-    "repairs": 97,
-    "reports": 117,
+    "on_time": 0.882,
+    "repairs": 98,
+    "reports": 122,
     "visits": 136,
     "worked_by": "Data center remote hands"
    },
    {
-    "disputed": 6,
-    "first_time": 0.595,
-    "late": 4,
+    "disputed": 5,
+    "first_time": 0.694,
+    "late": 11,
     "late_flag": false,
-    "on_time": 0.922,
-    "repairs": 37,
-    "reports": 42,
-    "visits": 51,
+    "on_time": 0.766,
+    "repairs": 36,
+    "reports": 41,
+    "visits": 47,
     "worked_by": "Host network staff"
    }
   ]
  },
  "proposed": {
-  "alerts": 453,
+  "alerts": 458,
   "faults": 262,
   "faults_found": 261,
   "kinds": {
@@ -771,7 +2754,7 @@
    "optic_degrade": {
     "faults": 38,
     "found": 37,
-    "median_minutes": 4181
+    "median_minutes": 3660
    },
    "psu_fail": {
     "faults": 20,
@@ -799,12 +2782,12 @@
     "median_minutes": 3
    }
   },
-  "needless_share": 0.387,
+  "needless_share": 0.378,
   "page_classes": {
    "found": 68,
-   "noise": 46,
+   "noise": 45,
    "planned": 0,
-   "repeat": 5
+   "repeat": 6
   },
   "pages": 119,
   "pages_per_week": 9.2,
@@ -833,36 +2816,36 @@
    },
    {
     "faults": 27,
-    "fired": 41,
+    "fired": 40,
     "found": 27,
     "id": "external-link-down",
     "name": "Backbone, peering, transit or host link down",
-    "noise": 9,
+    "noise": 7,
     "planned": 0,
     "priority": "page",
-    "repeat": 5
+    "repeat": 6
    },
    {
-    "faults": 17,
-    "fired": 66,
-    "found": 0,
+    "faults": 21,
+    "fired": 72,
+    "found": 1,
     "id": "fabric-link-down",
     "name": "Fabric link down",
     "noise": 1,
     "planned": 0,
     "priority": "queue",
-    "repeat": 65
+    "repeat": 70
    },
    {
     "faults": 53,
     "fired": 54,
-    "found": 37,
+    "found": 36,
     "id": "light-falling",
     "name": "Light level falling",
     "noise": 0,
     "planned": 0,
     "priority": "queue",
-    "repeat": 17
+    "repeat": 18
    },
    {
     "faults": 53,
@@ -888,22 +2871,22 @@
    },
    {
     "faults": 6,
-    "fired": 14,
+    "fired": 13,
     "found": 6,
     "id": "memory-climbing",
     "name": "Memory nearly full",
-    "noise": 8,
+    "noise": 7,
     "planned": 0,
     "priority": "queue",
     "repeat": 0
    },
    {
     "faults": 5,
-    "fired": 12,
+    "fired": 13,
     "found": 5,
     "id": "site-hot",
     "name": "Site cooling problem",
-    "noise": 7,
+    "noise": 8,
     "planned": 0,
     "priority": "page",
     "repeat": 0
@@ -942,10 +2925,22 @@
     "repeat": 2
    }
   ],
-  "queued_per_week": 25.7
+  "queued_per_week": 26.1
  },
  "reliability": {
   "groups": [
+   {
+    "expected": 1.4,
+    "failures": 19,
+    "flagged": true,
+    "group": "SR-2431",
+    "installed": 98,
+    "model": "OPT-100-SR",
+    "mtbf_years": 1.3,
+    "p": 4.4e-16,
+    "part": "optic",
+    "ratio": 14.0
+   },
    {
     "expected": 1.6,
     "failures": 16,
@@ -957,18 +2952,6 @@
     "p": 1.4e-11,
     "part": "memory module",
     "ratio": 10.2
-   },
-   {
-    "expected": 1.9,
-    "failures": 13,
-    "flagged": true,
-    "group": "SR-2431",
-    "installed": 91,
-    "model": "OPT-100-SR",
-    "mtbf_years": 1.7,
-    "p": 1.1e-07,
-    "part": "optic",
-    "ratio": 6.9
    },
    {
     "expected": 6.5,
@@ -1031,6 +3014,18 @@
     "ratio": 1.4
    },
    {
+    "expected": 1.1,
+    "failures": 2,
+    "flagged": false,
+    "group": "LR-2451",
+    "installed": 37,
+    "model": "OPT-100-LR",
+    "mtbf_years": 4.6,
+    "p": 0.29,
+    "part": "optic",
+    "ratio": 1.9
+   },
+   {
     "expected": 0.4,
     "failures": 1,
     "flagged": false,
@@ -1053,6 +3048,18 @@
     "p": 0.35,
     "part": "disk",
     "ratio": 1.2
+   },
+   {
+    "expected": 3.0,
+    "failures": 4,
+    "flagged": false,
+    "group": "SR-2436",
+    "installed": 103,
+    "model": "OPT-100-SR",
+    "mtbf_years": 6.4,
+    "p": 0.35,
+    "part": "optic",
+    "ratio": 1.3
    },
    {
     "expected": 1.3,
@@ -1091,28 +3098,28 @@
     "ratio": 1.3
    },
    {
-    "expected": 2.6,
-    "failures": 3,
+    "expected": 0.8,
+    "failures": 1,
     "flagged": false,
-    "group": "SR-2451",
-    "installed": 84,
-    "model": "OPT-100-SR",
-    "mtbf_years": 7.0,
-    "p": 0.48,
+    "group": "LR-2440",
+    "installed": 26,
+    "model": "OPT-100-LR",
+    "mtbf_years": 6.5,
+    "p": 0.54,
     "part": "optic",
-    "ratio": 1.2
+    "ratio": 1.3
    },
    {
-    "expected": 0.9,
+    "expected": 0.8,
     "failures": 1,
     "flagged": false,
     "group": "LR-2436",
     "installed": 28,
     "model": "OPT-100-LR",
     "mtbf_years": 7.0,
-    "p": 0.58,
+    "p": 0.56,
     "part": "optic",
-    "ratio": 1.1
+    "ratio": 1.2
    },
    {
     "expected": 8.3,
@@ -1127,18 +3134,6 @@
     "ratio": 1.0
    },
    {
-    "expected": 3.0,
-    "failures": 3,
-    "flagged": false,
-    "group": "SR-2436",
-    "installed": 97,
-    "model": "OPT-100-SR",
-    "mtbf_years": 8.1,
-    "p": 0.59,
-    "part": "optic",
-    "ratio": 1.0
-   },
-   {
     "expected": 5.2,
     "failures": 5,
     "flagged": false,
@@ -1148,6 +3143,18 @@
     "mtbf_years": 8.3,
     "p": 0.6,
     "part": "router or switch",
+    "ratio": 1.0
+   },
+   {
+    "expected": 1.0,
+    "failures": 1,
+    "flagged": false,
+    "group": "LR-2431",
+    "installed": 34,
+    "model": "OPT-100-LR",
+    "mtbf_years": 8.5,
+    "p": 0.64,
+    "part": "optic",
     "ratio": 1.0
    },
    {
@@ -1173,54 +3180,6 @@
     "p": 0.66,
     "part": "fan",
     "ratio": 0.9
-   },
-   {
-    "expected": 1.2,
-    "failures": 1,
-    "flagged": false,
-    "group": "LR-2451",
-    "installed": 37,
-    "model": "OPT-100-LR",
-    "mtbf_years": 9.2,
-    "p": 0.69,
-    "part": "optic",
-    "ratio": 0.9
-   },
-   {
-    "expected": 3.6,
-    "failures": 3,
-    "flagged": false,
-    "group": "SR-2440",
-    "installed": 112,
-    "model": "OPT-100-SR",
-    "mtbf_years": 9.3,
-    "p": 0.69,
-    "part": "optic",
-    "ratio": 0.8
-   },
-   {
-    "expected": 3.6,
-    "failures": 3,
-    "flagged": false,
-    "group": "SR-2418",
-    "installed": 113,
-    "model": "OPT-100-SR",
-    "mtbf_years": 9.4,
-    "p": 0.7,
-    "part": "optic",
-    "ratio": 0.8
-   },
-   {
-    "expected": 3.8,
-    "failures": 3,
-    "flagged": false,
-    "group": "SR-2445",
-    "installed": 117,
-    "model": "OPT-100-SR",
-    "mtbf_years": 9.7,
-    "p": 0.72,
-    "part": "optic",
-    "ratio": 0.8
    },
    {
     "expected": 6.7,
@@ -1259,18 +3218,6 @@
     "ratio": 0.7
    },
    {
-    "expected": 3.1,
-    "failures": 2,
-    "flagged": false,
-    "group": "SR-2422",
-    "installed": 97,
-    "model": "OPT-100-SR",
-    "mtbf_years": 12.1,
-    "p": 0.82,
-    "part": "optic",
-    "ratio": 0.6
-   },
-   {
     "expected": 2.1,
     "failures": 1,
     "flagged": false,
@@ -1283,13 +3230,37 @@
     "ratio": 0.5
    },
    {
-    "expected": 3.3,
+    "expected": 2.9,
+    "failures": 1,
+    "flagged": false,
+    "group": "SR-2451",
+    "installed": 93,
+    "model": "OPT-100-SR",
+    "mtbf_years": 23.2,
+    "p": 0.95,
+    "part": "optic",
+    "ratio": 0.3
+   },
+   {
+    "expected": 3.2,
+    "failures": 1,
+    "flagged": false,
+    "group": "SR-2422",
+    "installed": 102,
+    "model": "OPT-100-SR",
+    "mtbf_years": 25.4,
+    "p": 0.96,
+    "part": "optic",
+    "ratio": 0.3
+   },
+   {
+    "expected": 3.2,
     "failures": 1,
     "flagged": false,
     "group": "SR-2427",
-    "installed": 97,
+    "installed": 102,
     "model": "OPT-100-SR",
-    "mtbf_years": 24.2,
+    "mtbf_years": 25.4,
     "p": 0.96,
     "part": "optic",
     "ratio": 0.3
@@ -1329,6 +3300,30 @@
     "p": 0.97,
     "part": "server board",
     "ratio": 0.4
+   },
+   {
+    "expected": 3.9,
+    "failures": 1,
+    "flagged": false,
+    "group": "SR-2418",
+    "installed": 121,
+    "model": "OPT-100-SR",
+    "mtbf_years": 30.1,
+    "p": 0.98,
+    "part": "optic",
+    "ratio": 0.3
+   },
+   {
+    "expected": 4.0,
+    "failures": 1,
+    "flagged": false,
+    "group": "SR-2445",
+    "installed": 123,
+    "model": "OPT-100-SR",
+    "mtbf_years": 30.6,
+    "p": 0.98,
+    "part": "optic",
+    "ratio": 0.3
    },
    {
     "expected": 8.8,
@@ -1403,7 +3398,7 @@
     "ratio": 0.0
    },
    {
-    "expected": 1.0,
+    "expected": 0.9,
     "failures": 0,
     "flagged": false,
     "group": "LR-2422",
@@ -1430,33 +3425,21 @@
     "expected": 1.1,
     "failures": 0,
     "flagged": false,
-    "group": "LR-2431",
-    "installed": 34,
-    "model": "OPT-100-LR",
-    "mtbf_years": null,
-    "p": 1.0,
-    "part": "optic",
-    "ratio": 0.0
-   },
-   {
-    "expected": 0.8,
-    "failures": 0,
-    "flagged": false,
-    "group": "LR-2440",
-    "installed": 26,
-    "model": "OPT-100-LR",
-    "mtbf_years": null,
-    "p": 1.0,
-    "part": "optic",
-    "ratio": 0.0
-   },
-   {
-    "expected": 1.2,
-    "failures": 0,
-    "flagged": false,
     "group": "LR-2445",
     "installed": 37,
     "model": "OPT-100-LR",
+    "mtbf_years": null,
+    "p": 1.0,
+    "part": "optic",
+    "ratio": 0.0
+   },
+   {
+    "expected": 4.1,
+    "failures": 0,
+    "flagged": false,
+    "group": "SR-2440",
+    "installed": 122,
+    "model": "OPT-100-SR",
     "mtbf_years": null,
     "p": 1.0,
     "part": "optic",
@@ -1622,23 +3605,23 @@
      "entity": "AM-M06-swi02",
      "first": "R0011",
      "part": "fan",
-     "second": "R0026",
+     "second": "R0025",
      "site_id": "AM-M06",
      "worked_by": "Contract field technician"
     },
     {
      "days": 8.6,
-     "entity": "L0673",
+     "entity": "L0701",
      "first": "R0007",
      "part": "optic",
      "second": "R0032",
-     "site_id": "AM-C02",
+     "site_id": "EU-C02",
      "worked_by": "Data center remote hands"
     },
     {
      "days": 6.9,
      "entity": "AM-P16-s010",
-     "first": "R0016",
+     "first": "R0015",
      "part": "disk",
      "second": "R0034",
      "site_id": "AM-P16",
@@ -1656,9 +3639,9 @@
     {
      "days": 20.5,
      "entity": "AM-M03-s025",
-     "first": "R0014",
+     "first": "R0013",
      "part": "server board",
-     "second": "R0065",
+     "second": "R0066",
      "site_id": "AM-M03",
      "worked_by": "Contract field technician"
     },
@@ -1667,14 +3650,14 @@
      "entity": "AP-C01-s086",
      "first": "R0053",
      "part": "server board",
-     "second": "R0076",
+     "second": "R0077",
      "site_id": "AP-C01",
      "worked_by": "Data center remote hands"
     },
     {
      "days": 23.9,
      "entity": "AM-G01-s061",
-     "first": "R0022",
+     "first": "R0021",
      "part": "GPU",
      "second": "R0082",
      "site_id": "AM-G01",
@@ -1685,34 +3668,25 @@
      "entity": "AM-G01-s071",
      "first": "R0055",
      "part": "GPU",
-     "second": "R0101",
+     "second": "R0102",
      "site_id": "AM-G01",
-     "worked_by": "Data center remote hands"
-    },
-    {
-     "days": 16.3,
-     "entity": "L0643",
-     "first": "R0079",
-     "part": "optic",
-     "second": "R0122",
-     "site_id": "AM-C02",
      "worked_by": "Data center remote hands"
     },
     {
      "days": 24.4,
      "entity": "AM-M03-s002",
-     "first": "R0067",
+     "first": "R0068",
      "part": "memory module",
-     "second": "R0123",
+     "second": "R0122",
      "site_id": "AM-M03",
      "worked_by": "Contract field technician"
     },
     {
      "days": 11.0,
      "entity": "AP-C01-s058",
-     "first": "R0102",
+     "first": "R0103",
      "part": "server board",
-     "second": "R0124",
+     "second": "R0123",
      "site_id": "AP-C01",
      "worked_by": "Data center remote hands"
     },
@@ -1726,38 +3700,47 @@
      "worked_by": "Contract field technician"
     },
     {
+     "days": 24.6,
+     "entity": "L0443",
+     "first": "R0089",
+     "part": "optic",
+     "second": "R0135",
+     "site_id": "AM-C01",
+     "worked_by": "Data center remote hands"
+    },
+    {
      "days": 7.4,
      "entity": "AM-P16-rou01",
      "first": "R0127",
      "part": "router or switch",
-     "second": "R0143",
+     "second": "R0144",
      "site_id": "AM-P16",
      "worked_by": "Host network staff"
     },
     {
      "days": 18.1,
-     "entity": "L0807",
-     "first": "R0112",
+     "entity": "L0857",
+     "first": "R0113",
      "part": "optic",
-     "second": "R0157",
+     "second": "R0158",
      "site_id": "AM-G01",
      "worked_by": "Data center remote hands"
     },
     {
      "days": 7.3,
-     "entity": "L0755",
-     "first": "R0135",
+     "entity": "L0798",
+     "first": "R0136",
      "part": "optic",
-     "second": "R0168",
-     "site_id": "EU-C02",
+     "second": "R0169",
+     "site_id": "AM-G01",
      "worked_by": "Data center remote hands"
     },
     {
      "days": 12.6,
      "entity": "AP-P04-swi01",
-     "first": "R0141",
+     "first": "R0142",
      "part": "power supply",
-     "second": "R0171",
+     "second": "R0172",
      "site_id": "AP-P04",
      "worked_by": "Host network staff"
     },
@@ -1775,12 +3758,12 @@
  },
  "repairs": {
   "check_score": {
-   "caught": 30,
-   "reports": 203,
-   "wrong_reports": 30,
+   "caught": 37,
+   "reports": 210,
+   "wrong_reports": 37,
    "wrongly_disputed": 0
   },
-  "disputed": 30,
+  "disputed": 37,
   "pipeline": [
    {
     "age": 8618,
@@ -1789,21 +3772,7 @@
     "opened": 122422,
     "owner": "Our team",
     "part": "server board",
-    "repair_id": "R0169",
-    "site_id": "EU-C01",
-    "stage": "Reported fixed, being checked",
-    "step": "Wait for 24 healthy hours, then close",
-    "window_start": null,
-    "worked_by": "Data center remote hands"
-   },
-   {
-    "age": 7286,
-    "entity": "L0528",
-    "late": false,
-    "opened": 123754,
-    "owner": "Our team",
-    "part": "optic",
-    "repair_id": "R0172",
+    "repair_id": "R0170",
     "site_id": "EU-C01",
     "stage": "Reported fixed, being checked",
     "step": "Wait for 24 healthy hours, then close",
@@ -1821,35 +3790,35 @@
     "site_id": "AM-P08",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 133470,
+    "window_start": 133590,
     "worked_by": "Host network staff"
    },
    {
     "age": 5383,
     "entity": "EU-P08-swi01",
-    "late": true,
+    "late": false,
     "opened": 125657,
-    "owner": "Our team",
+    "owner": "Host network staff",
     "part": "fan",
     "repair_id": "R0175",
     "site_id": "EU-P08",
-    "stage": "Part needed",
-    "step": "Send the part and book a visit",
-    "window_start": null,
+    "stage": "Visit booked",
+    "step": "Attend the visit",
+    "window_start": 131640,
     "worked_by": "Host network staff"
    },
    {
     "age": 4765,
-    "entity": "L0088",
+    "entity": "L0095",
     "late": false,
     "opened": 126275,
     "owner": "Host network staff",
     "part": "optic",
     "repair_id": "R0176",
-    "site_id": "AP-P10",
+    "site_id": "EU-P11",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 131370,
+    "window_start": 131400,
     "worked_by": "Host network staff"
    },
    {
@@ -1857,13 +3826,13 @@
     "entity": "AM-M06-s011",
     "late": false,
     "opened": 126652,
-    "owner": "Contract field technician",
+    "owner": "Our team",
     "part": "memory module",
     "repair_id": "R0177",
     "site_id": "AM-M06",
-    "stage": "Visit booked",
-    "step": "Attend the visit",
-    "window_start": 134850,
+    "stage": "Part needed",
+    "step": "Send the part and book a visit",
+    "window_start": null,
     "worked_by": "Contract field technician"
    },
    {
@@ -1877,12 +3846,12 @@
     "site_id": "AP-P03",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 131490,
+    "window_start": 131370,
     "worked_by": "Host network staff"
    },
    {
     "age": 3242,
-    "entity": "L0474",
+    "entity": "L0500",
     "late": false,
     "opened": 127798,
     "owner": "Data center remote hands",
@@ -1897,15 +3866,15 @@
    {
     "age": 2940,
     "entity": "AM-M06-swi01",
-    "late": false,
+    "late": true,
     "opened": 128100,
-    "owner": "Contract field technician",
+    "owner": "Our team",
     "part": "power supply",
     "repair_id": "R0180",
     "site_id": "AM-M06",
-    "stage": "Visit booked",
-    "step": "Attend the visit",
-    "window_start": 134790,
+    "stage": "Part needed",
+    "step": "Send the part and book a visit",
+    "window_start": null,
     "worked_by": "Contract field technician"
    },
    {
@@ -1919,7 +3888,7 @@
     "site_id": "EU-P09",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 131370,
+    "window_start": 131400,
     "worked_by": "Host network staff"
    },
    {
@@ -1933,7 +3902,7 @@
     "site_id": "AP-P15",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 132690,
+    "window_start": 133890,
     "worked_by": "Host network staff"
    },
    {
@@ -1947,7 +3916,7 @@
     "site_id": "AP-M04",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 134190,
+    "window_start": 133920,
     "worked_by": "Contract field technician"
    },
    {
@@ -1961,41 +3930,47 @@
     "site_id": "AM-M05",
     "stage": "Visit booked",
     "step": "Attend the visit",
-    "window_start": 134760,
+    "window_start": 132000,
     "worked_by": "Contract field technician"
    }
   ],
   "returns": [
    {
-    "credited": 23,
-    "median_days": 13,
-    "not_sent": 5,
-    "overdue": [
-     "T0075"
-    ],
-    "returns": 34,
-    "vendor": "Optics vendor",
-    "with_vendor": 6
-   },
-   {
-    "credited": 33,
-    "median_days": 13,
+    "credited": 20,
+    "median_days": 12,
     "not_sent": 10,
     "overdue": [
+     "T0088",
+     "T0090"
+    ],
+    "returns": 35,
+    "vendor": "Optics vendor",
+    "with_vendor": 5
+   },
+   {
+    "credited": 32,
+    "median_days": 17,
+    "not_sent": 5,
+    "overdue": [
      "T0009",
-     "T0090",
-     "T0113"
+     "T0110"
     ],
     "returns": 45,
     "vendor": "Router and switch vendor",
-    "with_vendor": 2
+    "with_vendor": 8
    },
    {
-    "credited": 69,
+    "credited": 65,
     "median_days": 16,
-    "not_sent": 14,
+    "not_sent": 18,
     "overdue": [
-     "T0081",
+     "T0047",
+     "T0048",
+     "T0066",
+     "T0074",
+     "T0079",
+     "T0080",
+     "T0084",
      "T0105",
      "T0106"
     ],
@@ -2006,41 +3981,41 @@
   ],
   "stages": [
    {
-    "accept": 80,
-    "arrive": 3169,
-    "finish": 82,
+    "accept": 39,
+    "arrive": 3182,
+    "finish": 80,
     "repairs": 39,
     "worked_by": "Contract field technician"
    },
    {
-    "accept": 59,
-    "arrive": 3506,
-    "finish": 88,
-    "repairs": 96,
+    "accept": 53,
+    "arrive": 3342,
+    "finish": 82,
+    "repairs": 97,
     "worked_by": "Data center remote hands"
    },
    {
-    "accept": 58,
-    "arrive": 2556,
-    "finish": 72,
+    "accept": 69,
+    "arrive": 3342,
+    "finish": 70,
     "repairs": 36,
     "worked_by": "Host network staff"
    }
   ]
  },
  "site_alerts": {
-  "AM-C01": 9,
-  "AM-C02": 9,
-  "AM-G01": 24,
+  "AM-C01": 10,
+  "AM-C02": 8,
+  "AM-G01": 31,
   "AM-M01": 1,
-  "AM-M03": 6,
+  "AM-M03": 4,
   "AM-M04": 1,
   "AM-M05": 1,
   "AM-M06": 2,
-  "AM-P03": 2,
+  "AM-P03": 1,
   "AM-P06": 1,
   "AM-P07": 1,
-  "AM-P08": 3,
+  "AM-P08": 4,
   "AM-P09": 1,
   "AM-P10": 3,
   "AM-P13": 1,
@@ -2052,19 +4027,19 @@
   "AP-P03": 2,
   "AP-P04": 6,
   "AP-P08": 3,
-  "AP-P10": 2,
   "AP-P13": 2,
   "AP-P15": 2,
-  "AP-P16": 1,
-  "EU-C01": 18,
-  "EU-C02": 10,
+  "EU-C01": 15,
+  "EU-C02": 4,
   "EU-M02": 1,
-  "EU-M03": 1,
+  "EU-M03": 3,
   "EU-M05": 4,
+  "EU-P03": 2,
   "EU-P04": 1,
   "EU-P06": 3,
   "EU-P08": 1,
   "EU-P09": 2,
+  "EU-P11": 2,
   "EU-P14": 1,
   "EU-P15": 3,
   "EU-P16": 1
@@ -3113,8 +5088,8 @@
   "crews": [
    {
     "crew": "A",
-    "events": 95,
-    "night_pages": 13,
+    "events": 92,
+    "night_pages": 16,
     "nights": 21,
     "no_skill": 0,
     "per_shift": 2.0,
@@ -3122,33 +5097,33 @@
    },
    {
     "crew": "B",
-    "events": 73,
-    "night_pages": 17,
+    "events": 72,
+    "night_pages": 15,
     "nights": 26,
     "no_skill": 0,
-    "per_shift": 1.6,
+    "per_shift": 1.5,
     "shifts": 47
    },
    {
     "crew": "C",
-    "events": 76,
-    "night_pages": 18,
+    "events": 83,
+    "night_pages": 20,
     "nights": 21,
-    "no_skill": 1,
-    "per_shift": 1.7,
+    "no_skill": 3,
+    "per_shift": 1.9,
     "shifts": 44
    },
    {
     "crew": "D",
-    "events": 80,
-    "night_pages": 11,
+    "events": 74,
+    "night_pages": 12,
     "nights": 23,
-    "no_skill": 15,
-    "per_shift": 1.8,
+    "no_skill": 9,
+    "per_shift": 1.7,
     "shifts": 44
    }
   ],
-  "events": 324,
+  "events": 321,
   "matrix": {
    "Avery": {
     "crew": "A",
@@ -3362,9 +5337,7 @@
    "Casey": [],
    "Devon": [],
    "Ellis": [],
-   "Frankie": [
-    "partners"
-   ],
+   "Frankie": [],
    "Harper": [],
    "Indigo": [],
    "Jules": [],
@@ -3374,10 +5347,10 @@
   },
   "runbooks": [
    {
-    "fell_short": 11,
+    "fell_short": 8,
     "flagged": true,
     "kind": "external-link",
-    "used": 33
+    "used": 31
    },
    {
     "fell_short": 1,
@@ -3386,31 +5359,49 @@
     "used": 1
    },
    {
-    "fell_short": 5,
+    "fell_short": 1,
     "flagged": false,
-    "kind": "device-down",
-    "used": 34
+    "kind": "fiber-cut",
+    "used": 3
    },
    {
-    "fell_short": 4,
+    "fell_short": 2,
+    "flagged": false,
+    "kind": "memory",
+    "used": 13
+   },
+   {
+    "fell_short": 5,
     "flagged": false,
     "kind": "optic-fading",
-    "used": 45
+    "used": 44
    },
    {
     "fell_short": 1,
     "flagged": false,
     "kind": "cooling",
-    "used": 12
+    "used": 13
    },
    {
-    "fell_short": 4,
+    "fell_short": 2,
+    "flagged": false,
+    "kind": "bgp",
+    "used": 27
+   },
+   {
+    "fell_short": 2,
+    "flagged": false,
+    "kind": "device-down",
+    "used": 34
+   },
+   {
+    "fell_short": 2,
     "flagged": false,
     "kind": "server-part",
     "used": 65
    },
    {
-    "fell_short": 2,
+    "fell_short": 1,
     "flagged": false,
     "kind": "server-down",
     "used": 34
@@ -3424,26 +5415,8 @@
    {
     "fell_short": 0,
     "flagged": false,
-    "kind": "bgp",
-    "used": 27
-   },
-   {
-    "fell_short": 0,
-    "flagged": false,
     "kind": "connector",
     "used": 16
-   },
-   {
-    "fell_short": 0,
-    "flagged": false,
-    "kind": "fiber-cut",
-    "used": 3
-   },
-   {
-    "fell_short": 0,
-    "flagged": false,
-    "kind": "memory",
-    "used": 14
    },
    {
     "fell_short": 0,
@@ -3516,169 +5489,156 @@
    ]
   },
   "uncovered": {
-   "optical": 16
+   "optical": 12
   }
  },
  "weekly": {
   "disputed": [
    {
-    "repair_id": "R0157",
-    "site_id": "AM-G01",
-    "worked_by": "Data center remote hands"
-   },
-   {
     "repair_id": "R0165",
-    "site_id": "AM-P10",
-    "worked_by": "Host network staff"
-   },
-   {
-    "repair_id": "R0168",
-    "site_id": "EU-C02",
-    "worked_by": "Data center remote hands"
-   },
-   {
-    "repair_id": "R0170",
-    "site_id": "AP-C01",
+    "site_id": "AM-G01",
     "worked_by": "Data center remote hands"
    }
   ],
   "late": {
-   "Data center remote hands": 2
+   "Contract field technician": 1,
+   "Data center remote hands": 1,
+   "Host network staff": 2
   },
   "outside": {
-   "Host network operations": 3,
+   "Host network operations": 2,
    "Transit provider": 1
   },
   "rows": [
    {
-    "high": 16,
-    "low": 6,
+    "high": 17,
+    "low": 5,
     "name": "Pages",
-    "now": 7,
+    "now": 5,
     "unusual": null,
     "weeks": [
-     15,
-     6,
-     9,
+     13,
+     5,
+     12,
      7,
      9,
-     6,
-     16,
-     7,
+     5,
+     17,
+     8,
      9,
      11,
      8,
-     9,
-     7
+     10,
+     5
     ]
    },
    {
     "high": 33,
-    "low": 19,
+    "low": 18,
     "name": "Events opened",
-    "now": 25,
+    "now": 23,
     "unusual": null,
     "weeks": [
-     24,
-     20,
-     24,
+     21,
      19,
-     29,
-     24,
-     32,
+     27,
+     19,
+     30,
      23,
-     19,
+     31,
+     24,
+     18,
      32,
-     20,
+     21,
      33,
-     25
+     23
     ]
    },
    {
     "high": 18,
-    "low": 10,
+    "low": 9,
     "name": "Repairs opened",
-    "now": 20,
+    "now": 19,
     "unusual": "higher",
     "weeks": [
      10,
-     15,
-     15,
+     14,
+     16,
      12,
-     17,
      18,
+     17,
+     13,
      12,
+     9,
+     17,
      12,
-     11,
      15,
-     12,
-     15,
-     20
+     19
     ]
    },
    {
     "high": 7,
-    "low": 0,
+    "low": 1,
     "name": "Visits that arrived late",
-    "now": 2,
-    "unusual": null,
-    "weeks": [
-     2,
-     3,
-     3,
-     3,
-     2,
-     2,
-     6,
-     7,
-     3,
-     1,
-     0,
-     1,
-     2
-    ]
-   },
-   {
-    "high": 4,
-    "low": 0,
-    "name": "Fixed reports disputed",
     "now": 4,
     "unusual": null,
     "weeks": [
-     0,
+     2,
+     5,
+     2,
+     4,
      1,
+     6,
+     5,
      4,
      2,
-     1,
-     3,
-     3,
      2,
-     2,
+     7,
      1,
-     3,
-     4,
      4
     ]
    },
    {
-    "high": 4,
+    "high": 6,
+    "low": 0,
+    "name": "Fixed reports disputed",
+    "now": 1,
+    "unusual": null,
+    "weeks": [
+     0,
+     1,
+     2,
+     4,
+     3,
+     4,
+     5,
+     3,
+     2,
+     3,
+     6,
+     3,
+     1
+    ]
+   },
+   {
+    "high": 3,
     "low": 0,
     "name": "Events with no skilled engineer on shift",
     "now": 1,
     "unusual": null,
     "weeks": [
      1,
-     1,
+     0,
      0,
      0,
      2,
-     4,
+     3,
      0,
      1,
-     1,
+     0,
      1,
      0,
-     4,
+     3,
      1
     ]
    }

@@ -72,3 +72,12 @@ footer { max-width: 1120px; margin: 0 auto; padding: 0 20px 32px; font-size: 13p
 .timeline span, .timeline b { display: block; }
 .weeks { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
 .weeks span { width: 16px; background: var(--found); border-radius: 3px 3px 0 0; }
+.warn { color: #8a5a00; font-weight: 600; }
+.good { color: #1c6b2a; }
+.flag, .warn, .good { white-space: nowrap; }
+li.flag { white-space: normal; }
+@media (prefers-color-scheme: dark) { .warn { color: #fbb315; } .good { color: #6fd08a; } }
+.gauge { position: relative; height: 10px; min-width: 140px; margin-top: 6px; background: var(--track); border-radius: 4px; }
+.gauge span { display: block; height: 100%; background: var(--found); border-radius: 4px; }
+.gauge i { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ink); }
+.why { min-width: 220px; }

@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from nim import alerts, reliability, score
+from nim import alerts, changes, reliability, score
 from nim.simulate import simulate
 
 
@@ -29,6 +29,17 @@ def test_network_matches_the_readme(net):
     for kind, key in (("devices", "device_id"), ("links", "link_id"), ("servers", "server_id")):
         ids = [x[key] for x in net[kind]]
         assert len(ids) == len(set(ids))
+
+
+def test_the_network_is_connected_and_survives_losing_any_one_router(net):
+    """Partner sites have a single router, so they are the only ones that may go dark."""
+    topology = changes.Topology(net)
+    assert topology.broken([s["site_id"] for s in net["sites"]], set()) == []
+    assert not topology.backbone_split(set())
+    kind = {s["site_id"]: s["kind"] for s in net["sites"]}
+    for d in net["devices"]:
+        if d["role"] in ("router", "border", "spine"):
+            assert topology.cut_off(d["site_id"], {d["device_id"]}) == (kind[d["site_id"]] == "partner")
 
 
 def test_same_seed_gives_the_same_quarter(cfg, net, sim):

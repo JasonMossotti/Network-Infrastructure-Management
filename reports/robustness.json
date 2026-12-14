@@ -1,57 +1,66 @@
 {
+ "capacity": {
+  "false": 20,
+  "found": 390,
+  "real": 410
+ },
+ "changes": {
+  "found": 549,
+  "planted": 552
+ },
  "current": {
-  "found_share": 0.841,
+  "found_share": 0.8403,
   "needless_share": {
-   "max": 78.3,
-   "median": 76.2,
-   "min": 72.9
+   "max": 78.5,
+   "median": 76.0,
+   "min": 71.2
   },
   "pages_per_week": {
-   "max": 160.5,
-   "median": 150.1,
-   "min": 140.9
+   "max": 161.5,
+   "median": 150.5,
+   "min": 139.0
   }
  },
  "events": {
-  "events": 19342,
-  "mixed": 11,
-  "one_event": 0.9958,
-  "right_cause": 0.9965
+  "events": 19364,
+  "mixed": 23,
+  "one_event": 0.995,
+  "right_cause": 0.9955
  },
- "faults": 15861,
+ "faults": 15865,
  "field": {
   "forecasts": 180,
-  "inside": 135,
+  "inside": 137,
   "late_false": 0,
-  "late_found": 57
+  "late_found": 54
  },
  "proposed": {
-  "found_share": 0.9921,
+  "found_share": 0.9922,
   "needless_share": {
    "max": 48.2,
-   "median": 38.9,
-   "min": 34.5
+   "median": 38.7,
+   "min": 33.3
   },
   "pages_per_week": {
    "max": 10.5,
-   "median": 9.4,
+   "median": 9.3,
    "min": 8.5
   }
  },
  "quarters": 60,
  "reliability": {
-  "false_flags": 4,
-  "memory_found": 56,
-  "optic_found": 54
+  "false_flags": 5,
+  "memory_found": 57,
+  "optic_found": 57
  },
  "repairs": {
-  "caught": 1904,
-  "reports": 12561,
-  "wrong_reports": 1904,
-  "wrongly_disputed": 0
+  "caught": 1919,
+  "reports": 12583,
+  "wrong_reports": 1920,
+  "wrongly_disputed": 2
  },
  "team": {
   "runbook_false": 0,
-  "runbook_found": 57
+  "runbook_found": 58
  }
 }

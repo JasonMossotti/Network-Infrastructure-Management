@@ -10,15 +10,15 @@
 
 A network with many small sites has few of its own people in the buildings. When a router, optic, or server fails, the team diagnoses it remotely, and someone else does the repair. The manager needs to know which alerts matter, who has the next step, whether the fix held, and which parts keep failing.
 
-This demo simulates 13 weeks of that network: 72 sites, 390 network devices, 1,052 links, and 2,545 servers. Real faults are planted among harmless events, so every claim can be scored against a known answer.
+This demo simulates 13 weeks of that network: 72 sites, 390 network devices, 1,108 links, and 2,545 servers. Real faults are planted among harmless events, so every claim can be scored against a known answer.
 
 | | Current alerts | Proposed alerts |
 |---|---|---|
-| Pages a week | 151.2 | 9.2 |
-| Pages with nothing to fix | 76% | 39% |
+| Pages a week | 153.8 | 9.2 |
+| Pages with nothing to fix | 76% | 38% |
 | Faults found, of 262 | 223 | 261 |
 
-The price: most urgent faults page a few minutes later, and memory leaks are noticed later. On 60 other simulated quarters that were not used to set the limits, the proposed alerts paged a median of 9.4 times a week and found 99.2% of faults. The faults are simulated, so this tests the method. A real network would need limits set from its own history.
+The price: most urgent faults page a few minutes later, and memory leaks are noticed later. On 60 other simulated quarters that were not used to set the limits, the proposed alerts paged a median of 9.3 times a week and found 99.2% of faults. The faults are simulated, so this tests the method. A real network would need limits set from its own history.
 
 ## Pages
 
@@ -32,7 +32,8 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 | Fleet reliability | Which parts fail more than their peers, and which repairs did not hold? | Built |
 | Team development | Does every shift have the skills it needs, what should we train first, and which runbooks need work? | Built |
 | Handoff and review | What does the next shift need, and what do we raise with partners, vendors and leadership? | Built |
-| Change gate, Site readiness | Does planned work overlap or remove the last redundant path? Is a site ready to open or close? | Phase 4 |
+| Change gate | Would a planned change cut off a site, overlap other work, or bring in a known defect? When is a safer time? | Built |
+| Capacity and site readiness | Which sites run out of traffic or power first, which spares are short, and is a site ready to open or close? | Built |
 | Live adapters | Read-only connections to real monitoring sources | Phase 5 |
 
 ## How it works
@@ -43,6 +44,7 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 - **One fault becomes one event.** [src/nim/events.py](src/nim/events.py) groups alerts by equipment, topology and shared fiber path, and [runbooks/](runbooks) holds the steps for each kind of event.
 - **Repairs are checked against telemetry.** A "fixed" report must be followed by 24 healthy hours. A disputed report means the records do not agree, not that someone was dishonest.
 - **Skills plan cover and never rank people.** The team in [config/team.toml](config/team.toml) is fictional. Results show skill levels and gaps, with no counts of any individual's work, and a test enforces that.
+- **Changes are tested on the network map.** [src/nim/changes.py](src/nim/changes.py) takes the equipment out of the map, along with overlapping work and open faults, and checks that every site can still reach the outside.
 - **The browser runs the same engine.** A test compares the JavaScript and Python engines on every alert.
 - **Part problems need evidence.** A part is marked only when its failure count would be very unlikely at the rate of its peers.
 

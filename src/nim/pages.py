@@ -17,7 +17,8 @@ KINDS = {
 CLASS_LABEL = {"found": "Found a fault", "repeat": "Same fault again", "planned": "Planned work", "noise": "Nothing wrong"}
 REPO = "https://github.com/JasonMossotti/Network-Infrastructure-Management"
 TABS = [("", "Overview"), ("alerts", "Alerts"), ("events", "Events"), ("repairs", "Repairs"), ("field", "Field"),
-        ("reliability", "Reliability"), ("team", "Team"), ("review", "Review")]
+        ("reliability", "Reliability"), ("team", "Team"), ("review", "Review"),
+        ("changes", "Changes"), ("sites", "Capacity")]
 
 # The work of several operations managers, and where each part lives. Phases are the build order in the README.
 FUNCTIONS = [
@@ -26,8 +27,8 @@ FUNCTIONS = [
     ("Incident and repair", "One fault, one owner, next step; returns to the vendor", "Event desk, Repair pipeline", "Built"),
     ("Field operations", "Technician visits by region and time zone; done on time; done right the first time; demand forecast", "Field operations", "Built"),
     ("Team leadership", "Cover on every shift; skills evidence; training and onboarding", "Team development, Handoff and review", "Built"),
-    ("Change safety", "Overlapping work; the last redundant path; changes that match a known defect", "Change gate", "Phase 4"),
-    ("Capacity and site planning", "Power, space and spares by site; sites ready to open or close", "Site readiness", "Phase 4"),
+    ("Change safety", "Overlapping work; the last redundant path; changes that match a known defect", "Change gate", "Built"),
+    ("Capacity and site planning", "Power, space and spares by site; sites ready to open or close", "Capacity and site readiness", "Built"),
 ]
 
 
@@ -94,6 +95,14 @@ def overview(cfg, res):
     team, goal = res["team"], res["team"]["training"]["steps"][0]
     decide.append(f'<b>Train {goal["name"]} in {team["skills"][goal["skill"]].lower()}.</b> {sum(bool(c["gaps"]) for c in team["ahead"])} of the next '
                   f'{len(team["ahead"])} shifts lack a skill, and this closes {goal["closes"]} of {team["training"]["gaps"]} gaps. <a href="team/">See the plan</a>.')
+    stop = [c for c in res["changes"]["changes"] if c["verdict"] == "Stop"]
+    if stop:
+        decide.append(f'<b>Stop {len(stop)} planned change{"s" if len(stop) > 1 else ""}.</b> As written, they could cut off a site or bring in a known defect: '
+                      f'{", ".join(c["change_id"] for c in stop)}. <a href="changes/">See the reasons</a>.')
+    full = [r for r in res["capacity"]["forecast"] if r["flagged"]]
+    if full:
+        decide.append(f'<b>Order capacity for {full[0]["site_id"]}.</b> Its {full[0]["resource"]} reaches the planning limit in about {full[0]["weeks_left"]:.0f} weeks. '
+                      f'<a href="sites/">See all sites</a>.')
     late = [p for p in pipeline if p["late"]]
     if late:
         decide.append(f'<b>Move {len(late)} late repair{"s" if len(late) > 1 else ""}.</b> ' + "; ".join(

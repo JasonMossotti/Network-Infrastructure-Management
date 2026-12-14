@@ -1,0 +1,31 @@
+# Rules for the change gate, and the known-defect list. All versions and defects are invented.
+
+horizon_days = 21
+settle_hours = 12               # time between changes at one site, to see that the first one is healthy
+notice_days = 7                 # host networks and buildings need a week's notice
+quiet_hours = [22, 6]           # site time
+freeze = [2026-12-18, 2027-01-01]
+
+[needs]                         # the skill that must be on shift
+"Router software upgrade" = "routing"
+"Switch replacement" = "routing"
+"Optic replacement" = "optical"
+"Power feed work" = "facilities"
+"Carrier fiber work" = "partners"
+
+[versions]                      # software offered for each router and switch model
+"RTR-200" = ["7.4.2", "7.4.3"]
+"RTR-400" = ["7.4.2", "7.4.3"]
+"SW-32" = ["5.1.0", "5.1.1"]
+"SW-64" = ["5.1.0", "5.1.1"]
+
+[[defect]]
+id = "D-101"
+models = ["RTR-400"]
+version = "7.4.2"
+summary = "Memory leak after a routing session resets. Fixed in 7.4.3."
+[[defect]]
+id = "D-107"
+models = ["SW-32", "SW-64"]
+version = "5.1.0"
+summary = "Links stay down after a restart until the optic is reseated. Fixed in 5.1.1."
