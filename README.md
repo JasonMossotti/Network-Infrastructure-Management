@@ -34,7 +34,7 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 | Handoff and review | What does the next shift need, and what do we raise with partners, vendors and leadership? | Built |
 | Change gate | Would a planned change cut off a site, overlap other work, or bring in a known defect? When is a safer time? | Built |
 | Capacity and site readiness | Which sites run out of traffic or power first, which spares are short, and is a site ready to open or close? | Built |
-| Live adapters | Read-only connections to real monitoring sources | Phase 5 |
+| Live data | Would this work on a real network? What has run on real router software, and what has not? | Built |
 
 ## How it works
 
@@ -45,6 +45,8 @@ The price: most urgent faults page a few minutes later, and memory leaks are not
 - **Repairs are checked against telemetry.** A "fixed" report must be followed by 24 healthy hours. A disputed report means the records do not agree, not that someone was dishonest.
 - **Skills plan cover and never rank people.** The team in [config/team.toml](config/team.toml) is fictional. Results show skill levels and gaps, with no counts of any individual's work, and a test enforces that.
 - **Changes are tested on the network map.** [src/nim/changes.py](src/nim/changes.py) takes the equipment out of the map, along with overlapping work and open faults, and checks that every site can still reach the outside.
+- **The gate is checked on real routers.** [lab/run.py](lab/run.py) builds three of the sites from FRR routers in GitHub Actions, breaks them, and compares which devices go dark with what the gate says. The same lab feeds live telemetry to the unchanged alerts.
+- **Live connections only read.** [src/nim/adapters.py](src/nim/adapters.py) reads NetBox, Prometheus and carrier notices into the same tables the simulator fills. The NetBox reader has only been tested against a stand-in server.
 - **The browser runs the same engine.** A test compares the JavaScript and Python engines on every alert.
 - **Part problems need evidence.** A part is marked only when its failure count would be very unlikely at the rate of its peers.
 
@@ -59,6 +61,10 @@ python -m http.server -d _site
 
 Tests need `pip install pytest`, then `pytest`. The engine comparison also needs Node.js.
 
+To try it on your own data, edit [config/live.toml](config/live.toml), set `NIM_NETBOX_TOKEN` and `NIM_PROMETHEUS_TOKEN` to read-only tokens, and run `python scripts/live.py`. It covers the alerts. Repairs, visits and staffing have no live reader yet.
+
+The routing lab needs Linux, Docker and sudo, and takes about 15 minutes: `python lab/run.py`.
+
 ## Third-party software
 
-[sql.js](https://github.com/sql-js/sql.js) (MIT) is in `vendor/sqljs`.
+[sql.js](https://github.com/sql-js/sql.js) (MIT) is in `vendor/sqljs`. The routing lab downloads [FRR](https://frrouting.org) and [Prometheus](https://prometheus.io) when it runs.

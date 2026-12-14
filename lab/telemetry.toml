@@ -1,0 +1,16 @@
+# The lab's telemetry, read by the same adapter as config/live.toml. The lab has no optics, sensors or servers.
+url = "http://127.0.0.1:9090"
+step_seconds = 15
+
+[tables.device_state]
+labels = ["device"]
+queries = { reachable = "lab_device_up" }
+[tables.link_state]
+labels = ["device", "interface"]
+queries = { oper_up = "lab_port_up" }
+[tables.bgp_state]
+labels = ["device", "interface"]
+queries = { established = "lab_session_up" }
+[tables.site_state]
+labels = ["site"]
+queries = { probe_ok = "lab_site_up" }

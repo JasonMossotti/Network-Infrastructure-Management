@@ -45,8 +45,8 @@ class Topology:
                 self.links[x["site_id"]].append(x)
         self.link = {x["link_id"]: x for x in net["links"]}
 
-    def cut_off(self, site, out):
-        """Devices at the site that are in service but cannot reach the outside. Also true if nothing is left."""
+    def unreached(self, site, out):
+        """Devices at the site that are in service but cannot reach the outside. lab/run.py checks this on real routers."""
         live = [d for d in self.devices[site] if d not in out]
         near, start = defaultdict(list), []
         for x in self.links[site]:
@@ -63,7 +63,11 @@ class Topology:
                 if d not in seen:
                     seen.add(d)
                     queue.append(d)
-        return not live or any(d not in seen for d in live)
+        return {d for d in live if d not in seen}
+
+    def cut_off(self, site, out):
+        """True if a device at the site is stranded, or if none is left in service."""
+        return bool(self.unreached(site, out)) or all(d in out for d in self.devices[site])
 
     def backbone_split(self, out):
         hubs = {self.site_of[e] for x in self.backbone for e in (x["device_id"], x["far_end"])}

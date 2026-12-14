@@ -1,0 +1,71 @@
+# Where live data comes from. Addresses and names here are examples: change them to match your systems.
+# Tokens never go in this file. Set NIM_NETBOX_TOKEN and NIM_PROMETHEUS_TOKEN, and use read-only tokens.
+
+[netbox]
+url = "https://netbox.example.com"
+# Cable custom fields used when present: optic_model, optic_lot, rx_install_dbm, shared_path.
+
+[netbox.site_kinds]             # NetBox site group = kind of site here
+partner-hosted = "partner"
+metro = "metro"
+compute = "compute"
+gpu = "gpu"
+
+[netbox.device_roles]           # NetBox device role = role here
+edge-router = "router"
+access-switch = "switch"
+border-router = "border"
+spine = "spine"
+leaf = "leaf"
+backbone-router = "backbone"
+optical-transport = "optical"
+server = "server"
+
+[netbox.circuit_types]          # NetBox circuit type = role of the link
+host-uplink = "host_uplink"
+peering = "peering"
+transit = "transit"
+
+[prometheus]
+url = "https://prometheus.example.com"
+step_seconds = 60
+
+# Each query returns one series for each device, link or server. `labels` names the series labels that identify it.
+# The metric names are examples of what SNMP, gNMI and node exporters publish, and differ from one setup to the next.
+[prometheus.tables.device_state]
+labels = ["device"]
+[prometheus.tables.device_state.queries]
+reachable = 'max by (device) (up{job="network"})'
+cpu_pct = 'max by (device) (device_cpu_percent)'
+mem_pct = 'max by (device) (device_memory_percent)'
+inlet_c = 'max by (device) (device_inlet_celsius)'
+psu_failed = 'sum by (device) (device_power_supply_failed)'
+fan_failed = 'sum by (device) (device_fan_failed)'
+
+[prometheus.tables.link_state]
+labels = ["device", "interface"]
+[prometheus.tables.link_state.queries]
+oper_up = 'interface_oper_up'
+rx_dbm = 'interface_optic_receive_dbm'
+crc_per_min = 'rate(interface_crc_errors_total[5m]) * 60'
+
+[prometheus.tables.bgp_state]
+labels = ["device", "interface"]
+[prometheus.tables.bgp_state.queries]
+established = 'bgp_session_established'
+
+[prometheus.tables.server_state]
+labels = ["server"]
+[prometheus.tables.server_state.queries]
+reachable = 'max by (server) (up{job="servers"})'
+disk_errors = 'server_disk_errors'
+memory_errors = 'server_memory_errors'
+gpu_errors = 'server_gpu_errors'
+
+[prometheus.tables.site_state]
+labels = ["site"]
+[prometheus.tables.site_state.queries]
+probe_ok = 'max by (site) (probe_success)'
+
+[notices]
+folder = "notices"              # calendar files saved from carrier and building emails

@@ -18,7 +18,7 @@ CLASS_LABEL = {"found": "Found a fault", "repeat": "Same fault again", "planned"
 REPO = "https://github.com/JasonMossotti/Network-Infrastructure-Management"
 TABS = [("", "Overview"), ("alerts", "Alerts"), ("events", "Events"), ("repairs", "Repairs"), ("field", "Field"),
         ("reliability", "Reliability"), ("team", "Team"), ("review", "Review"),
-        ("changes", "Changes"), ("sites", "Capacity")]
+        ("changes", "Changes"), ("sites", "Capacity"), ("live", "Live")]
 
 # The work of several operations managers, and where each part lives. Phases are the build order in the README.
 FUNCTIONS = [
@@ -29,6 +29,7 @@ FUNCTIONS = [
     ("Team leadership", "Cover on every shift; skills evidence; training and onboarding", "Team development, Handoff and review", "Built"),
     ("Change safety", "Overlapping work; the last redundant path; changes that match a known defect", "Change gate", "Built"),
     ("Capacity and site planning", "Power, space and spares by site; sites ready to open or close", "Capacity and site readiness", "Built"),
+    ("Path to production", "Read-only connections to real sources; results checked on real routers", "Live data", "Built"),
 ]
 
 

@@ -21,6 +21,7 @@ from nim.model import BAD_LOT, BAD_SERVER, build_network, load_config  # noqa: E
 from nim.simulate import simulate  # noqa: E402
 from nim.store import build_store  # noqa: E402
 
+LAB = ROOT / "reports" / "lab.json"          # recorded by lab/run.py on real routers
 RESULTS, ROBUST = ROOT / "reports" / "results.json", ROOT / "reports" / "robustness.json"
 CATALOGS = ("current", "proposed")
 
@@ -143,6 +144,10 @@ def main():
     RESULTS.parent.mkdir(exist_ok=True)
     RESULTS.write_text(dump(res), encoding="utf-8", newline="\n")
     res["robustness"] = json.loads(ROBUST.read_text(encoding="utf-8"))
+    res["lab"], topology = json.loads(LAB.read_text(encoding="utf-8")), changes.Topology(net)
+    for site, r in res["lab"]["sites"].items():
+        for t in r["tests"]:
+            t["same"] = sorted(topology.unreached(site, set(t["out"]))) == t["lost"]
     res["schema"] = schema(db)
     res["network"] = dict(sites=net["sites"], counts={k: len(v) for k, v in net.items()})
     db.close()

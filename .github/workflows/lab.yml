@@ -1,0 +1,50 @@
+name: Routing lab
+
+on:
+  push:
+    branches: [main]
+    paths: ["lab/**", "alerts/proposed.toml", "src/nim/adapters.py", "src/nim/alerts.py", "src/nim/changes.py", "src/nim/model.py", ".github/workflows/lab.yml"]
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Break real routers and compare with the change gate and the alerts
+        run: |
+          set -o pipefail
+          python lab/run.py 2>&1 | tee lab.log
+      - name: Show the result on the run page
+        if: always()
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          def note(kind, title, text):
+              text = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              for i in range(0, len(text), 3500):
+                  print(f"::{kind} title={title} {i // 3500:02d}::{text[i:i + 3500]}")
+          log, res = Path("lab.log"), Path("reports/lab.json")
+          if log.exists():
+              lines = log.read_text().splitlines()
+              odd = [x for x in lines if "DIFFERENT" in x]
+              note("warning" if odd else "notice", "log", "\n".join(odd[:12] + lines[-25:])[-3400:])
+          if res.exists() and '"sites"' in res.read_text():
+              note("notice", "result", res.read_text())
+          EOF
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: lab
+          path: |
+            lab.log
+            reports/lab.json
